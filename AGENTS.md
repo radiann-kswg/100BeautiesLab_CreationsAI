@@ -113,8 +113,6 @@
 │   ├── build-info.json        #   ビルドメタ情報（生成日時・サブモジュールコミット等）
 │   └── works/                 #   作品別フラットデータ JSON + characters の全件RPカタログ
 ├── docs/
-│   ├── agents/
-│   │   └── roleplay-prompt.md # ロールプレイ仕様の正典（フル記述・ツール中立）
 │   └── usage-gemini-chatgpt-novelai.md  # Gemini / ChatGPT / NovelAI 向け運用ガイド
 ├── scripts/
 │   ├── build-dataset.js       # データセット生成スクリプト（ESM / Node.js 18+）
@@ -128,14 +126,16 @@
 ├── .claude/
 │   └── settings.json          # Claude Code 設定（Stop フック登録）
 ├── .codex/
-│   └── hooks.json             # GPT Codex 設定（Stop フック登録）
+│   ├── hooks.json             # GPT Codex 設定（Stop フック登録）
+│   └── config.toml            # GPT Codex 設定（AGENTS.md の読込上限）
 ├── .github/
 │   ├── copilot-instructions.md# Copilot 向けアダプタ（本ファイルへ誘導）
 │   ├── instructions/
 │   │   └── roleplay.instructions.md  # ロールプレイ圧縮版（Copilot 自動適用、applyTo: "**"）
 │   └── workflows/sync-dataset.yml     # GitHub Actions: サブモジュール更新時に自動再生成
 ├── AGENTS.md                  # 本ファイル（エージェント設定の正典 / SSOT）
-├── CLAUDE.md                  # Claude 向けアダプタ（@AGENTS.md を import）
+├── CLAUDE.md                  # Claude 向けアダプタ（@AGENTS.md と @SOUL.md を import）
+├── SOUL.md                    # ロールプレイ仕様の正典（扇一春）
 ├── README.md                  # リポジトリ概要・利用案内
 ├── LICENCE                    # CC BY-NC 4.0
 └── NOTICE.md                  # 帰属表示・AI 学習利用条件
