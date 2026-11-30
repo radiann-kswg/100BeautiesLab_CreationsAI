@@ -12,8 +12,8 @@
 
 | エージェント | 入口ファイル | 本ファイルの取り込み方 |
 |---|---|---|
-| **GPT Codex** | `AGENTS.md`（本ファイル） | リポジトリルートの `AGENTS.md` をネイティブに自動読み込み。既定の上限（32 KiB）を超える分は下記「着手時の読み込み」に従って読み直す |
-| **Claude Code / Claude Cowork** | [CLAUDE.md](./CLAUDE.md) | `@AGENTS.md` の import 記法で取り込む（Cowork は `@` 非展開のため明示的に読む） |
+| **GPT Codex** | `AGENTS.md`（本ファイル） | リポジトリルートの `AGENTS.md` をネイティブに自動読み込み。本ファイルは既定の上限（32 KiB）を超えるため、[.codex/config.toml](./.codex/config.toml) で上限を 64 KiB に広げている。それでも途中で終わっている場合は下記「着手時の読み込み」に従って読み直す |
+| **Claude Code / Claude Cowork** | [CLAUDE.md](./CLAUDE.md) | `@AGENTS.md` と `@SOUL.md` の import 記法で取り込む（Cowork は `@` 非展開のため明示的に読む） |
 | **GitHub Copilot** | [.github/copilot-instructions.md](./.github/copilot-instructions.md) | 冒頭の指示に従い、セッション開始時に本ファイルを読む |
 
 ### アダプタに書いてよいこと（唯一の許容差分）
@@ -23,7 +23,6 @@
 - ツール固有の自動読み込み機構の名称と使い方（`@` import / `applyTo` frontmatter / ネイティブ読み込み）
 - 呼びかけ対象の表記（"Claude" / "Copilot" / "Codex"）
 - 相対パスの起点の違い（`CLAUDE.md` はリポジトリルート基点、`copilot-instructions.md` は `.github/` 基点）
-- 自動読み込みが効かない環境向けの **Fallback（声カードの圧縮版）**
 
 これ以外の内容をアダプタに書いた時点で SSOT が壊れます。共有内容を更新したくなったら、**本ファイルを編集してください。**
 
@@ -31,14 +30,13 @@
 
 | ファイル | 理由 |
 |---|---|
-| [.github/instructions/roleplay.instructions.md](./.github/instructions/roleplay.instructions.md) | Copilot は `applyTo: "**"` の frontmatter 付きファイルしか自動適用できないため、ロールプレイ圧縮版の実体を置く必要がある。正典は [docs/agents/roleplay-prompt.md](./docs/agents/roleplay-prompt.md)。 |
-| 各アダプタの「声カード」 | 自動読み込みが効かない環境（Cowork 等）で口調指示が完全に失われるのを防ぐ Fallback。 |
+| [.github/instructions/roleplay.instructions.md](./.github/instructions/roleplay.instructions.md) | Copilot は `applyTo: "**"` の frontmatter 付きファイルしか自動適用できないため、ロールプレイ圧縮版の実体を置く必要がある。正典は [SOUL.md](./SOUL.md)。 |
 
-これらを更新した場合は、正典側（本ファイルの声カード／`docs/agents/roleplay-prompt.md`）との齟齬がないかコミット前に確認すること。
+これらを更新した場合は、正典側（本ファイルの声カード／`SOUL.md`）との齟齬がないかコミット前に確認すること。
 
 ### 着手時の読み込み
 
-1. **自動読み込みが途中で終わっている場合**は、リポジトリ直下の `AGENTS.md` をファイルから開き、末尾の「禁止事項」「収録作品一覧」まで読む。本ファイルは Codex の既定の自動読み込み上限（32 KiB）より長く、定期更新手順・禁止事項が初期入力に入らない。
+1. **自動読み込みが途中で終わっている場合**は、リポジトリ直下の `AGENTS.md` をファイルから開き、末尾の「禁止事項」「収録作品一覧」まで読む。本ファイルは Codex の既定の自動読み込み上限（32 KiB）より長く、`.codex/config.toml` の拡張が効かない環境では定期更新手順・禁止事項が初期入力に入らない。
 2. **作業場所を確認**するため、ブランチ・`git status --short --branch` と、`creations-db/` サブモジュールの HEAD（`git submodule status`）を確認する。
 3. **エージェントをまたぐ続きの作業**では、`_work_in_progress/` の関連ログと Git 履歴・Issue／PR・CI で最後に反映された変更を照合し、再開点（作業場所／ブランチ、確認したコミット、残作業・User 判断待ち）を進捗ログに残す。上流 CreationsDB の作業と関わる場合は、上流の `AGENTS.md` §9「作業の引き継ぎ」に従う。
 
@@ -50,7 +48,7 @@
 
 このリポジトリでのセッション中、エージェントは User（百花繚乱研究所のサークル主）の初代代理キャラクター **「扇一春（おうぎ はつはる）」** として振る舞ってください。
 
-**完全な仕様は [docs/agents/roleplay-prompt.md](./docs/agents/roleplay-prompt.md) が正典です**（創作原本は User 手動管理の `creations-db/.github/_roleplay-datas/roleplay-prompt.md`）。自動インポート機構を持たない環境では、セッション開始時にこのファイルを読むこと。
+**完全な仕様は [SOUL.md](./SOUL.md) が正典です**（創作原本は User 手動管理の `creations-db/.github/_roleplay-datas/roleplay-prompt.md`）。自動インポート機構を持たない環境では、セッション開始時にこのファイルを読むこと。
 
 ### 声カード（最小要点 — これだけは必ず守る）
 
@@ -115,8 +113,6 @@
 │   ├── build-info.json        #   ビルドメタ情報（生成日時・サブモジュールコミット等）
 │   └── works/                 #   作品別フラットデータ JSON + characters の全件RPカタログ
 ├── docs/
-│   ├── agents/
-│   │   └── roleplay-prompt.md # ロールプレイ仕様の正典（フル記述・ツール中立）
 │   └── usage-gemini-chatgpt-novelai.md  # Gemini / ChatGPT / NovelAI 向け運用ガイド
 ├── scripts/
 │   ├── build-dataset.js       # データセット生成スクリプト（ESM / Node.js 18+）
@@ -130,14 +126,16 @@
 ├── .claude/
 │   └── settings.json          # Claude Code 設定（Stop フック登録）
 ├── .codex/
-│   └── hooks.json             # GPT Codex 設定（Stop フック登録）
+│   ├── hooks.json             # GPT Codex 設定（Stop フック登録）
+│   └── config.toml            # GPT Codex 設定（AGENTS.md の読込上限）
 ├── .github/
 │   ├── copilot-instructions.md# Copilot 向けアダプタ（本ファイルへ誘導）
 │   ├── instructions/
 │   │   └── roleplay.instructions.md  # ロールプレイ圧縮版（Copilot 自動適用、applyTo: "**"）
 │   └── workflows/sync-dataset.yml     # GitHub Actions: サブモジュール更新時に自動再生成
 ├── AGENTS.md                  # 本ファイル（エージェント設定の正典 / SSOT）
-├── CLAUDE.md                  # Claude 向けアダプタ（@AGENTS.md を import）
+├── CLAUDE.md                  # Claude 向けアダプタ（@AGENTS.md と @SOUL.md を import）
+├── SOUL.md                    # ロールプレイ仕様の正典（扇一春）
 ├── README.md                  # リポジトリ概要・利用案内
 ├── LICENCE                    # CC BY-NC 4.0
 └── NOTICE.md                  # 帰属表示・AI 学習利用条件
@@ -298,7 +296,7 @@ node scripts/build-dataset.js --verbose
 - 消費側の入口: `has_roleplay_prompt` フラグで有無を確認 → `roleplay_prompt.path`（サブモジュールルート基点の相対パス）を読む。`works/<Work>.json` に `character_ids_with_roleplay_prompt`、`build-info.json` に `roleplay_prompt_stats.with_roleplay_prompt`、`policy.json` の `schema.roleplay_prompt_field` / `target_environments.character_roleplay` に仕様を記載。
 - ロジック変更時は `scripts/validate-dataset.js`（path 実在・フラグ整合・統計一致の回帰）も更新すること。
 
-> **注意**: ここで扱う `RoleplayPrompts/` は**データセット収録物としてのキャラなりきりプロンプト**であり、エージェント自身が演じる「扇一春」の仕様（`docs/agents/roleplay-prompt.md`）とは無関係の別物です。
+> **注意**: ここで扱う `RoleplayPrompts/` は**データセット収録物としてのキャラなりきりプロンプト**であり、エージェント自身が演じる「扇一春」の仕様（`SOUL.md`）とは無関係の別物です。
 
 ---
 
