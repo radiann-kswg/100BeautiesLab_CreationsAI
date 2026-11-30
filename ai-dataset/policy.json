@@ -29,6 +29,687 @@
       "image-index.json の allowed_db_keys は「許可レコードを 1 件以上含む DB」を示す粗いフィルタです。同じ DB でも許可・不許可はレコード単位で分かれるため、画像の利用可否は manifest.jsonl の各レコードの images と ai_training で判断してください。"
     ]
   },
+  "content_policy": {
+    "note": "内容面の制限（原著作者のガイドライン「違反行為」「二次創作作品の OK/NG リスト」の機械可読版）。 AI 学習・生成そのものの可否は ai_training_policy（AI_Optout 系）で別に判定します。",
+    "source": {
+      "file": "creations-db/data/ai_content_policy.json",
+      "guideline": {
+        "JP": "guideline.md",
+        "EN": "guideline.en.md",
+        "Updated": "2026.9.11"
+      }
+    },
+    "consumer_guidance": [
+      "violations は全作品共通の禁止です。該当する内容を AI で生成・利用しないでください。",
+      "by_work[<work_key>].prohibited の項目は、その作品のキャラクターについて AI で生成・利用しないでください。",
+      "by_work[<work_key>].permit_required の項目は、原著作者の許可を得た場合に限ります。許可を確認できないときは禁止と同じに扱ってください。",
+      "by_work[<work_key>].see_notes の項目は段階の記載が無く、raw の注釈（notes）で条件が決まります。判断できないときは許可として扱わないでください。",
+      "by_work に無い作品は、原ガイドラインの「その他」列に従います。"
+    ],
+    "violations": [
+      {
+        "no": 1,
+        "text_ja": "R18G に過度に抵触する二次創作",
+        "text_en": "Secondary works that excessively infringe on R18G."
+      },
+      {
+        "no": 2,
+        "text_ja": "悪質と判断しかねない用途への運用　および作品の印象を著しく損なう表現",
+        "text_en": "Use in applications that may be judged to be malicious, and expressions that seriously damage the impression of the work."
+      },
+      {
+        "no": 3,
+        "text_ja": "作者の活動を著しく妨害する行為への運用",
+        "text_en": "Use in ways that seriously obstruct the author's activities."
+      },
+      {
+        "no": 4,
+        "text_ja": "他クリエイターのガイドラインなどに違反する作品への起用",
+        "text_en": "Use of the work in violation of other creators' guidelines."
+      },
+      {
+        "no": 5,
+        "text_ja": "以下に記載の設定から著しく相違があり 公式設定について混乱を招きかねない描写",
+        "text_en": "Depictions that differ significantly from the settings described on the site below and that may cause confusion regarding the official settings."
+      }
+    ],
+    "by_work": {
+      "#Works_NumberTales": {
+        "group_ja": "ナンバーテールズ／アンオースドロジカ（※4'）",
+        "group_en": "NumberTales / UnauthedLogica (※4')",
+        "prohibited": [
+          {
+            "label_ja": "性器・精液に関わる表現",
+            "label_en": "Sexual Expressions",
+            "raw": "NG（※5）"
+          },
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "raw": "NG"
+          },
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "raw": "NG（※5）"
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Antisocialize",
+            "raw": "NG"
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "raw": "NG"
+          }
+        ],
+        "permit_required": [
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "raw": "許可が必要"
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Social/Religious Thought",
+            "raw": "許可が必要"
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "raw": "許可が必要"
+          }
+        ],
+        "see_notes": [
+          {
+            "label_ja": "性転換",
+            "label_en": "TS (Gender Change)",
+            "raw": "※5"
+          }
+        ]
+      },
+      "#Works_FLInvestigator78": {
+        "group_ja": "運命線探偵78",
+        "group_en": "the Fate-line Investigators 78",
+        "prohibited": [
+          {
+            "label_ja": "重度の傷物表現",
+            "label_en": "Heavy Damaging",
+            "raw": "NG"
+          },
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "raw": "NG"
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Social/Religious Thought",
+            "raw": "NG"
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Antisocialize",
+            "raw": "NG"
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "raw": "NG"
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "raw": "NG"
+          }
+        ],
+        "permit_required": [
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "raw": "許可が必要"
+          },
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "raw": "許可が必要"
+          }
+        ],
+        "see_notes": []
+      },
+      "#Works_ShauErRiders": {
+        "group_ja": "獣爾騎兵（シャウアルきへい）",
+        "group_en": "Shau'er Riders",
+        "prohibited": [
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "raw": "NG"
+          }
+        ],
+        "permit_required": [
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Social/Religious Thought",
+            "raw": "許可が必要"
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Antisocialize",
+            "raw": "許可が必要"
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "raw": "許可が必要"
+          }
+        ],
+        "see_notes": []
+      },
+      "#Works_UnibyteLive": {
+        "group_ja": "ハンカクライブ",
+        "group_en": "UnibyteLive",
+        "prohibited": [
+          {
+            "label_ja": "性器・精液に関わる表現",
+            "label_en": "Sexual Expressions",
+            "raw": "NG"
+          },
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "raw": "NG"
+          },
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "raw": "NG"
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Social/Religious Thought",
+            "raw": "NG"
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Antisocialize",
+            "raw": "NG"
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "raw": "NG"
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "raw": "NG"
+          }
+        ],
+        "permit_required": [
+          {
+            "label_ja": "性転換",
+            "label_en": "TS (Gender Change)",
+            "raw": "許可が必要"
+          },
+          {
+            "label_ja": "重度の傷物表現",
+            "label_en": "Heavy Damaging",
+            "raw": "許可が必要"
+          }
+        ],
+        "see_notes": []
+      },
+      "#Works_SinisterChangingGirls": {
+        "group_ja": "その他（豹変系女子／我ら美徳の桜花兄弟 ほか）（※9）",
+        "group_en": "Others (Sinister Changing Girls / Virtues Us - the Cherrybloom Siblings, etc.) (※9)",
+        "prohibited": [
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "raw": "NG（※9）"
+          },
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "raw": "NG（※9）"
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Social/Religious Thought",
+            "raw": "NG（※9）"
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Antisocialize",
+            "raw": "NG（※9）"
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "raw": "NG（※9）"
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "raw": "NG（※9）"
+          }
+        ],
+        "permit_required": [
+          {
+            "label_ja": "重度の傷物表現",
+            "label_en": "Heavy Damaging",
+            "raw": "許可が必要（※9）"
+          },
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "raw": "許可が必要（※9）"
+          }
+        ],
+        "see_notes": [
+          {
+            "label_ja": "うちよそ",
+            "label_en": "Cross over (うちよそ)",
+            "raw": "※9"
+          },
+          {
+            "label_ja": "二次創作キャラの制作",
+            "label_en": "Secondary Character",
+            "raw": "※9"
+          },
+          {
+            "label_ja": "変形",
+            "label_en": "Transform",
+            "raw": "※9"
+          },
+          {
+            "label_ja": "性器・精液に関わる表現",
+            "label_en": "Sexual Expressions",
+            "raw": "※9"
+          },
+          {
+            "label_ja": "ギャグなど軽い傷物表現",
+            "label_en": "Damaging in Cartoon",
+            "raw": "※9"
+          }
+        ]
+      },
+      "#Works_VirtuesUs": {
+        "group_ja": "その他（豹変系女子／我ら美徳の桜花兄弟 ほか）（※9）",
+        "group_en": "Others (Sinister Changing Girls / Virtues Us - the Cherrybloom Siblings, etc.) (※9)",
+        "prohibited": [
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "raw": "NG（※9）"
+          },
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "raw": "NG（※9）"
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Social/Religious Thought",
+            "raw": "NG（※9）"
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Antisocialize",
+            "raw": "NG（※9）"
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "raw": "NG（※9）"
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "raw": "NG（※9）"
+          }
+        ],
+        "permit_required": [
+          {
+            "label_ja": "重度の傷物表現",
+            "label_en": "Heavy Damaging",
+            "raw": "許可が必要（※9）"
+          },
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "raw": "許可が必要（※9）"
+          }
+        ],
+        "see_notes": [
+          {
+            "label_ja": "うちよそ",
+            "label_en": "Cross over (うちよそ)",
+            "raw": "※9"
+          },
+          {
+            "label_ja": "二次創作キャラの制作",
+            "label_en": "Secondary Character",
+            "raw": "※9"
+          },
+          {
+            "label_ja": "変形",
+            "label_en": "Transform",
+            "raw": "※9"
+          },
+          {
+            "label_ja": "性器・精液に関わる表現",
+            "label_en": "Sexual Expressions",
+            "raw": "※9"
+          },
+          {
+            "label_ja": "ギャグなど軽い傷物表現",
+            "label_en": "Damaging in Cartoon",
+            "raw": "※9"
+          }
+        ]
+      },
+      "#Works_UnauthedLogica": {
+        "group_ja": "ナンバーテールズ／アンオースドロジカ（※4'）",
+        "group_en": "NumberTales / UnauthedLogica (※4')",
+        "prohibited": [
+          {
+            "label_ja": "性器・精液に関わる表現",
+            "label_en": "Sexual Expressions",
+            "raw": "NG（※5）"
+          },
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "raw": "NG"
+          },
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "raw": "NG（※5）"
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Antisocialize",
+            "raw": "NG"
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "raw": "NG"
+          }
+        ],
+        "permit_required": [
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "raw": "許可が必要"
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Social/Religious Thought",
+            "raw": "許可が必要"
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "raw": "許可が必要"
+          }
+        ],
+        "see_notes": [
+          {
+            "label_ja": "性転換",
+            "label_en": "TS (Gender Change)",
+            "raw": "※5"
+          }
+        ]
+      },
+      "#Works_PastDivers": {
+        "group_ja": "パストダイヴァー",
+        "group_en": "PastDivers",
+        "prohibited": [
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "raw": "NG"
+          }
+        ],
+        "permit_required": [
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "raw": "許可が必要"
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "raw": "許可が必要"
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "raw": "許可が必要"
+          }
+        ],
+        "see_notes": [
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Social/Religious Thought",
+            "raw": "※8"
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Antisocialize",
+            "raw": "※8"
+          }
+        ]
+      },
+      "#Works_DestinyFoxRecords": {
+        "group_ja": "運命線狐の記録／フィジカル9",
+        "group_en": "the Destiny Fox's Records / Physical-9",
+        "prohibited": [
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "raw": "NG"
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Social/Religious Thought",
+            "raw": "NG（※3）"
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Antisocialize",
+            "raw": "NG（※3）"
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "raw": "NG（※3）"
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "raw": "NG"
+          }
+        ],
+        "permit_required": [
+          {
+            "label_ja": "衣装／髪型などの変更",
+            "label_en": "Costume Change",
+            "raw": "許可が必要"
+          },
+          {
+            "label_ja": "性転換",
+            "label_en": "TS (Gender Change)",
+            "raw": "許可が必要（※1）"
+          },
+          {
+            "label_ja": "性器・精液に関わる表現",
+            "label_en": "Sexual Expressions",
+            "raw": "許可が必要"
+          },
+          {
+            "label_ja": "重度の傷物表現",
+            "label_en": "Heavy Damaging",
+            "raw": "許可が必要"
+          },
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "raw": "許可が必要"
+          }
+        ],
+        "see_notes": [
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "raw": "※2"
+          }
+        ]
+      },
+      "#Works_CommonReferences": {
+        "group_ja": "その他（豹変系女子／我ら美徳の桜花兄弟 ほか）（※9）",
+        "group_en": "Others (Sinister Changing Girls / Virtues Us - the Cherrybloom Siblings, etc.) (※9)",
+        "prohibited": [
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "raw": "NG（※9）"
+          },
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "raw": "NG（※9）"
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Social/Religious Thought",
+            "raw": "NG（※9）"
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Antisocialize",
+            "raw": "NG（※9）"
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "raw": "NG（※9）"
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "raw": "NG（※9）"
+          }
+        ],
+        "permit_required": [
+          {
+            "label_ja": "重度の傷物表現",
+            "label_en": "Heavy Damaging",
+            "raw": "許可が必要（※9）"
+          },
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "raw": "許可が必要（※9）"
+          }
+        ],
+        "see_notes": [
+          {
+            "label_ja": "うちよそ",
+            "label_en": "Cross over (うちよそ)",
+            "raw": "※9"
+          },
+          {
+            "label_ja": "二次創作キャラの制作",
+            "label_en": "Secondary Character",
+            "raw": "※9"
+          },
+          {
+            "label_ja": "変形",
+            "label_en": "Transform",
+            "raw": "※9"
+          },
+          {
+            "label_ja": "性器・精液に関わる表現",
+            "label_en": "Sexual Expressions",
+            "raw": "※9"
+          },
+          {
+            "label_ja": "ギャグなど軽い傷物表現",
+            "label_en": "Damaging in Cartoon",
+            "raw": "※9"
+          }
+        ]
+      }
+    },
+    "notes": [
+      {
+        "ref": "※1",
+        "text_ja": "「ラジアン」(代理)の性別は任意としております。",
+        "text_en": "The gender of the \"RadianN\" (Author's Surrogater) is optional."
+      },
+      {
+        "ref": "※2",
+        "text_ja": "「男性の同性愛に関わる表現」においてのみ「許可が必要」です、それ以外は「黙認」します。",
+        "text_en": "Permission is only \"Required\" in \"Expressions relating to male homosexuality\", otherwise \"Tacit approval\"."
+      },
+      {
+        "ref": "※3",
+        "text_ja": "**「原作者の印象を著しく損なうような表現や運用」全般において、「如何なるものであっても厳禁」とします。**",
+        "text_en": "**ANY Expression or Operation that \"Seriously Undermines the Impression of the Author\" is \"STRICTLY FORBIDDEN\".**"
+      },
+      {
+        "ref": "※4",
+        "text_ja": "0〜99および3桁のぞろ目（111,222,333,...,999）を除いた番号のナンバーテールズ（またはその派生キャラ）が対象です。**「アンオースドロジカ」では「人形兵ゼロイド」に適用します（※4' も参照）。**",
+        "text_en": "Eligible secondary NumberTales' numbers are EXCEPT 0-99 and the multiple of 111 (111,222,333,...,999). **In \"UnauthedLogica\", this applies to the \"AttackerZeroids\" (see also ※4').**"
+      },
+      {
+        "ref": "※4'",
+        "text_ja": "なお、「アンオースドロジカ」はバトルアクション寄りの作品で、「ナンバーテールズ」とは世界設定がわずかに異なります。**「人形兵ゼロイド」は「ナンバーテールズ」の並行時空にいる同一人物(“異空岐路存在(アナザーレギオン)”)に相当します**。また、「オートマトン」(モブ種族)は現実世界の汎用ロジックICのキャラ化であるため、**当作品のメインモチーフである7400シリーズIC以外の汎用ロジックICや集積回路素子を「オートマトン」(モブ種族)として制作することを歓迎します**。",
+        "text_en": "Note that \"UnauthedLogica\" is a battle-action-oriented title whose world setting differs slightly from \"NumberTales\". **\"AttackerZeroids\" correspond to the same individuals living in a parallel timeline of \"NumberTales\" (\"ANOTHER-REGIONs\" existences).** Also, since \"Automatons\" (the mob race) are characterizations of real-world general-purpose logic ICs, **creating \"Automatons\" (mob race) based on general-purpose logic ICs or integrated-circuit elements other than the 7400-series ICs, the main motif of this title, is welcome.**"
+      },
+      {
+        "ref": "※5",
+        "text_ja": "**「ナンバーテールズ」は身体構造において無性別です。特に、「無断でナンバーテールズに性器を生やす/開く表現」全般 および「性器や精液について関わる表現」全般において、「如何なるものであっても厳禁」とします。「アンオースドロジカ」では「人形兵ゼロイド」と「オートマトン」（モブ種族）に適用します。**",
+        "text_en": "**NumberTales are gender-NEUTRAL in their physical structure. In particular, ANY Expression or Operation of \"Adding genitalia to them WITHOUT PERMISSION\" or \"Relating to genitalia or semen with them\" are \"STRICTLY FORBIDDEN\". In \"UnauthedLogica\", this applies to the \"AttackerZeroids\" and the \"Automatons\" (mob race).**"
+      },
+      {
+        "ref": "※6",
+        "text_ja": "「獣爾騎兵」シリーズでは例外として、「R18/18Gに抵触する副次創作」を「黙認」します。",
+        "text_en": "\"Shau'er Rider\" series MAKES AN EXCEPTION and \"Tacitly Accepts\" secondary works that Conflict with R18/18G."
+      },
+      {
+        "ref": "※7",
+        "text_ja": "「バトルアクション作品としての表現から明らかに逸するもの」である場合は、「許可が必要」です。",
+        "text_en": "Permission is \"Required\" if the material \"Clearly deviates from the expression of a battle-action work\"."
+      },
+      {
+        "ref": "※8",
+        "text_ja": "「フィクション作品の作中としてのみに留められた社会描写」であれば「黙認」します、それ以外は「許可が必要」です。",
+        "text_en": "Permission is only \"Tacit approval\" in \"Expressions or operation of social depictions ONLY KEPT AS PART OF A WORK OF FICTION\", otherwise \"Required\"."
+      },
+      {
+        "ref": "※9",
+        "text_ja": "**あくまでも一例です。** また、他の創作タイトルにも登場する場合がありますが、その際は登場タイトルのガイドラインに従います。これらのキャラクターで副次創作をする際にわからない点がある際は、あらかじめ原作者へ確認していただけますと幸いです。",
+        "text_en": "**This is JUST AN EXAMPLE.** These characters may also appear in other creative titles; in that case, the guideline of the title they appear in applies. If anything is unclear when creating secondary works with these characters, we would appreciate it if you could check with the author in advance."
+      },
+      {
+        "ref": "※10",
+        "text_ja": "当創作ではアルファベット`A`～`Z`を「アルベッツ」としてVRストリーマー化することを中心としております。**ギリシャ文字やキリル文字など、異なる英字・全角文字のVRストリーマー化したキャラクターの制作であれば、「アルベッツ」の別のグループとして制作することを歓迎**します。",
+        "text_en": "This title mainly turns the alphabet letters A to Z into VR streamers as \"ALPBETS\". **Creating characters that turn other letters or scripts, such as Greek or Cyrillic letters or full-width characters, into VR streamers is welcome, as long as they are made as a separate group from \"ALPBETS\".**"
+      },
+      {
+        "ref": "※11",
+        "text_ja": "ちなみに当創作に登場するVRストリーマーの「アルベッツ」は、**VR空間/メタバース内で形状変化・状態変化を体験するコンテンツを推進している一面も公式設定としてあります**。",
+        "text_en": "Incidentally, the VR streamers \"ALPBETS\" in this title also have an official setting in which they **promote content for experiencing shape-shifting and state-changing within VR spaces / the metaverse**."
+      }
+    ]
+  },
   "text_rp_inference_policy": {
     "scope": "Text-only character RP inference. No image input, character-design imitation, additional training or fine-tuning (including text-only training).",
     "source": "AI_TextRP_Allowed on the Commons-applied record: explicit non-empty record value > matching _Secondaries[*]._Commons > DB _Commons. Record null inherits; false does not. A selected secondary Commons null overrides the DB default and resolves to unknown.",
