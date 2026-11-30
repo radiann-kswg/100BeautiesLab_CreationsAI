@@ -20,6 +20,7 @@ import {
   AI_TRAINING_DISALLOWED_SECONDARY_CATEGORY,
   AI_TRAINING_DISALLOWED_WORKS_HIDDEN,
   assertDirectReadSafe,
+  buildContentPolicySummary,
   buildProgressUnreadySet,
   buildSecondaryOptoutMap,
   getAITrainingPolicy,
@@ -236,4 +237,37 @@ test('画像: 不正型の上位メタを拒否し、カテゴリ既定と3軸�
   const db = { _Secondaries: [{ sec_Category: 'fan', sec_DesignedBy: 'guest', AI_Optout: true }] };
   assert.equal(getImageRecordPolicy({}, db, { sec_Category: 'fan', sec_DesignedBy: 'guest', sec_SeriesTitle: 'other' }).allowed, false);
   assert.doesNotThrow(() => getImageRecordPolicy({ Works_Hidden: null }, { DB_Hidden: null }, { isPrivate: null }));
+});
+
+// 内容ポリシー: 禁止を黙って落とす・勝手に線引きを変える、のどちらも起こさないことを固定する
+test('内容ポリシー: 上流の AI_Content だけで禁止・要許可・注釈参照を作品別に振り分ける', () => {
+  const upstream = {
+    Levels: {
+      OK: { AI_Content: 'notRestricted' },
+      PermitRequired: { AI_Content: 'permitRequired' },
+      NG: { AI_Content: 'prohibited' },
+    },
+    Violations: [{ No: 1, Text_JP: '違反', Text_EN: 'violation' }],
+    Groups: [{ Label_JP: 'A列', Label_EN: 'A' }, { Label_JP: 'その他', Label_EN: 'Others' }],
+    Items: [
+      { Label_JP: '項目1', Label_EN: 'item1', Levels: ['NG', 'OK'], Raw: ['NG（※1）', 'OK'] },
+      { Label_JP: '項目2', Label_EN: 'item2', Levels: ['PermitRequired', null], Raw: ['許可が必要', '※1'] },
+    ],
+    Notes: [{ Ref: '※1', Text_JP: '注', Text_EN: 'note' }],
+    Works: { '#Works_A': 0, '#Works_B': 1 },
+  };
+  const summary = buildContentPolicySummary(upstream);
+  assert.deepEqual(summary.violations, [{ no: 1, text_ja: '違反', text_en: 'violation' }]);
+  assert.deepEqual(summary.by_work['#Works_A'].prohibited.map(x => x.label_ja), ['項目1']);
+  assert.deepEqual(summary.by_work['#Works_A'].permit_required.map(x => x.label_ja), ['項目2']);
+  assert.deepEqual(summary.by_work['#Works_A'].see_notes, []);
+  assert.deepEqual(summary.by_work['#Works_B'].prohibited, []);
+  assert.deepEqual(summary.by_work['#Works_B'].see_notes.map(x => x.raw), ['※1']);
+  assert.equal(summary.by_work['#Works_B'].group_ja, 'その他');
+});
+
+test('内容ポリシー: 上流に宣言が無ければ null、形が崩れていれば例外', () => {
+  assert.equal(buildContentPolicySummary(null), null);
+  assert.equal(buildContentPolicySummary(undefined), null);
+  assert.throws(() => buildContentPolicySummary({ Items: [] }), /unexpected shape/);
 });

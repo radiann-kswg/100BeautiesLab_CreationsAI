@@ -209,6 +209,10 @@ node scripts/build-dataset.js --verbose
 
 **`allowed_db_keys` はレコードの実判定から導出する。** DB 層が allowed でも、カテゴリ別 `AI_Optout` や `isPrivate`、Progress で全レコードが弾かれることがある。DB 層のフラグだけを見て載せると、オプトアウト済みの画像を「学習可」と伝えてしまう。
 
+### 内容面の制限（2026-11-30）
+
+`ai_training`（誰の・どの画像を使ってよいか）とは別に、上流の `data/ai_content_policy.json` が「何を生成・利用してはいけないか」を宣言する。原ガイドラインの違反行為と OK/NG リストの機械可読版で、`buildContentPolicySummary()` が `policy.json` の `content_policy` と両マニフェストのヘッダーへ出力する。禁止・要許可の線引きは上流の `Levels[*].AI_Content` を使い、このリポジトリで語彙や線引きを持たない。上流に宣言が無ければ出力せず、形が崩れていればビルドを止める。
+
 ### 画像単位のAI除外（2026-11-20）
 
 - 上流の `addon-ai-tag` の `Images_Appearance`（`arts_PNGPath` は生成、ほかの画像フィールドと `Costume` / `ReferenceOnly` は作者の手入力）を読み、同じ実パスで登場を確認した同一作品のレコード ID を `images.*` の該当画像（`arts[]` / `design_alt[]` / `new_year[]` 等。カテゴリは固定しない）の `characters` に出す。対応表にある文字列の画像は `{ path, ... }` へ広げ、対応表に無い画像は従来形式のまま残す。本人が単一形態なら `form`、複数形態なら `form: null` と `forms` 配列、未確認なら `form: null`。`Formation` / `Costume` は辞書コード＝確認済み、`null`＝共通（`form_common` / `costume_common: true`）、キー無し＝未確認として区別し、衣装は `costume` / `costumes`、参考用区分は `reference_only: true` で出す。権利判定後に投影し、入力表は配布用の `data` から取り除く。`reference_only` は許諾を変えない。
