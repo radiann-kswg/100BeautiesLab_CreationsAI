@@ -32,6 +32,7 @@ import {
   AI_TRAINING_ALLOWED_REASON,
   buildProgressUnreadySet,
   buildSecondaryOptoutMap,
+  buildContentPolicySummary,
   getAITrainingPolicy,
   getCharacterAIPolicy,
   getTextRPInferencePolicy,
@@ -311,6 +312,14 @@ async function main() {
     training: 'ai_training and manifest-training.jsonl are unchanged and remain the gate for all training/fine-tuning and existing image/design uses. This permission never relaxes them.',
   };
 
+  // 内容面の制限（上流ガイドラインの機械可読ミラー）。壊れた JSON は握りつぶさず落とす（禁止が黙って消えるため）。
+  const contentPolicyPath = path.join(DATA_DIR, 'ai_content_policy.json');
+  const contentPolicySummary = buildContentPolicySummary(
+    fs.existsSync(contentPolicyPath) ? JSON.parse(fs.readFileSync(contentPolicyPath, 'utf8')) : null);
+  info(contentPolicySummary
+    ? `内容ポリシー: 違反行為 ${contentPolicySummary.violations.length} 件 / 作品 ${Object.keys(contentPolicySummary.by_work).length} 件`
+    : '内容ポリシー: 上流に ai_content_policy.json が無いため出力しません');
+
   // ヘッダーレコード（LLM への文脈提供用）
   const headerRecord = {
     _type: 'dataset_header',
@@ -327,6 +336,12 @@ async function main() {
       '改変した場合はその旨を明記',
     ],
     ai_training_policy: aiTrainingPolicySummary,
+    // 全作品共通の禁止だけをヘッダーに載せる。作品別の一覧は policy.json の content_policy.by_work
+    ...(contentPolicySummary && { content_policy: {
+      note: contentPolicySummary.note,
+      violations: contentPolicySummary.violations,
+      detail: 'policy.json — content_policy（作品別の prohibited / permit_required / see_notes と注釈）',
+    } }),
     target_environments: {
       novelai_sd: '各キャラクターレコード data.AIHints.forms.<form>.prompt_export / negative_prompt_export + forms.<form>.negative_keywords (corefolder の腕・脚等 structural NG 含む) を貼付',
       chatgpt:    'common.natural_language_description + forms.<form>.natural_language_description + identity_tags / form_tags + forms.<form>.silhouette_notes.body_description / silhouette_notes.attached_items + forms.<form>.immutable_constraints を貼付。外見の構造化情報は data.AppearanceDetail (has_appearance_detail: true のレコード) も参照可能',
@@ -849,6 +864,7 @@ async function main() {
     _notice: '原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / ' + SOURCE_REPO_URL,
     _generated_at: buildTimestamp,
     ai_training_policy: aiTrainingPolicySummary,
+    ...(contentPolicySummary && { content_policy: contentPolicySummary }),
     text_rp_inference_policy: textRPInferencePolicySummary,
     target_environments: catalogHeader.target_environments,
     schema: {

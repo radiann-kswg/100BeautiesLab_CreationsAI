@@ -1,5 +1,12 @@
 # 変更履歴
 
+## 2026-11-30 — 内容面の制限（ガイドラインの違反行為・OK/NG リスト）
+
+- 上流の `data/ai_content_policy.json`（原ガイドラインの「違反行為」「二次創作作品の OK/NG リスト」の機械可読版）を読み、`policy.json` の `content_policy` へ出力する。作品ごとに `prohibited` / `permit_required` / `see_notes` の項目と注釈を引ける。
+- `manifest.jsonl` / `manifest-training.jsonl` のヘッダーには、全作品共通の違反行為だけを `content_policy` として載せる。
+- 禁止・要許可の線引きは上流の `Levels[*].AI_Content` だけを使う（`scripts/lib/policy.js` の `buildContentPolicySummary`）。上流に宣言が無い pin では出力せず、宣言の形が崩れていればビルドを止める。
+- `ai_training` の判定は変えていない。上流の `addon-ai-tag` に宣言が届くまで、生成物は変わらない。
+
 ## 2026-11-26 — 年賀絵の形態を代表画像へ（CreationsDB #75）
 
 - `Images_Appearance` の形態・衣装・参考用区分を、`arts` / `design_alt` だけでなく `images.*` のすべてのカテゴリへ投影する。`new_year` のように文字列で出していた画像は、対応表にあるものだけ `{ path, form, ..., characters }` へ広がる。対応表に無い画像の形式は変わらない。
