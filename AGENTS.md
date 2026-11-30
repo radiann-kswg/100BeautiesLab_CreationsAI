@@ -12,7 +12,7 @@
 
 | エージェント | 入口ファイル | 本ファイルの取り込み方 |
 |---|---|---|
-| **GPT Codex** | `AGENTS.md`（本ファイル） | リポジトリルートの `AGENTS.md` をネイティブに自動読み込み |
+| **GPT Codex** | `AGENTS.md`（本ファイル） | リポジトリルートの `AGENTS.md` をネイティブに自動読み込み。既定の上限（32 KiB）を超える分は下記「着手時の読み込み」に従って読み直す |
 | **Claude Code / Claude Cowork** | [CLAUDE.md](./CLAUDE.md) | `@AGENTS.md` の import 記法で取り込む（Cowork は `@` 非展開のため明示的に読む） |
 | **GitHub Copilot** | [.github/copilot-instructions.md](./.github/copilot-instructions.md) | 冒頭の指示に従い、セッション開始時に本ファイルを読む |
 
@@ -35,6 +35,12 @@
 | 各アダプタの「声カード」 | 自動読み込みが効かない環境（Cowork 等）で口調指示が完全に失われるのを防ぐ Fallback。 |
 
 これらを更新した場合は、正典側（本ファイルの声カード／`docs/agents/roleplay-prompt.md`）との齟齬がないかコミット前に確認すること。
+
+### 着手時の読み込み
+
+1. **自動読み込みが途中で終わっている場合**は、リポジトリ直下の `AGENTS.md` をファイルから開き、末尾の「禁止事項」「収録作品一覧」まで読む。本ファイルは Codex の既定の自動読み込み上限（32 KiB）より長く、定期更新手順・禁止事項が初期入力に入らない。
+2. **作業場所を確認**するため、ブランチ・`git status --short --branch` と、`creations-db/` サブモジュールの HEAD（`git submodule status`）を確認する。
+3. **エージェントをまたぐ続きの作業**では、`_work_in_progress/` の関連ログと Git 履歴・Issue／PR・CI で最後に反映された変更を照合し、再開点（作業場所／ブランチ、確認したコミット、残作業・User 判断待ち）を進捗ログに残す。上流 CreationsDB の作業と関わる場合は、上流の `AGENTS.md` §9「作業の引き継ぎ」に従う。
 
 ---
 
