@@ -35,7 +35,6 @@
 │   ├── build-info.json        #   ビルドメタ情報（生成日時・サブモジュールコミット + ai_training_stats）
 │   └── works/                 #   作品別フラットデータ JSON + 全件RPカタログ（characters）
 ├── docs/
-│   ├── agents/roleplay-prompt.md        # ロールプレイ仕様の正典（ツール中立）
 │   └── usage-gemini-chatgpt-novelai.md  # Gemini / ChatGPT / NovelAI 向け運用ガイド
 ├── scripts/
 │   └── build-dataset.js       # データセット生成スクリプト（読み取り専用）
@@ -47,8 +46,10 @@
 │       └── sync-dataset.yml   # GitHub Actions: サブモジュール更新時に自動再生成
 ├── .claude/settings.json      # Claude Code 設定（Stop フック登録）
 ├── .codex/hooks.json          # GPT Codex 設定（Stop フック登録）
+├── .codex/config.toml         # GPT Codex 設定（AGENTS.md の読込上限）
 ├── AGENTS.md                  # AI エージェント設定の正典（SSOT）
 ├── CLAUDE.md                  # Claude 向けアダプタ
+├── SOUL.md                    # ロールプレイ仕様の正典（扇一春）
 ├── LICENCE                    # CC BY-NC 4.0（サブモジュールから継承）
 └── NOTICE.md                  # 帰属表示・AI 学習利用条件
 ```
