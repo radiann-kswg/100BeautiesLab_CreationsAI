@@ -271,3 +271,27 @@ test('内容ポリシー: 上流に宣言が無ければ null、形が崩れて�
   assert.equal(buildContentPolicySummary(undefined), null);
   assert.throws(() => buildContentPolicySummary({ Items: [] }), /unexpected shape/);
 });
+
+test('内容ポリシー: 解釈できないセルや列は禁止を落とさず例外にする', () => {
+  const base = () => ({
+    Levels: { NG: { AI_Content: 'prohibited' } },
+    Violations: [],
+    Groups: [{ Label_JP: 'A列' }],
+    Items: [{ Label_JP: '項目', Levels: ['NG'], Raw: ['NG'] }],
+    Notes: [],
+    Works: { '#Works_A': 0 },
+  });
+  const broken = mutate => { const u = base(); mutate(u); return u; };
+  assert.deepEqual(buildContentPolicySummary(base()).by_work['#Works_A'].prohibited.map(x => x.raw), ['NG']);
+  // AI_Content の欠落・未知の値・未定義の段階参照（Object.prototype のキーを含む）
+  for (const u of [
+    broken(u => { u.Levels.NG = {}; }),
+    broken(u => { u.Levels.NG.AI_Content = 'forbidden'; }),
+    broken(u => { u.Items[0].Levels = ['Unknown']; }),
+    broken(u => { u.Items[0].Levels = ['toString']; }),
+    broken(u => { u.Items[0].Levels = []; }),
+    broken(u => { u.Works['#Works_A'] = 3; }),
+  ]) {
+    assert.throws(() => buildContentPolicySummary(u), /refusing to drop content restrictions silently/);
+  }
+});

@@ -307,17 +307,36 @@ export function getTextRPInferencePolicy(worksHidden, dbEntry, charData) {
  *
  * 段階の解釈（禁止 / 要許可）は上流の Levels[*].AI_Content だけを使い、ここでは線引きを持たない。
  * 上流に宣言が無い（宣言を持たない古い addon-ai-tag を pin している）ときは null。
- * 宣言があるのに形が崩れているときは、禁止を黙って落とさないよう例外にする。
+ * 宣言があるのに形が崩れているとき（未知の段階・AI_Content、列数の不一致、存在しない列を指す作品）は、
+ * 禁止を黙って落とさないよう例外にする。
  */
+const CONTENT_CLASSES = new Set(['notRestricted', 'permitRequired', 'prohibited']);
+
 export function buildContentPolicySummary(upstream) {
   if (upstream == null) return null;
   const { Levels, Violations, Groups, Items, Notes, Works, Source } = upstream;
   if (![Violations, Groups, Items, Notes].every(Array.isArray) || !Levels || !Works) {
     throw new Error('ai_content_policy.json has an unexpected shape; refusing to drop content restrictions silently.');
   }
+  const fail = why => { throw new Error(`ai_content_policy.json ${why}; refusing to drop content restrictions silently.`); };
+  // 全セルを先に分類する。未知の段階や AI_Content は、一覧から黙って落とさず例外にする
+  const classes = Items.map(item => {
+    if (!Array.isArray(item?.Levels) || item.Levels.length !== Groups.length) {
+      fail(`item "${item?.Label_JP}" has Levels that do not match Groups`);
+    }
+    return item.Levels.map(level => {
+      if (level === null) return 'seeNotes';
+      const content = Object.hasOwn(Levels, level) ? Levels[level]?.AI_Content : undefined;
+      if (!CONTENT_CLASSES.has(content)) fail(`item "${item.Label_JP}" uses level "${level}" without a known AI_Content`);
+      return content;
+    });
+  });
+  for (const [workKey, group] of Object.entries(Works)) {
+    if (!Groups[group]) fail(`work ${workKey} points to a missing group ${group}`);
+  }
   const labels = (group, wanted) => Items
-    .filter(item => (item.Levels[group] === null ? 'seeNotes' : Levels[item.Levels[group]]?.AI_Content) === wanted)
-    .map(item => ({ label_ja: item.Label_JP, label_en: item.Label_EN, raw: item.Raw[group] }));
+    .filter((_, i) => classes[i][group] === wanted)
+    .map(item => ({ label_ja: item.Label_JP, label_en: item.Label_EN, raw: item.Raw?.[group] ?? null }));
   return {
     note: '内容面の制限（原著作者のガイドライン「違反行為」「二次創作作品の OK/NG リスト」の機械可読版）。'
       + ' AI 学習・生成そのものの可否は ai_training_policy（AI_Optout 系）で別に判定します。',
