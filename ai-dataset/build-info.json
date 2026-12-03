@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T15:20:56+09:00",
-  "submodule_commit": "87270d4b9a7f6e4ea5f3d18bbe12f031e2d405aa",
+  "generated_at": "2026-12-03T16:08:28+09:00",
+  "submodule_commit": "935ae0fc59f38c89e82353ed31dcee2a89ac52f6",
   "source_repo": "https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
   "licence": "http://creativecommons.org/licenses/by-nc/4.0/",
   "total_works": 11,
@@ -36,7 +36,7 @@
     "with_tails_unit": 193
   },
   "roleplay_prompt_stats": {
-    "with_roleplay_prompt": 63
+    "with_roleplay_prompt": 102
   },
   "image_ref_stats": {
     "resolved": 536,
