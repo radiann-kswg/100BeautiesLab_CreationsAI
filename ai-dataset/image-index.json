@@ -1,6 +1,6 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-03T16:08:28+09:00",
+  "_generated_at": "2026-12-04T10:06:08+09:00",
   "_path_base": "creations-db/",
   "works": {
     "#Works_NumberTales": {
@@ -6352,7 +6352,12 @@
         {
           "key": "#DB_Primary",
           "allowed": 0,
-          "total": 101
+          "total": 98
+        },
+        {
+          "key": "#DB_PrimaryHuman",
+          "allowed": 0,
+          "total": 3
         }
       ],
       "images": [],
@@ -6438,8 +6443,8 @@
         },
         {
           "key": "#Ref_Race",
-          "allowed": 11,
-          "total": 11
+          "allowed": 14,
+          "total": 14
         },
         {
           "key": "#Ref_Faction",

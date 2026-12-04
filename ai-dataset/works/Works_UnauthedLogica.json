@@ -1,6 +1,6 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-03T16:08:28+09:00",
+  "_generated_at": "2026-12-04T10:06:08+09:00",
   "work_key": "#Works_UnauthedLogica",
   "dir_name": "Works_UnauthedLogica",
   "title_ja": "アンオースドロジカ",
@@ -44,12 +44,19 @@
     {
       "path": "data/Works_UnauthedLogica/DataBases/db_PrimaryMobs.json",
       "ai_training": {
+        "allowed": true,
+        "reason": "AI_Optout / DB_Hidden / Works_Hidden are not set for this DB. This DB is opted in for AI training/generation use."
+      }
+    },
+    {
+      "path": "data/Works_UnauthedLogica/DataBases/db_Primary.json",
+      "ai_training": {
         "allowed": false,
         "reason": "AI_Optout: true is set in db_meta.json for this DB. This DB is opted out of AI training/generation use."
       }
     },
     {
-      "path": "data/Works_UnauthedLogica/DataBases/db_Primary.json",
+      "path": "data/Works_UnauthedLogica/DataBases/db_PrimaryHuman.json",
       "ai_training": {
         "allowed": false,
         "reason": "AI_Optout: true is set in db_meta.json for this DB. This DB is opted out of AI training/generation use."
@@ -2285,11 +2292,11 @@
     },
     {
       "id": "零 零",
-      "db_key": "#DB_Primary",
+      "db_key": "#DB_PrimaryHuman",
       "display_name": "千歳 玲",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_Primary",
+        "db_key": "#DB_PrimaryHuman",
         "index": {
           "Model.ModelSeries": "notModel",
           "Model.Num": "0",
@@ -2305,11 +2312,11 @@
     },
     {
       "id": "零 百",
-      "db_key": "#DB_Primary",
+      "db_key": "#DB_PrimaryHuman",
       "display_name": "千歳 励",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_Primary",
+        "db_key": "#DB_PrimaryHuman",
         "index": {
           "Model.ModelSeries": "notModel",
           "Model.Num": "00",
@@ -2325,11 +2332,11 @@
     },
     {
       "id": "六花 雙葉\nクィーン・トゥエルヴ",
-      "db_key": "#DB_Primary",
+      "db_key": "#DB_PrimaryHuman",
       "display_name": "六花 雙葉\nクィーン・トゥエルヴ",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_Primary",
+        "db_key": "#DB_PrimaryHuman",
         "index": {
           "Model.ModelSeries": "notModel",
           "Model.Num": "Q",
