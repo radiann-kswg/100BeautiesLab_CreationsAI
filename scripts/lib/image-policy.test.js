@@ -50,7 +50,7 @@ test('画像ポリシー: typedef・個別・上位・連名の拒否を全出�
     { Costume: 'stage', Costume_JP: '舞台衣装', Costume_EN: 'Stage Costume', AI_Optout: true },
   ]);
   write('data/Works_Test/DataBases/db_meta.json', { Databases: {
-    '#DB_Primary': { DB_Layer: 'DataBases', AI_Optout: false },
+    '#DB_Primary': { DB_Layer: 'DataBases', AI_Optout: false, _Secondaries: [{ sec_Category: 'fan', AI_Optout: null }] },
     '#DB_Secondary': { DB_Layer: 'DataBases', AI_Optout: true },
     // 非推奨（null）の DB は利用でき、代表参照に選ばれない
     '#DB_Soft': { DB_Layer: 'DataBases', AI_Optout: null },
@@ -109,6 +109,7 @@ test('画像ポリシー: typedef・個別・上位・連名の拒否を全出�
     // 進捗素材（Images_WIP）は利用できるが、代表参照は完成絵から選ぶ
     { Num: 10, Progress: 'ready', Images: { corefolder_PNGPath: ['wip-main', 'final'] }, Images_WIP: { corefolder_PNGPath: ['wip-main'] } },
     // 非推奨 DB が部位図（Images 以外）で宣言した画像を借りても、代表参照には選ばない（PR #12 Codex 指摘）
+    { Num: 12, Progress: 'ready', sec_Category: 'fan', Images: { corefolder_PNGPath: ['fan-art'] } },
     { Num: 11, Progress: 'ready', Images: { concept_PNGName: { _DBCrossLinkPath: { _DB: 'Soft', _Field: 'concept_PNGName', _IsoPath: '../attr/mark/soft-detail' } } } },
   ];
   write('data/Works_Test/Dictionaries/dict_Formation.json', [{ Formation: 'corefolder' }, { Formation: 'humanoid' },
@@ -144,7 +145,7 @@ test('画像ポリシー: typedef・個別・上位・連名の拒否を全出�
   write('data/Works_Hidden/DataBases/db_Primary.json', [{ Num: 4 }]);
   for (const [db, folder, name] of [['Primary', 'concept', 'joint'], ['Primary', 'conceptAlt', 'typed'],
     ['Primary', 'corefolder', 'keep'], ['Primary', 'corefolder', 'file'], ['Secondary', 'concept', 'upper'],
-    ['Primary', 'concept', 'orphan'], ['Soft', 'concept', 'soft'], ['Soft', 'attr/mark', 'soft-detail'], ['Primary', 'corefolder', 'wip-main'], ['Primary', 'corefolder', 'final'], ['Primary', 'concept', 'unready-ref'], ['Primary', 'concept', 'optout-ref'],
+    ['Primary', 'concept', 'orphan'], ['Soft', 'concept', 'soft'], ['Soft', 'attr/mark', 'soft-detail'], ['Primary', 'corefolder', 'fan-art'], ['Primary', 'corefolder', 'wip-main'], ['Primary', 'corefolder', 'final'], ['Primary', 'concept', 'unready-ref'], ['Primary', 'concept', 'optout-ref'],
     ['Primary', 'attr/custom/nested', 'detail'],
     ['Primary', 'attr/wing', 'standalone'], ['Secondary', 'attr/custom', 'detail'],
     ['Secondary', 'attr/numberMark', 'detail-missing'],
@@ -202,6 +203,9 @@ test('画像ポリシー: typedef・個別・上位・連名の拒否を全出�
   const softDetail = image('Soft', 'attr/mark', 'soft-detail');
   assert.deepEqual(primary('11').images.concept, [softDetail]);
   assert.equal(primary('11').preferred_reference_images, null);
+  assert.deepEqual([primary('12').ai_training.allowed, primary('12').ai_training.discouraged], [true, true]);
+  assert.equal(primary('12').preferred_reference_images, null);
+  assert.equal(primary('10').ai_training.discouraged, undefined);
   assert.deepEqual(primary('10').images.corefolder, [image('Primary', 'corefolder', 'wip-main'), finalImage]);
   assert.deepEqual(primary('10').preferred_reference_images, { common: { main: finalImage },
     forms: { corefolder: { main: finalImage, corefolder: finalImage } } });
@@ -210,7 +214,7 @@ test('画像ポリシー: typedef・個別・上位・連名の拒否を全出�
     [pair, image('Primary', 'corefolder', 'keep'), image('Primary', 'concept', 'unready-ref'), ...newYear,
       detailImage, image('Primary', 'attr/wing', 'standalone'),
       image('Primary', 'attr/numberMark', 'stage-detail'), referenceImage, localizationImage,
-      image('Soft', 'concept', 'soft'), image('Primary', 'corefolder', 'wip-main'), finalImage, softDetail].sort());
+      image('Soft', 'concept', 'soft'), image('Primary', 'corefolder', 'wip-main'), finalImage, softDetail, image('Primary', 'corefolder', 'fan-art')].sort());
   const detailEntry = index.works['#Works_Test'].images.find(entry => entry.path === detailImage);
   assert.equal(detailEntry.category, null);
   index.works['#Works_Test'].images = index.works['#Works_Test'].images.filter(entry => entry.path !== detailImage);

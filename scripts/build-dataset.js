@@ -535,7 +535,10 @@ async function main() {
           charData.Num ?? charData.ID ?? charData.Id ?? charData.id ??
           charData.Key ?? charData.Code ?? charData.Name_JP ?? charData.Term_JP ?? charData.Name ?? idx
         );
-        const charPolicy = getCharacterAIPolicy(dbPolicy, charData, secondaryOptout, progressUnready.values);
+        let charPolicy = getCharacterAIPolicy(dbPolicy, charData, secondaryOptout, progressUnready.values);
+        // カテゴリの非推奨（_Secondaries の null）は画像側と同じ 3 軸マッチャで決める
+        if (charPolicy.allowed && dbEntry._Secondaries?.length
+          && getImageRecordPolicy(workTopMeta, dbEntry, charData, null).discouraged) charPolicy = discourage(charPolicy);
         const recordPermittedImage = value => charPolicy.allowed && permittedImage(value);
 
         // 画像パスを解決（未解決の参照は捨てずに記録し、ビルド末尾でまとめて報告する）

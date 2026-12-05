@@ -14,7 +14,7 @@
  *
  *  「二次創作カテゴリ」レイヤー——Databases["#DB_X"]._Secondaries[*]
  *    AI_Optout:  true  → 該当カテゴリのレコードを抑止 → allowed: false
- *    AI_Optout:  null  → 該当カテゴリのレコードを非推奨にする（discouraged: true）
+ *    AI_Optout:  null  → 3 軸（タイトル・カテゴリ・作者）で一致したレコードを非推奨にする（getImageRecordPolicy）
  *
  *  層の合成は Strong Kleene の or（true＝除外 ＞ null＝非推奨 ＞ false＝通常）。
  *
@@ -72,8 +72,7 @@ const COMMONS_SUPPLIED_POLICY_FIELDS = ['Progress', 'isPrivate', 'AI_TextRP_Allo
 
 /**
  * _Secondaries の各カテゴリが持つ AI_Optout を集約して返す。
- * sec_SeriesTitle → true（除外）/ null（非推奨）のマップと、null タイトルのデフォルト値を返す。
- * 同じタイトルに複数のカテゴリがあれば orOptout で合成する（除外が勝つ）。
+ * sec_SeriesTitle → true のマップと、null タイトルのデフォルトフラグを返す。
  *
  * 注: 上流は b2fd210 でこの判定を sec_SeriesTitle 単独キーから 3 軸マッチャ
  * (sec_SeriesTitle / sec_Category / sec_DesignedBy) へ作り替えている。本実装は旧方式のままで、
@@ -81,26 +80,21 @@ const COMMONS_SUPPLIED_POLICY_FIELDS = ['Progress', 'isPrivate', 'AI_TextRP_Allo
  * 同一 DB に共存すると誤判定する。現行データでは共存しないため出力は上流と一致する。
  * 移植する場合の参照元: creations-db/tools/patch-aihints.mjs の findSecondaryDef()。
  *
- * null（非推奨）は除外と違って安全側に広げる理由が無いので、タイトル以外の条件を持つカテゴリの null は
- * ここで集約しない。その一致は getImageRecordPolicy() の 3 軸マッチャだけが判定する。
- * ponytail: テキスト側の ai_training.discouraged には条件付きカテゴリの null が載らない（画像の代表参照からは外れる）。
- * 必要になったらテキスト側も 3 軸マッチャへ移す。
+ * null（非推奨）はここでは集約しない。カテゴリの非推奨は getImageRecordPolicy() の 3 軸マッチャで選んだ
+ * カテゴリだけから決める（既定カテゴリを含む）。除外（true）と違い、安全側へ広げる理由が無いため。
  *
  * @param {object|null} dbEntry  DataBases/db_meta.json の Databases["#DB_X"] エントリ
- * @returns {{ map: Map<string,true|null>, defaultOptout: boolean|null }}
+ * @returns {{ map: Map<string,boolean>, defaultOptout: boolean }}
  */
-const OTHER_SECONDARY_CONDITIONS = ['SecondarySeriesTitle', 'SecondarySeriesTitle_EN', 'sec_Category', 'SecondaryCategory', 'sec_DesignedBy', 'SecondaryDesignedBy'];
-
 export function buildSecondaryOptoutMap(dbEntry) {
   const map = new Map();
   let defaultOptout = false;
   for (const sec of (dbEntry?._Secondaries ?? [])) {
-    if (sec.AI_Optout !== true && sec.AI_Optout !== null) continue;
-    if (sec.AI_Optout === null && OTHER_SECONDARY_CONDITIONS.some(key => [sec[key] ?? []].flat().length)) continue;
+    if (sec.AI_Optout !== true) continue;
     if (sec.sec_SeriesTitle != null) {
-      map.set(sec.sec_SeriesTitle, orOptout(map.get(sec.sec_SeriesTitle), sec.AI_Optout));
+      map.set(sec.sec_SeriesTitle, true);
     } else {
-      defaultOptout = orOptout(defaultOptout, sec.AI_Optout);
+      defaultOptout = true;
     }
   }
   return { map, defaultOptout };
@@ -238,7 +232,7 @@ export function getAITrainingPolicy(worksHidden, dbEntry) {
  *
  * @param {{ allowed: boolean, reason: string }} dbPolicy  DB 層ポリシー
  * @param {object}  charData  キャラクターレコード（_Commons 継承済み）
- * @param {{ map: Map<string,true|null>, defaultOptout: boolean|null }|null} secondaryOptout
+ * @param {{ map: Map<string,boolean>, defaultOptout: boolean }|null} secondaryOptout
  * @param {Set<string>|null} progressUnready  buildProgressUnreadySet().values
  * @returns {{ allowed: boolean, discouraged?: true, reason: string }}
  */
@@ -249,13 +243,16 @@ export function getCharacterAIPolicy(dbPolicy, charData, secondaryOptout = null,
   if (charData?.AI_Optout === true) {
     return { allowed: false, reason: 'AI_Optout: true is set on this character record.' };
   }
-  let categoryOptout = false;
   if (dbPolicy.allowed && secondaryOptout) {
     const { map, defaultOptout } = secondaryOptout;
-    const seriesTitle = charData?.sec_SeriesTitle ?? null;
-    categoryOptout = seriesTitle == null ? defaultOptout : map.has(seriesTitle) ? map.get(seriesTitle) : false;
-    if (categoryOptout === true) {
-      return { allowed: false, reason: AI_TRAINING_DISALLOWED_SECONDARY_CATEGORY };
+    if (map.size > 0 || defaultOptout) {
+      const seriesTitle = charData?.sec_SeriesTitle ?? null;
+      const isOptout = seriesTitle != null
+        ? map.get(seriesTitle) === true
+        : defaultOptout;
+      if (isOptout) {
+        return { allowed: false, reason: AI_TRAINING_DISALLOWED_SECONDARY_CATEGORY };
+      }
     }
   }
   if (dbPolicy.allowed && progressUnready) {
@@ -265,7 +262,7 @@ export function getCharacterAIPolicy(dbPolicy, charData, secondaryOptout = null,
       return { allowed: false, reason: aiTrainingDisallowedProgressUnready(progress) };
     }
   }
-  return categoryOptout === null ? discourage(dbPolicy) : dbPolicy;
+  return dbPolicy;
 }
 
 /** 画像は壊れた権利メタを許可せず、カテゴリの追加条件・既定拒否も確認する。 */

@@ -242,14 +242,13 @@ test('画像: 不正型の上位メタを拒否し、カテゴリ既定と3軸�
 test('非推奨: 作品・DB・カテゴリの AI_Optout: null は許可のまま discouraged を付け、true が勝つ（Kleene or）', () => {
   const db = getAITrainingPolicy(false, { AI_Optout: null });
   assert.deepEqual([db.allowed, db.discouraged], [true, true]);
-  const secondary = buildSecondaryOptoutMap({ _Secondaries: [
-    { sec_SeriesTitle: 'A', AI_Optout: null }, { sec_SeriesTitle: 'A', AI_Optout: true }, { sec_SeriesTitle: 'B', AI_Optout: null },
-  ] });
-  assert.equal(secondary.map.get('A'), true);
-  const allowed = { allowed: true, reason: AI_TRAINING_ALLOWED_REASON };
-  assert.equal(getCharacterAIPolicy(allowed, { sec_SeriesTitle: 'A' }, secondary).allowed, false);
-  assert.equal(getCharacterAIPolicy(allowed, { sec_SeriesTitle: 'B' }, secondary).discouraged, true);
-  assert.equal(getCharacterAIPolicy(allowed, { sec_SeriesTitle: 'C' }, secondary).discouraged, undefined);
+  // カテゴリの null はタイトル単独マップに集約せず、3 軸マッチャ（画像側）だけで決める
+  const secondary = buildSecondaryOptoutMap({ _Secondaries: [{ sec_SeriesTitle: 'A', AI_Optout: null }, { AI_Optout: null }] });
+  assert.deepEqual([secondary.map.size, secondary.defaultOptout], [0, false]);
+  const byTitle = { _Secondaries: [{ sec_SeriesTitle: 'A', AI_Optout: null }, { sec_SeriesTitle: 'A', AI_Optout: true }, { sec_SeriesTitle: 'B', AI_Optout: null }] };
+  assert.equal(getImageRecordPolicy({}, byTitle, { sec_SeriesTitle: 'A' }).allowed, false);
+  assert.equal(getImageRecordPolicy({}, byTitle, { sec_SeriesTitle: 'B' }).discouraged, true);
+  assert.equal(getImageRecordPolicy({}, byTitle, { sec_SeriesTitle: 'C' }).discouraged, undefined);
   // 非推奨でも isPrivate・レコードの true・Progress の AI_Unready は除外する
   assert.equal(getCharacterAIPolicy(db, { isPrivate: true }).allowed, false);
   assert.equal(getCharacterAIPolicy(db, { AI_Optout: true }).allowed, false);
@@ -269,6 +268,10 @@ test('非推奨: 作品・DB・カテゴリの AI_Optout: null は許可のま�
   const byTitleAndCategory = { _Secondaries: [{ sec_SeriesTitle: 'S', sec_Category: 'fan', AI_Optout: null }] };
   assert.equal(getImageRecordPolicy({}, byTitleAndCategory, { sec_SeriesTitle: 'S', sec_Category: 'other' }).discouraged, undefined);
   assert.equal(getImageRecordPolicy({}, byTitleAndCategory, { sec_SeriesTitle: 'S', sec_Category: 'fan' }).discouraged, true);
+  // 明示カテゴリに一致したら既定カテゴリの null は適用しない
+  const withDefault = { _Secondaries: [{ AI_Optout: null }, { sec_Category: 'original', AI_Optout: false }] };
+  assert.equal(getImageRecordPolicy({}, withDefault, { sec_Category: 'original' }).discouraged, undefined);
+  assert.equal(getImageRecordPolicy({}, withDefault, { sec_Category: 'other' }).discouraged, true);
 });
 
 // 内容ポリシー: 禁止を黙って落とす・勝手に線引きを変える、のどちらも起こさないことを固定する
