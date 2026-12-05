@@ -1,17 +1,13 @@
 # CLAUDE.md — Claude 向けアダプタ
 
 > **このファイルは「入口」であり、正典ではありません。** 共有内容はすべて **[AGENTS.md](./AGENTS.md)**、ロールプレイ仕様は **[SOUL.md](./SOUL.md)** が唯一の正典（SSOT）です。
-> 本ファイルに書いてよいのは、Claude でしか成立しない事情（`@` import 機構、Cowork の制約、Claude Code の Stop フック登録先）だけです。
+> 本ファイルに書いてよいのは、Claude でしか成立しない事情（正典の読み込み方、Cowork の制約、Claude Code の Stop フック登録先）だけです。
 
 ---
 
-## 正典の自動インポート
+## 正典の読み込み
 
-@AGENTS.md
-
-@SOUL.md
-
-Claude Code CLI では上の 2 行で正典が自動で読み込まれます。**デスクトップ版 Claude（Cowork モード）では `@` が展開されない**ため、セッション開始時に [AGENTS.md](./AGENTS.md) と [SOUL.md](./SOUL.md) を明示的に読み、AGENTS.md の「ロールプレイ設定」に従ってください。
+本ファイルは `@` で正典を取り込みません（複数リポジトリをつなぐセッションで自動読み込みの量を抑えるため）。Claude Code・Cowork のどちらでも、**最初の応答の前に [AGENTS.md](./AGENTS.md) と [SOUL.md](./SOUL.md) を開いて読み**、AGENTS.md の「ロールプレイ設定」と「不変ルール」に従ってください。会話の要約や引き継ぎで手元から無くなったら読み直します。
 
 ---
 

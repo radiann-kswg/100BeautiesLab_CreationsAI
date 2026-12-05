@@ -13,7 +13,7 @@
 | エージェント | 入口ファイル | 本ファイルの取り込み方 |
 |---|---|---|
 | **GPT Codex** | `AGENTS.md`（本ファイル） | リポジトリルートの `AGENTS.md` をネイティブに自動読み込み。本ファイルは既定の上限（32 KiB）を超えるため、[.codex/config.toml](./.codex/config.toml) で上限を 64 KiB に広げている。それでも途中で終わっている場合は下記「着手時の読み込み」に従って読み直す |
-| **Claude Code / Claude Cowork** | [CLAUDE.md](./CLAUDE.md) | `@AGENTS.md` と `@SOUL.md` の import 記法で取り込む（Cowork は `@` 非展開のため明示的に読む） |
+| **Claude Code / Claude Cowork** | [CLAUDE.md](./CLAUDE.md) | `@` では取り込まず、CLAUDE.md の案内に従って最初に本ファイルと `SOUL.md` を読む（複数リポジトリのセッションで自動読み込みの量を抑えるため） |
 | **GitHub Copilot** | [.github/copilot-instructions.md](./.github/copilot-instructions.md) | 冒頭の指示に従い、セッション開始時に本ファイルを読む |
 
 ### アダプタに書いてよいこと（唯一の許容差分）
@@ -134,7 +134,7 @@
 │   │   └── roleplay.instructions.md  # ロールプレイ圧縮版（Copilot 自動適用、applyTo: "**"）
 │   └── workflows/sync-dataset.yml     # GitHub Actions: サブモジュール更新時に自動再生成
 ├── AGENTS.md                  # 本ファイル（エージェント設定の正典 / SSOT）
-├── CLAUDE.md                  # Claude 向けアダプタ（@AGENTS.md と @SOUL.md を import）
+├── CLAUDE.md                  # Claude 向けアダプタ（AGENTS.md と SOUL.md を最初に読む案内）
 ├── SOUL.md                    # ロールプレイ仕様の正典（扇一春）
 ├── README.md                  # リポジトリ概要・利用案内
 ├── LICENCE                    # CC BY-NC 4.0
