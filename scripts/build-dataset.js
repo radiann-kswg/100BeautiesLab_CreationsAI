@@ -33,6 +33,7 @@ import {
   buildProgressUnreadySet,
   buildSecondaryOptoutMap,
   buildContentPolicySummary,
+  discourage,
   getAITrainingPolicy,
   getCharacterAIPolicy,
   getTextRPInferencePolicy,
@@ -277,9 +278,9 @@ async function main() {
     policy_source: {
       works_hidden:           'data/db_meta.json — CreationWorks["#Works_<Name>"].Works_Hidden（作品単位の非公開）',
       db_hidden:              'data/Works_<work>/DataBases/db_meta.json — Databases["#DB_<Name>"].DB_Hidden（DB単位の非公開）',
-      ai_optout:              'data/Works_<work>/DataBases/db_meta.json — Databases["#DB_<Name>"].AI_Optout（DB単位の AI 学習オプトアウト。権利軸）',
+      ai_optout:              'data/db_meta.json — CreationWorks["#Works_<Name>"].AI_Optout と data/Works_<work>/DataBases/db_meta.json — Databases["#DB_<Name>"].AI_Optout（作品・DB単位の AI 学習オプトアウト。権利軸。true=除外 / null=非推奨 / false・省略=通常）',
       record_ai_optout:       'data/Works_<work>/DataBases/db_*.json — <record>.AI_Optout（公開状態・Progressと独立したレコード単位の権利指定）',
-      secondary_category_optout: 'data/Works_<work>/DataBases/db_meta.json — Databases["#DB_<Name>"]._Secondaries[*].AI_Optout（二次創作カテゴリ別 AI 学習オプトアウト。権利軸）',
+      secondary_category_optout: 'data/Works_<work>/DataBases/db_meta.json — Databases["#DB_<Name>"]._Secondaries[*].AI_Optout（二次創作カテゴリ別 AI 学習オプトアウト。権利軸。true=除外 / null=非推奨 / false・省略=通常）',
       is_private:             'data/Works_<work>/DataBases/db_*.json — <record>.isPrivate（レコード単位の非公開）',
       progress_unready:       'data/db_meta.json — General.$VarsDef.$EnumDef_Progress[*].AI_Unready（進捗段階ごとの「AI 学習へ供する内容が無い」宣言。充填軸。未宣言のエントリは isForSecondary === true をフォールバックとして使う）',
       image_optout: 'Images field typedef AI_Optout / record.Images_AIOptout (exact raw field/value match). Any denied co-reference denies the physical image globally; unknown image permission is denied.',
@@ -290,6 +291,9 @@ async function main() {
     // AI_Optout（権利軸）と AI_Unready（充填軸）は意味が異なる。両者を混同しないこと。
     axis_semantics: {
       ai_optout: 'AI_Optout: true は「権利上 AI 学習・生成へ供してはならない」という原著作者の表明です。',
+      ai_optout_discouraged: 'AI_Optout: null（作品・DB・カテゴリ）は「非推奨」です。利用は許可し（allowed: true）、ai_training.discouraged: true を付けます。'
+        + ' 層の合成は Strong Kleene の or（true が一つでもあれば除外、無ければ null が一つでもあれば非推奨）。レコードの AI_Optout は boolean のみです。'
+        + ' 非推奨の画像（AI_Optout: null・isAIGeneration・isWIP を含む）は preferred_reference_images と derived AIHints の reference_images に選びません。',
       ai_unready: 'AI_Unready: true は「制作が進んでおらず AI 学習へ供する内容が無い」という状態を表すだけで、権利上の可否とは無関係です。'
         + ' AI_Unready: false は AI 学習の許諾を意味しません。権利上の可否を表明するのは AI_Optout のみです。',
     },
@@ -299,6 +303,7 @@ async function main() {
       'manifest.jsonl をそのまま使う場合: record.ai_training.allowed === true のレコードのみを採用してください。',
       'あるいは manifest-training.jsonl を使えば、許可済みレコードのみが含まれます。',
       'image-index.json / works/<Work>.json にも ai_training フラグが付与されています。',
+      'ai_training.discouraged === true のレコードは利用できますが、公式デザインの代表参照としては使わないでください。',
       'image-index.json の allowed_db_keys は「許可レコードを 1 件以上含む DB」を示す粗いフィルタです。'
         + '同じ DB でも許可・不許可はレコード単位で分かれるため、画像の利用可否は manifest.jsonl の各レコードの images と ai_training で判断してください。',
     ],
@@ -460,7 +465,9 @@ async function main() {
       if (!dbMetaKey.startsWith('#DB_') && !dbMetaKey.startsWith('#Ref_')) continue;
       if (!dbEntry || typeof dbEntry !== 'object' || Array.isArray(dbEntry)) continue;
 
-      const dbPolicy = getAITrainingPolicy(worksHidden, dbEntry);
+      // 作品の AI_Optout も DB と同じ三値で重ねる（画像側の getImageRecordPolicy と同じ規則）
+      const workPolicy = getAITrainingPolicy(worksHidden || workTopMeta.AI_Optout === true, dbEntry);
+      const dbPolicy = workTopMeta.AI_Optout === null ? discourage(workPolicy) : workPolicy;
       const secondaryOptout = buildSecondaryOptoutMap(dbEntry);
 
       // DB ファイルパスを db_meta エントリから解決
@@ -578,10 +585,13 @@ async function main() {
         // allowed レコードへ参照画像中心の最小 scaffold を補う（derived）。原レコード data は変更しない。
         // 消費側が「上流が整備したもの」と「こちらの生成物」を取り違えないよう ai_hints_source で必ず区別する。
         const sourceAiHints = charData.AIHints ?? null;
+        // 非推奨の画像は利用できるが、代表参照の自動選定（derived の reference_images を含む）には使わない
+        const referenceCandidates = Object.fromEntries(Object.entries(images)
+          .map(([key, values]) => [key, values.filter(value => !imagePermissions.isDiscouraged(typeof value === 'string' ? value : value.path))]));
         const derivedAiHints = sourceAiHints ? null : buildDerivedAiHints({
           workKey,
           charData,
-          images,
+          images: referenceCandidates,
           aiTrainingAllowed: charPolicy.allowed,
         });
         const aiHints = sourceAiHints ?? derivedAiHints;
@@ -629,7 +639,7 @@ async function main() {
 
         // source AIHints の reference_images は公開 URL 中心なので、オフライン処理向けに
         // サブモジュール基点のローカルパスで同じ役割を用意する
-        const preferredReferenceImages = buildPreferredReferenceImages(images);
+        const preferredReferenceImages = buildPreferredReferenceImages(referenceCandidates);
 
         const charEntry = {
           id: charId,
@@ -1296,9 +1306,18 @@ export function resolveCharacterImages(workDir, charId, charData, dbMetaKey, unr
   return images;
 }
 
-/** 全DBの補完済みレコードから、実画像の許可・拒否を先に集計する。 */
+/**
+ * 全DBの補完済みレコードから、実画像の許可・拒否を先に集計する。
+ * 非推奨（フィールド・ファイルの判定が null、または作品・DB・カテゴリの AI_Optout: null）の画像も集め、
+ * 戻り値の isDiscouraged() で代表参照の自動選定から外せるようにする。許否は変えない。
+ */
 export async function collectSourceImagePermissions(client, creationWorks, progressUnready, imagePolicy, artAppearances = new Map()) {
   const permissions = createImagePermissionIndex();
+  const discouraged = new Set();
+  const discourage = value => {
+    const key = imagePolicy.canonicalAIImagePath(value);
+    if (key) discouraged.add(key);
+  };
   const globalType = readJSON(path.join(DATA_DIR, 'db_type.json'));
   for (const [workKey, top] of Object.entries(creationWorks)) {
     const dirName = top.Works_Dir || workKey.replace(/^#/, '');
@@ -1393,9 +1412,13 @@ export async function collectSourceImagePermissions(client, creationWorks, progr
           for (const value of values) {
             const resolved = resolveImageArrayEntry(value, path.join(base, folder), field, path.basename(workDir));
             if (!resolved) continue;
-            const optedOut = imagePolicy.isImageOptedOut(record, imageFields, field, value);
+            // true＝除外、null＝非推奨（AI_Optout: null・AI 生成・進捗の印）、false＝通常
+            const optout = imagePolicy.resolveAssetAIOptout(record, imageFields, field, value);
+            const optedOut = optout === true;
             // 別DBへの参照だけでは参照先の許諾を立証しない。参照先自身の宣言を必要とする。
             const owned = typeof value === 'string' && resolved.startsWith(path.relative(SUBMODULE, base).replace(/\\/g, '/') + '/');
+            // 非推奨はどの参照元からでも同じ実画像へ効かせる（Worker の discouraged と同じ規則）。上位の null は持ち主の画像だけ
+            if (optout === null || (owned && policy.discouraged)) discourage(resolved);
             if (owned) permissions.add(resolved, policy.allowed && !optedOut);
             // 参照元からの拒否は権利軸だけ伝える。充填軸（Progress の AI_Unready）は持ち主の判定に任せる。
             else if (optedOut || !getImageRecordPolicy(top, dbEntry, record, null).allowed) permissions.add(resolved, false);
@@ -1404,7 +1427,7 @@ export async function collectSourceImagePermissions(client, creationWorks, progr
       }
     }
   }
-  return permissions;
+  return { ...permissions, isDiscouraged: value => discouraged.has(imagePolicy.canonicalAIImagePath(value)) };
 }
 
 /** 原レコード中の画像参照にも同じ許可集合を適用し、除外指定に残るパスを出力しない。 */

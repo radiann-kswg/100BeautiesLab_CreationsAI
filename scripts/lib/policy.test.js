@@ -239,6 +239,31 @@ test('画像: 不正型の上位メタを拒否し、カテゴリ既定と3軸�
   assert.doesNotThrow(() => getImageRecordPolicy({ Works_Hidden: null }, { DB_Hidden: null }, { isPrivate: null }));
 });
 
+test('非推奨: 作品・DB・カテゴリの AI_Optout: null は許可のまま discouraged を付け、true が勝つ（Kleene or）', () => {
+  const db = getAITrainingPolicy(false, { AI_Optout: null });
+  assert.deepEqual([db.allowed, db.discouraged], [true, true]);
+  const secondary = buildSecondaryOptoutMap({ _Secondaries: [
+    { sec_SeriesTitle: 'A', AI_Optout: null }, { sec_SeriesTitle: 'A', AI_Optout: true }, { sec_SeriesTitle: 'B', AI_Optout: null },
+  ] });
+  assert.equal(secondary.map.get('A'), true);
+  const allowed = { allowed: true, reason: AI_TRAINING_ALLOWED_REASON };
+  assert.equal(getCharacterAIPolicy(allowed, { sec_SeriesTitle: 'A' }, secondary).allowed, false);
+  assert.equal(getCharacterAIPolicy(allowed, { sec_SeriesTitle: 'B' }, secondary).discouraged, true);
+  assert.equal(getCharacterAIPolicy(allowed, { sec_SeriesTitle: 'C' }, secondary).discouraged, undefined);
+  // 非推奨でも isPrivate・レコードの true・Progress の AI_Unready は除外する
+  assert.equal(getCharacterAIPolicy(db, { isPrivate: true }).allowed, false);
+  assert.equal(getCharacterAIPolicy(db, { AI_Optout: true }).allowed, false);
+  assert.equal(getCharacterAIPolicy(db, { Progress: 'x' }, null, new Set(['x'])).allowed, false);
+  // 画像: 上位の null は許可＋非推奨、上位の true は除外、レコードの null は型エラー
+  for (const [top, dbEntry] of [[{ AI_Optout: null }, {}], [{}, { AI_Optout: null }], [{}, { _Secondaries: [{ AI_Optout: null }] }]]) {
+    const result = getImageRecordPolicy(top, dbEntry, {});
+    assert.deepEqual([result.allowed, result.discouraged], [true, true]);
+  }
+  assert.equal(getImageRecordPolicy({ AI_Optout: null }, { AI_Optout: true }, {}).allowed, false);
+  assert.equal(getImageRecordPolicy({}, { _Secondaries: [{ AI_Optout: null }, { AI_Optout: true }] }, {}).allowed, false);
+  assert.throws(() => getImageRecordPolicy({}, {}, { AI_Optout: null }), /boolean/);
+});
+
 // 内容ポリシー: 禁止を黙って落とす・勝手に線引きを変える、のどちらも起こさないことを固定する
 test('内容ポリシー: 上流の AI_Content だけで禁止・要許可・注釈参照を作品別に振り分ける', () => {
   const upstream = {

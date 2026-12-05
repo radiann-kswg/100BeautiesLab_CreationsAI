@@ -199,13 +199,15 @@ node scripts/build-dataset.js --verbose
 
 | レイヤー | 判定条件 | `allowed` |
 |---|---|---|
-| 作品 | `Works_Hidden: true` | ⛔ false |
+| 作品 | `Works_Hidden: true` または `AI_Optout: true` | ⛔ false |
 | DB | `Databases` にエントリなし（保守的 fallback） | ⛔ false |
 | DB | `DB_Hidden: true` または `AI_Optout: true` | ⛔ false |
 | キャラクター | `isPrivate: true` | ⛔ false |
 | 二次創作カテゴリ | `_Secondaries[*].AI_Optout: true`（レコードの `sec_SeriesTitle` がマップに一致） | ⛔ false |
 | キャラクター | `Progress` が `$EnumDef_Progress` で `AI_Unready` と宣言された値 | ⛔ false |
 | 上記以外 | ✅ true |
+
+**`AI_Optout: null` は「非推奨」。** 作品・DB・二次創作カテゴリの `null` は除外せず（`allowed` は上の判定どおり）、許可レコードに `ai_training.discouraged: true` を付ける。層の合成は Strong Kleene の or（`true` が一つでもあれば除外、無ければ `null` が一つでもあれば非推奨）。非推奨の画像（上位の `null` の持ち主画像、画像fieldの `AI_Optout: null`、`isAIGeneration` / `isWIP` / `Images_AIGeneration` / `Images_WIP`）は利用できるが、`preferred_reference_images` と derived AIHints の `reference_images` には選ばない（`validate-dataset.js` が検査する）。他DBから `_DBCrossLinkPath` で借りた画像は持ち主の判定に従う。レコードの `AI_Optout` は boolean のみ。`?? false` で null を false に潰さないこと。
 
 **`AI_Optout`（権利軸）と `AI_Unready`（充填軸）は別物。** 前者は「権利上 AI 学習へ供してはならない」という原著作者の表明、後者は「制作が進んでおらず供する内容が無い」という状態にすぎない。**`AI_Unready: false` は AI 学習の許諾を意味しない。** 権利上の可否を表明するのは `AI_Optout` のみ。
 
@@ -229,7 +231,7 @@ node scripts/build-dataset.js --verbose
 - 未登録DBは拒否側で走査し、許可元を立証できない画像・未知の参照URLは出力しない。別DB画像へのwrapperだけで参照先の許可を推定しない。未参照画像もインデックスから外れるため、画像件数の減少は期待される。
 - `AppearanceDetail[].img_PNGName` も画像宣言として扱う。同じDBの `Images/<DB>/attr/**` を走査し、宣言された実ファイル名を照合する（拡張子は省略可・大小文字を無視し、ファイル名本体は完全一致）。種類名・番号・別DBの同名ファイルから推定しない。同じDBで名前が曖昧なら生成を停止する。部位図の可否は既存のレコード判定と共有画像の拒否優先に従う。`Images.*` 用の画像単位指定や衣装除外を部位図へ転用しない（61の通常・idolで共用する番号図も保持する）。未宣言attr画像は許可しない。部位図単位の除外方法は今回追加しない。
 - 画像権利の集計は各layerのcatalog/typedefを読み、DB/Ref/Loc（db_/ref_/trans_）と `Works_ImagesDir` を解決する。直接読込にも既存WorkerのCommons補完を適用する。公開参考資料の宣言済み画像やDB_Imageは維持し、作業用dot-directoryは走査しない。
-- 権利メタの不正型は画像の事前検証で停止する。`AI_Optout` は宣言時boolean必須。既存の `Works_Hidden` / `DB_Hidden` / `isPrivate` のnull・未指定は従来どおり未指定として扱う。カテゴリの追加条件・既定拒否を画像用にも確認し、テキストRP許諾は変更しない。
+- 権利メタの不正型は画像の事前検証で停止する。作品・DB・カテゴリの `AI_Optout` は boolean か null（非推奨）、レコードの `AI_Optout` は宣言時boolean必須。既存の `Works_Hidden` / `DB_Hidden` / `isPrivate` のnull・未指定は従来どおり未指定として扱う。カテゴリの追加条件・既定拒否を画像用にも確認し、テキストRP許諾は変更しない。
 - `CREATIONS_DB_ROOT` と `CREATIONS_AI_OUT_DIR` は検証時の入力・出力先変更用。上流helperを持つaddon-ai-tag由来の入力が必要で、developの欠落したAI権利メタを補ったりゲートを弱めたりしない。通常pinは上流反映後に別途追従する。生成物を手動編集しない。
 - `dict_Costume.json` の `AI_Optout: true` は対応する `AppearanceDetail` と、衣装コード・日英ラベル・除外項目の固有属性句で特定できる `AIHints` の文へ適用する。英語のcostume/outfit表記も扱い、混在する複合prompt/NLDは文字列全体をnullにして意匠の残留を防ぐ。通常の性格・会話本文は変更しない。
 - レコードの `AI_Optout: true` は `isPrivate` の次に判定する権利軸で、ProgressやテキストRP許諾とは独立。代表参照の `main` / `design_sheet` には通常衣装と未確認の `design_alt` を選ばない。非公開作品等の直接読込fallbackは既存Workerの `applyCommons` を通し、継承を失わず拒否画像を集計する。
@@ -419,7 +421,7 @@ git commit -m "Update AI dataset for addon-ai-tag changes: <変更内容の要�
 ### 注意事項
 
 - **`--remote` フラグの罠**: `git submodule update --remote` は `.gitmodules` の `branch` 設定に従う。`branch = develop` のままで実行すると develop ブランチが反映されてしまう。必ず `branch = addon-ai-tag` であることを確認してから実行する。
-- **`Works_Hidden: true` の優先**: `creations-db/data/db_meta.json` でワークス全体が `Works_Hidden: true` になっている作品（例: `UnibyteLive`, `UnauthedLogica`）は、DB レベルで `AI_Optout: false` を設定しても `ai_training.allowed: false` のまま。これは正しい動作。
+- **`Works_Hidden: true` の優先**: `creations-db/data/db_meta.json` でワークス全体が `Works_Hidden: true` になっている作品（例: 2026-12 時点では `StardustVsKaleidoscope`）は、DB レベルで `AI_Optout: false` を設定しても `ai_training.allowed: false` のまま。これは正しい動作。
 - **前回コミットの誤り検出**: `git submodule status` で `+` プレフィックスが表示される場合、ワーキングディレクトリのサブモジュールが親リポジトリの記録と異なる。`git ls-tree HEAD creations-db` で記録済みコミットを確認し、必要であれば正しいコミットを `git add creations-db` で修正する。
 
 ### ゲートスクリプトの終了コード
