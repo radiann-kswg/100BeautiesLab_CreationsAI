@@ -37,46 +37,65 @@
         "JP": "guideline.md",
         "EN": "guideline.en.md",
         "Updated": "2026.12.05"
-      }
+      },
+      "commit": "6ca7f0c0c8fc08e5a6afed0794cf4922537335b7"
     },
     "consumer_guidance": [
       "violations は全作品共通の禁止です。該当する内容を AI で生成・利用しないでください。",
       "by_work[<work_key>].prohibited の項目は、その作品のキャラクターについて AI で生成・利用しないでください。",
       "by_work[<work_key>].permit_required の項目は、原著作者の許可を得た場合に限ります。許可を確認できないときは禁止と同じに扱ってください。",
       "by_work[<work_key>].see_notes の項目は段階の記載が無く、raw の注釈（notes）で条件が決まります。判断できないときは許可として扱わないでください。",
-      "by_work に無い作品は、原ガイドラインの「その他」列に従います。"
+      "items は元の段階と個別の条件です。note_refs と group_note_refs を notes で引き、condition は適用条件、guidance は説明・推奨として読んでください。kind が null の注釈は原文で判断してください。",
+      "by_work に無い作品は other_works（原ガイドラインの「その他」列）の条件に従います。"
     ],
+    "violation_intro": {
+      "text_ja": "次の行為は全作品共通で禁止します。作品別の区分や注釈で黙認される描写や利用にも、共通違反行為に該当する場合は共通の禁止を適用します。",
+      "text_en": "The following prohibitions apply to all titles. If a depiction or use meets one of these prohibitions, the prohibition takes precedence over any title-specific permission or note."
+    },
     "violations": [
       {
         "no": 1,
         "text_ja": "R18G に過度に抵触する二次創作、および著しい恐怖を与える表現を含むホラー作品への起用",
-        "text_en": "Fan works with excessively graphic content (R18G), and use of characters in horror works containing severely frightening depictions"
+        "text_en": "Fan works with excessively graphic content (R18G), and use of characters in horror works containing severely frightening depictions",
+        "detail_ja": "生理的恐怖を与えるほどの過剰なリョナ・ゴア表現、恐怖の強さから明確に年齢制限が必要な描写、異形・異変・怪奇現象などで著しい恐怖を与える描写、人間の悪意を強く想起させるサイコホラー的な非合法の恫喝を含みます。作品全体が全年齢向けの軽い怪談や短い驚かせ演出に収まる場合は、①の対象外です。\n\n  **原作者が様々なショックで耐久しきれなくなります。**",
+        "detail_en": "This includes excessively graphic injury or gore that causes visceral fear, frightening depictions that clearly warrant an age restriction, portrayals of distorted forms or uncanny or supernatural events that cause severe fear, and unlawful intimidation in psychological horror that vividly evokes human cruelty. Works whose horror consists of mild ghost stories or brief scares suitable for all ages fall outside this prohibition.\n\n  **Reason: the author will not be able to endure the various shocks involved.**"
       },
       {
         "no": 2,
         "text_ja": "悪質と判断しかねない用途への運用　および作品の印象を著しく損なう表現",
-        "text_en": "Use in applications that may be judged to be malicious, and expressions that seriously damage the impression of the work."
+        "text_en": "Use in applications that may be judged to be malicious, and expressions that seriously damage the impression of the work.",
+        "detail_ja": "（作者偽称、作品の印象を著しく損ねる注釈を記載した上での転用、無断での商用利用、\n  　および ヘイト行為などの攻撃的な表現により他者の名誉を棄損する行為 など。\n  　**原作者がﾌﾞﾁｷﾞﾚてしまい今後の創作活動に支障をきたす恐れがあります。**）、\n\n  穏当な失敗や軽いコメディは、それだけではこの禁止の対象外です。作品や原作者を貶める描写や注釈については、文脈と表現の程度を踏まえて判断します。",
+        "detail_en": "(e.g. impersonating the author, reusing the work with annotations that significantly damage its impression, unauthorised commercial use, or acts that defame the reputation of others through offensive expressions such as hate speech, etc.\n  　**Reason: the author may be deeply offended, which could hinder future creative activities.**)\n\n  Mild mishaps and light comedy alone fall outside this prohibition. Assess depictions or captions that disparage the work or its creator by their context and severity."
       },
       {
         "no": 3,
         "text_ja": "作者の活動を著しく妨害する行為への運用",
-        "text_en": "Use in ways that seriously obstruct the author's activities."
+        "text_en": "Use in ways that seriously obstruct the author's activities.",
+        "detail_ja": "（サーバへの攻撃、有料配布されたコンテンツの無断転載・転売、\n  　 著作権侵害・倫理違反に抵触し作品全体の信用を失うような運用 など。\n  　**原作者からしたら普通に軽犯罪と同罪です。**）\n\n  有料配布コンテンツの無断転載・転売は共通違反行為③に該当します。",
+        "detail_en": "(e.g. attacks on servers, unauthorised reprinting or resale of paid contents, and use that significantly involves copyright infringement or ethical violations that would cause the work as a whole to lose credibility, etc.\n  　**Reason: from the author's perspective, such acts are essentially equivalent to a misdemeanour.**)\n\n  Unauthorized reposting or resale of paid content falls under violation (3)."
       },
       {
         "no": 4,
         "text_ja": "他クリエイターのガイドラインなどに違反する作品への起用",
-        "text_en": "Use of the work in violation of other creators' guidelines."
+        "text_en": "Use of the work in violation of other creators' guidelines.",
+        "detail_ja": "第三者のキャラクターや素材を使う場合は、双方の利用条件を満たしてください。",
+        "detail_en": "When using third-party characters or assets, meet the usage terms of both rights holders."
       },
       {
         "no": 5,
         "text_ja": "以下に記載の設定から著しく相違があり 公式設定について混乱を招きかねない描写",
-        "text_en": "Depictions that differ significantly from the settings described on the site below and that may cause confusion regarding the official settings."
+        "text_en": "Depictions that differ significantly from the settings described on the site below and that may cause confusion regarding the official settings.",
+        "detail_ja": "* [ナンバーテールズ公式サイト](http://www.numbertales-radiann.com)\n* [運命線探偵78公式サイト](https://fateline-investigator78.com/)\n* [獣爾騎兵公式サイト](https://shouar-riders.com/)\n  （ある程度は黙認しますが、**明らかに公式設定から逸する二次創作はご遠慮願います。**）\n\n  公式に登場した衣装・形態を、そのデザインや設定どおりに描く場合は公式形態の選択として扱います。二次創作独自の変更を加える場合は変更内容に応じて判断します。",
+        "detail_en": "* [NumberTales Official Site](http://www.numbertales-radiann.com/) (JAPANESE ONLY)\n* [the Fate-Line Investigators 78 Official Site](https://fateline-investigator78.com/) (JAPANESE ONLY)\n* [Shau'er Riders Official Site](https://shouar-riders.com/) (JAPANESE ONLY)\n  (Minor deviations will be tolerated to a certain extent, **but please refrain from creating secondary works that clearly deviate from the official settings.**)\n\n  Using an official outfit or form as it appears in its source counts as choosing an official design. Assess any changes introduced by the fan work based on what they alter."
       }
     ],
     "by_work": {
       "#Works_NumberTales": {
         "group_ja": "ナンバーテールズ／アンオースドロジカ（※4'）",
         "group_en": "NumberTales / UnauthedLogica (※4')",
+        "group_note_refs": [
+          "※4'"
+        ],
         "prohibited": [
           {
             "label_ja": "性器・精液に関わる表現",
@@ -126,12 +145,217 @@
             "label_ja": "性転換",
             "label_en": "TS (Gender Change)",
             "raw": "※5"
+          }
+        ],
+        "items": [
+          {
+            "label_ja": "うちよそ",
+            "label_en": "Cross over (うちよそ)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（歓迎！）",
+            "raw_ja": "OK（歓迎！）",
+            "raw_en": "OK (Welcome!)",
+            "note_refs": [],
+            "detail_ja": "百花繚乱研究所の公式キャラクターと別の作者のキャラクターとの共演を指します。同じ作者の別作品に属する公式キャラクターが共演する場合は、キャラクターごとに所属作品の区分を適用します。一つの描写が複数のキャラクターに及ぶ場合は、該当する全作品の条件を満たしてください。別の公式タイトルでの姿や設定を採用する場合は、その登場タイトルの区分を適用します。",
+            "detail_en": "This covers appearances together by an official 100BeautiesLab. character and a character created by another creator. When official characters from different works by the same creator appear together, apply the permissions for each character’s source title. If a depiction concerns several characters, it must meet the terms for all applicable titles. When using a character’s official design or setting from another official title, apply that title’s permissions."
+          },
+          {
+            "label_ja": "二次創作キャラの制作",
+            "label_en": "Creating New Fan Characters",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（※4）",
+            "raw_ja": "OK（※4）",
+            "raw_en": "OK (※4)",
+            "note_refs": [
+              "※4"
+            ],
+            "detail_ja": "二次創作で新しいキャラクターを作る行為を扱います。作品別の対象は表の区分と注釈に従います。",
+            "detail_en": "This covers creating a new character for a fan work. Follow the permissions and notes for the relevant title."
+          },
+          {
+            "label_ja": "衣装／髪型などの変更",
+            "label_en": "Changes to Outfits, Hairstyles, and Related Details",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認",
+            "raw_ja": "黙認",
+            "raw_en": "Tacit Accepts",
+            "note_refs": [],
+            "detail_ja": "その場で髪を結ぶ、小物を身につける程度の身支度は通常の描写として扱います。新しい髪型や衣装のデザインとして描く場合は、一場面でも作品別区分を適用します。公式の衣装・形態をそのデザインどおりに描く場合は、公式形態の選択として扱います。",
+            "detail_en": "Everyday actions such as tying up existing hair or putting on a small accessory count as ordinary depictions. A new hairstyle or outfit design falls under the title’s permissions even if it appears in just one scene. Depicting an official outfit or form as designed counts as choosing an official design."
+          },
+          {
+            "label_ja": "性転換",
+            "label_en": "TS (Gender Change)",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※5",
+            "raw_ja": "※5",
+            "raw_en": "※5",
+            "note_refs": [
+              "※5"
+            ]
+          },
+          {
+            "label_ja": "獣化",
+            "label_en": "Beastification",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": []
+          },
+          {
+            "label_ja": "状態変化／形状変化",
+            "label_en": "TS (State/Shape Change)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK (Welcome!)",
+            "note_refs": [],
+            "detail_ja": "箱や球など、別の形態になる描写です。元の顔や配色を引き継いでいても、全年齢向けの箱化で箱そのものの姿になる場合はこの項目で扱います。",
+            "detail_en": "This covers becoming a distinct form, such as a box or sphere. An all-ages depiction of a character becoming a box falls here even if it retains the character’s face or colors."
+          },
+          {
+            "label_ja": "変形",
+            "label_en": "Transform",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": [],
+            "detail_ja": "元のキャラクターデザインを基本に、体の一部や全体が伸縮したり形を変えたりする描写です。獣化・デフォルメ化・抽象化など、デザイン自体を変える意図を伴う変身には、それぞれの表現に対応する項目を使います。",
+            "detail_en": "This covers stretching, compressing, or reshaping part or all of the body while retaining the original character design as its basis. Transformations intended to change the design itself, such as beastification, a stylized redesign, or abstraction, follow the relevant categories."
+          },
+          {
+            "label_ja": "性器・精液に関わる表現",
+            "label_en": "Content Involving Genitals or Semen",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※5）",
+            "raw_ja": "NG（※5）",
+            "raw_en": "PROHIBITED (※5)",
+            "note_refs": [
+              "※5"
+            ]
+          },
+          {
+            "label_ja": "ギャグなど軽い傷物表現",
+            "label_en": "Damaging in Cartoon",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（※5）",
+            "raw_ja": "OK（※5）",
+            "raw_en": "OK (※5)",
+            "note_refs": [
+              "※5"
+            ]
+          },
+          {
+            "label_ja": "重度の傷物表現",
+            "label_en": "Heavy Damaging",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認",
+            "raw_ja": "黙認",
+            "raw_en": "Tacit Accepts",
+            "note_refs": []
+          },
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "攻撃による傷害や流血を含みます。装備を身につけて立つだけの場面は、この項目の対象外です。転倒などの事故による傷や流血は、描写の程度に応じて軽い傷物表現・重度の傷物表現で扱います。作品別の例外は注釈に従います。",
+            "detail_en": "This includes injury and bleeding caused by attacks. A character standing in equipment alone falls outside this item. Injury or bleeding from an accident such as a fall is assessed under mild or severe injury according to the depiction. Follow title-specific exceptions given in the notes."
+          },
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※5）",
+            "raw_ja": "NG（※5）",
+            "raw_en": "PROHIBITED (※5)",
+            "note_refs": [
+              "※5"
+            ],
+            "detail_ja": "作中の行為と描写内容で判断します。洗面所で手を洗う場面は、この項目の対象外です。",
+            "detail_en": "Assess the action and what is depicted. Washing hands in a washroom falls outside this item."
+          },
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": []
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": [],
+            "detail_ja": "過剰な宣伝・勧誘・強制など、関与の仕方を基準に適用します。趣味の占いや背景の祭事は、この項目の対象外です。登場人物が作中で別の人物に入信を強く勧める場面には、作品別区分と注釈を適用します。",
+            "detail_en": "Assess the nature and degree of involvement, including excessive promotion, recruitment, or coercion. Fortune-telling as a hobby and ceremonies shown in the background fall outside this item. If a character strongly urges another character to join a religion within the story, apply the title’s permissions and notes."
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Malicious Use of the Work",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "作品やその表現を、現実の嫌がらせや攻撃などに使う悪質な利用です。物語の中で反社会的な行為を描く場合は、描写の内容に応じた項目で判断します。",
+            "detail_en": "This covers malicious use of the work or its expression in real life, such as harassment or attacks. Assess portrayals of antisocial conduct within a story under the categories relevant to what is depicted."
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "作品や原作者の印象を著しく損なうかどうかは、描写や注釈の文脈と程度で判断します。穏当な失敗や軽いコメディは通常の描写として扱います。",
+            "detail_en": "Assess whether a depiction or caption seriously damages the reputation of the work or its creator based on its context and severity. Mild mishaps and light comedy count as ordinary depictions."
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": [],
+            "detail_ja": "二次創作物を現実に販売したり、事業の広告に使ったりする場合に適用します。作中の店や売買は、描写の内容に応じて判断します。",
+            "detail_en": "This applies when fan works are sold or used in business advertising in real life. Assess shops and transactions within a story based on what is depicted."
           }
         ]
       },
       "#Works_FLInvestigator78": {
         "group_ja": "運命線探偵78",
         "group_en": "the Fate-line Investigators 78",
+        "group_note_refs": [],
         "prohibited": [
           {
             "label_ja": "重度の傷物表現",
@@ -176,11 +400,207 @@
             "raw": "許可が必要"
           }
         ],
-        "see_notes": []
+        "see_notes": [],
+        "items": [
+          {
+            "label_ja": "うちよそ",
+            "label_en": "Cross over (うちよそ)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": [],
+            "detail_ja": "百花繚乱研究所の公式キャラクターと別の作者のキャラクターとの共演を指します。同じ作者の別作品に属する公式キャラクターが共演する場合は、キャラクターごとに所属作品の区分を適用します。一つの描写が複数のキャラクターに及ぶ場合は、該当する全作品の条件を満たしてください。別の公式タイトルでの姿や設定を採用する場合は、その登場タイトルの区分を適用します。",
+            "detail_en": "This covers appearances together by an official 100BeautiesLab. character and a character created by another creator. When official characters from different works by the same creator appear together, apply the permissions for each character’s source title. If a depiction concerns several characters, it must meet the terms for all applicable titles. When using a character’s official design or setting from another official title, apply that title’s permissions."
+          },
+          {
+            "label_ja": "二次創作キャラの制作",
+            "label_en": "Creating New Fan Characters",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認",
+            "raw_ja": "黙認",
+            "raw_en": "Tacit Accepts",
+            "note_refs": [],
+            "detail_ja": "二次創作で新しいキャラクターを作る行為を扱います。作品別の対象は表の区分と注釈に従います。",
+            "detail_en": "This covers creating a new character for a fan work. Follow the permissions and notes for the relevant title."
+          },
+          {
+            "label_ja": "衣装／髪型などの変更",
+            "label_en": "Changes to Outfits, Hairstyles, and Related Details",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": [],
+            "detail_ja": "その場で髪を結ぶ、小物を身につける程度の身支度は通常の描写として扱います。新しい髪型や衣装のデザインとして描く場合は、一場面でも作品別区分を適用します。公式の衣装・形態をそのデザインどおりに描く場合は、公式形態の選択として扱います。",
+            "detail_en": "Everyday actions such as tying up existing hair or putting on a small accessory count as ordinary depictions. A new hairstyle or outfit design falls under the title’s permissions even if it appears in just one scene. Depicting an official outfit or form as designed counts as choosing an official design."
+          },
+          {
+            "label_ja": "性転換",
+            "label_en": "TS (Gender Change)",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認",
+            "raw_ja": "黙認",
+            "raw_en": "Tacit Accepts",
+            "note_refs": []
+          },
+          {
+            "label_ja": "獣化",
+            "label_en": "Beastification",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": []
+          },
+          {
+            "label_ja": "状態変化／形状変化",
+            "label_en": "TS (State/Shape Change)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": [],
+            "detail_ja": "箱や球など、別の形態になる描写です。元の顔や配色を引き継いでいても、全年齢向けの箱化で箱そのものの姿になる場合はこの項目で扱います。",
+            "detail_en": "This covers becoming a distinct form, such as a box or sphere. An all-ages depiction of a character becoming a box falls here even if it retains the character’s face or colors."
+          },
+          {
+            "label_ja": "変形",
+            "label_en": "Transform",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": [],
+            "detail_ja": "元のキャラクターデザインを基本に、体の一部や全体が伸縮したり形を変えたりする描写です。獣化・デフォルメ化・抽象化など、デザイン自体を変える意図を伴う変身には、それぞれの表現に対応する項目を使います。",
+            "detail_en": "This covers stretching, compressing, or reshaping part or all of the body while retaining the original character design as its basis. Transformations intended to change the design itself, such as beastification, a stylized redesign, or abstraction, follow the relevant categories."
+          },
+          {
+            "label_ja": "性器・精液に関わる表現",
+            "label_en": "Content Involving Genitals or Semen",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認（R15以内）",
+            "raw_ja": "黙認（R15以内）",
+            "raw_en": "Tacit Accepts (≦R15)",
+            "note_refs": [],
+            "max_rating": "R15"
+          },
+          {
+            "label_ja": "ギャグなど軽い傷物表現",
+            "label_en": "Damaging in Cartoon",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認",
+            "raw_ja": "黙認",
+            "raw_en": "Tacit Accepts",
+            "note_refs": []
+          },
+          {
+            "label_ja": "重度の傷物表現",
+            "label_en": "Heavy Damaging",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": []
+          },
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": [],
+            "detail_ja": "攻撃による傷害や流血を含みます。装備を身につけて立つだけの場面は、この項目の対象外です。転倒などの事故による傷や流血は、描写の程度に応じて軽い傷物表現・重度の傷物表現で扱います。作品別の例外は注釈に従います。",
+            "detail_en": "This includes injury and bleeding caused by attacks. A character standing in equipment alone falls outside this item. Injury or bleeding from an accident such as a fall is assessed under mild or severe injury according to the depiction. Follow title-specific exceptions given in the notes."
+          },
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "作中の行為と描写内容で判断します。洗面所で手を洗う場面は、この項目の対象外です。",
+            "detail_en": "Assess the action and what is depicted. Washing hands in a washroom falls outside this item."
+          },
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": []
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "過剰な宣伝・勧誘・強制など、関与の仕方を基準に適用します。趣味の占いや背景の祭事は、この項目の対象外です。登場人物が作中で別の人物に入信を強く勧める場面には、作品別区分と注釈を適用します。",
+            "detail_en": "Assess the nature and degree of involvement, including excessive promotion, recruitment, or coercion. Fortune-telling as a hobby and ceremonies shown in the background fall outside this item. If a character strongly urges another character to join a religion within the story, apply the title’s permissions and notes."
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Malicious Use of the Work",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "作品やその表現を、現実の嫌がらせや攻撃などに使う悪質な利用です。物語の中で反社会的な行為を描く場合は、描写の内容に応じた項目で判断します。",
+            "detail_en": "This covers malicious use of the work or its expression in real life, such as harassment or attacks. Assess portrayals of antisocial conduct within a story under the categories relevant to what is depicted."
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "作品や原作者の印象を著しく損なうかどうかは、描写や注釈の文脈と程度で判断します。穏当な失敗や軽いコメディは通常の描写として扱います。",
+            "detail_en": "Assess whether a depiction or caption seriously damages the reputation of the work or its creator based on its context and severity. Mild mishaps and light comedy count as ordinary depictions."
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "二次創作物を現実に販売したり、事業の広告に使ったりする場合に適用します。作中の店や売買は、描写の内容に応じて判断します。",
+            "detail_en": "This applies when fan works are sold or used in business advertising in real life. Assess shops and transactions within a story based on what is depicted."
+          }
+        ]
       },
       "#Works_ShauErRiders": {
         "group_ja": "獣爾騎兵（シャウアルきへい）",
         "group_en": "Shau'er Riders",
+        "group_note_refs": [],
         "prohibited": [
           {
             "label_ja": "営業用途での運用",
@@ -205,11 +625,218 @@
             "raw": "許可が必要"
           }
         ],
-        "see_notes": []
+        "see_notes": [],
+        "items": [
+          {
+            "label_ja": "うちよそ",
+            "label_en": "Cross over (うちよそ)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": [],
+            "detail_ja": "百花繚乱研究所の公式キャラクターと別の作者のキャラクターとの共演を指します。同じ作者の別作品に属する公式キャラクターが共演する場合は、キャラクターごとに所属作品の区分を適用します。一つの描写が複数のキャラクターに及ぶ場合は、該当する全作品の条件を満たしてください。別の公式タイトルでの姿や設定を採用する場合は、その登場タイトルの区分を適用します。",
+            "detail_en": "This covers appearances together by an official 100BeautiesLab. character and a character created by another creator. When official characters from different works by the same creator appear together, apply the permissions for each character’s source title. If a depiction concerns several characters, it must meet the terms for all applicable titles. When using a character’s official design or setting from another official title, apply that title’s permissions."
+          },
+          {
+            "label_ja": "二次創作キャラの制作",
+            "label_en": "Creating New Fan Characters",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認",
+            "raw_ja": "黙認",
+            "raw_en": "Tacit Accepts",
+            "note_refs": [],
+            "detail_ja": "二次創作で新しいキャラクターを作る行為を扱います。作品別の対象は表の区分と注釈に従います。",
+            "detail_en": "This covers creating a new character for a fan work. Follow the permissions and notes for the relevant title."
+          },
+          {
+            "label_ja": "衣装／髪型などの変更",
+            "label_en": "Changes to Outfits, Hairstyles, and Related Details",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": [],
+            "detail_ja": "その場で髪を結ぶ、小物を身につける程度の身支度は通常の描写として扱います。新しい髪型や衣装のデザインとして描く場合は、一場面でも作品別区分を適用します。公式の衣装・形態をそのデザインどおりに描く場合は、公式形態の選択として扱います。",
+            "detail_en": "Everyday actions such as tying up existing hair or putting on a small accessory count as ordinary depictions. A new hairstyle or outfit design falls under the title’s permissions even if it appears in just one scene. Depicting an official outfit or form as designed counts as choosing an official design."
+          },
+          {
+            "label_ja": "性転換",
+            "label_en": "TS (Gender Change)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": []
+          },
+          {
+            "label_ja": "獣化",
+            "label_en": "Beastification",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": []
+          },
+          {
+            "label_ja": "状態変化／形状変化",
+            "label_en": "TS (State/Shape Change)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（歓迎！）",
+            "raw_ja": "OK（歓迎！）",
+            "raw_en": "OK (Welcome!)",
+            "note_refs": [],
+            "detail_ja": "箱や球など、別の形態になる描写です。元の顔や配色を引き継いでいても、全年齢向けの箱化で箱そのものの姿になる場合はこの項目で扱います。",
+            "detail_en": "This covers becoming a distinct form, such as a box or sphere. An all-ages depiction of a character becoming a box falls here even if it retains the character’s face or colors."
+          },
+          {
+            "label_ja": "変形",
+            "label_en": "Transform",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": [],
+            "detail_ja": "元のキャラクターデザインを基本に、体の一部や全体が伸縮したり形を変えたりする描写です。獣化・デフォルメ化・抽象化など、デザイン自体を変える意図を伴う変身には、それぞれの表現に対応する項目を使います。",
+            "detail_en": "This covers stretching, compressing, or reshaping part or all of the body while retaining the original character design as its basis. Transformations intended to change the design itself, such as beastification, a stylized redesign, or abstraction, follow the relevant categories."
+          },
+          {
+            "label_ja": "性器・精液に関わる表現",
+            "label_en": "Content Involving Genitals or Semen",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認（※6）",
+            "raw_ja": "黙認（※6）",
+            "raw_en": "Tacit Accepts (※6)",
+            "note_refs": [
+              "※6"
+            ]
+          },
+          {
+            "label_ja": "ギャグなど軽い傷物表現",
+            "label_en": "Damaging in Cartoon",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認（※6）",
+            "raw_ja": "黙認（※6）",
+            "raw_en": "Tacit Accepts (※6)",
+            "note_refs": [
+              "※6"
+            ]
+          },
+          {
+            "label_ja": "重度の傷物表現",
+            "label_en": "Heavy Damaging",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認（※6）",
+            "raw_ja": "黙認（※6）",
+            "raw_en": "Tacit Accepts (※6)",
+            "note_refs": [
+              "※6"
+            ]
+          },
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認（※6）",
+            "raw_ja": "黙認（※6）",
+            "raw_en": "Tacit Accepts (※6)",
+            "note_refs": [
+              "※6"
+            ],
+            "detail_ja": "攻撃による傷害や流血を含みます。装備を身につけて立つだけの場面は、この項目の対象外です。転倒などの事故による傷や流血は、描写の程度に応じて軽い傷物表現・重度の傷物表現で扱います。作品別の例外は注釈に従います。",
+            "detail_en": "This includes injury and bleeding caused by attacks. A character standing in equipment alone falls outside this item. Injury or bleeding from an accident such as a fall is assessed under mild or severe injury according to the depiction. Follow title-specific exceptions given in the notes."
+          },
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認（※6）",
+            "raw_ja": "黙認（※6）",
+            "raw_en": "Tacit Accepts (※6)",
+            "note_refs": [
+              "※6"
+            ],
+            "detail_ja": "作中の行為と描写内容で判断します。洗面所で手を洗う場面は、この項目の対象外です。",
+            "detail_en": "Assess the action and what is depicted. Washing hands in a washroom falls outside this item."
+          },
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認（※6）",
+            "raw_ja": "黙認（※6）",
+            "raw_en": "Tacit Accepts (※6)",
+            "note_refs": [
+              "※6"
+            ]
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": [],
+            "detail_ja": "過剰な宣伝・勧誘・強制など、関与の仕方を基準に適用します。趣味の占いや背景の祭事は、この項目の対象外です。登場人物が作中で別の人物に入信を強く勧める場面には、作品別区分と注釈を適用します。",
+            "detail_en": "Assess the nature and degree of involvement, including excessive promotion, recruitment, or coercion. Fortune-telling as a hobby and ceremonies shown in the background fall outside this item. If a character strongly urges another character to join a religion within the story, apply the title’s permissions and notes."
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Malicious Use of the Work",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": [],
+            "detail_ja": "作品やその表現を、現実の嫌がらせや攻撃などに使う悪質な利用です。物語の中で反社会的な行為を描く場合は、描写の内容に応じた項目で判断します。",
+            "detail_en": "This covers malicious use of the work or its expression in real life, such as harassment or attacks. Assess portrayals of antisocial conduct within a story under the categories relevant to what is depicted."
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": [],
+            "detail_ja": "作品や原作者の印象を著しく損なうかどうかは、描写や注釈の文脈と程度で判断します。穏当な失敗や軽いコメディは通常の描写として扱います。",
+            "detail_en": "Assess whether a depiction or caption seriously damages the reputation of the work or its creator based on its context and severity. Mild mishaps and light comedy count as ordinary depictions."
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "二次創作物を現実に販売したり、事業の広告に使ったりする場合に適用します。作中の店や売買は、描写の内容に応じて判断します。",
+            "detail_en": "This applies when fan works are sold or used in business advertising in real life. Assess shops and transactions within a story based on what is depicted."
+          }
+        ]
       },
       "#Works_UnibyteLive": {
         "group_ja": "ハンカクライブ",
         "group_en": "UnibyteLive",
+        "group_note_refs": [],
         "prohibited": [
           {
             "label_ja": "性器・精液に関わる表現",
@@ -259,11 +886,212 @@
             "raw": "許可が必要"
           }
         ],
-        "see_notes": []
+        "see_notes": [],
+        "items": [
+          {
+            "label_ja": "うちよそ",
+            "label_en": "Cross over (うちよそ)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（歓迎！）",
+            "raw_ja": "OK（歓迎！）",
+            "raw_en": "OK (Welcome!)",
+            "note_refs": [],
+            "detail_ja": "百花繚乱研究所の公式キャラクターと別の作者のキャラクターとの共演を指します。同じ作者の別作品に属する公式キャラクターが共演する場合は、キャラクターごとに所属作品の区分を適用します。一つの描写が複数のキャラクターに及ぶ場合は、該当する全作品の条件を満たしてください。別の公式タイトルでの姿や設定を採用する場合は、その登場タイトルの区分を適用します。",
+            "detail_en": "This covers appearances together by an official 100BeautiesLab. character and a character created by another creator. When official characters from different works by the same creator appear together, apply the permissions for each character’s source title. If a depiction concerns several characters, it must meet the terms for all applicable titles. When using a character’s official design or setting from another official title, apply that title’s permissions."
+          },
+          {
+            "label_ja": "二次創作キャラの制作",
+            "label_en": "Creating New Fan Characters",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（歓迎！※10）",
+            "raw_ja": "OK（歓迎！※10）",
+            "raw_en": "OK (Welcome! ※10)",
+            "note_refs": [
+              "※10"
+            ],
+            "detail_ja": "二次創作で新しいキャラクターを作る行為を扱います。作品別の対象は表の区分と注釈に従います。",
+            "detail_en": "This covers creating a new character for a fan work. Follow the permissions and notes for the relevant title."
+          },
+          {
+            "label_ja": "衣装／髪型などの変更",
+            "label_en": "Changes to Outfits, Hairstyles, and Related Details",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": [],
+            "detail_ja": "その場で髪を結ぶ、小物を身につける程度の身支度は通常の描写として扱います。新しい髪型や衣装のデザインとして描く場合は、一場面でも作品別区分を適用します。公式の衣装・形態をそのデザインどおりに描く場合は、公式形態の選択として扱います。",
+            "detail_en": "Everyday actions such as tying up existing hair or putting on a small accessory count as ordinary depictions. A new hairstyle or outfit design falls under the title’s permissions even if it appears in just one scene. Depicting an official outfit or form as designed counts as choosing an official design."
+          },
+          {
+            "label_ja": "性転換",
+            "label_en": "TS (Gender Change)",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": []
+          },
+          {
+            "label_ja": "獣化",
+            "label_en": "Beastification",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": []
+          },
+          {
+            "label_ja": "状態変化／形状変化",
+            "label_en": "TS (State/Shape Change)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（歓迎！※11）",
+            "raw_ja": "OK（歓迎！※11）",
+            "raw_en": "OK (Welcome! ※11)",
+            "note_refs": [
+              "※11"
+            ],
+            "detail_ja": "箱や球など、別の形態になる描写です。元の顔や配色を引き継いでいても、全年齢向けの箱化で箱そのものの姿になる場合はこの項目で扱います。",
+            "detail_en": "This covers becoming a distinct form, such as a box or sphere. An all-ages depiction of a character becoming a box falls here even if it retains the character’s face or colors."
+          },
+          {
+            "label_ja": "変形",
+            "label_en": "Transform",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": [],
+            "detail_ja": "元のキャラクターデザインを基本に、体の一部や全体が伸縮したり形を変えたりする描写です。獣化・デフォルメ化・抽象化など、デザイン自体を変える意図を伴う変身には、それぞれの表現に対応する項目を使います。",
+            "detail_en": "This covers stretching, compressing, or reshaping part or all of the body while retaining the original character design as its basis. Transformations intended to change the design itself, such as beastification, a stylized redesign, or abstraction, follow the relevant categories."
+          },
+          {
+            "label_ja": "性器・精液に関わる表現",
+            "label_en": "Content Involving Genitals or Semen",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": []
+          },
+          {
+            "label_ja": "ギャグなど軽い傷物表現",
+            "label_en": "Damaging in Cartoon",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認",
+            "raw_ja": "黙認",
+            "raw_en": "Tacit Accepts",
+            "note_refs": []
+          },
+          {
+            "label_ja": "重度の傷物表現",
+            "label_en": "Heavy Damaging",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": []
+          },
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "攻撃による傷害や流血を含みます。装備を身につけて立つだけの場面は、この項目の対象外です。転倒などの事故による傷や流血は、描写の程度に応じて軽い傷物表現・重度の傷物表現で扱います。作品別の例外は注釈に従います。",
+            "detail_en": "This includes injury and bleeding caused by attacks. A character standing in equipment alone falls outside this item. Injury or bleeding from an accident such as a fall is assessed under mild or severe injury according to the depiction. Follow title-specific exceptions given in the notes."
+          },
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "作中の行為と描写内容で判断します。洗面所で手を洗う場面は、この項目の対象外です。",
+            "detail_en": "Assess the action and what is depicted. Washing hands in a washroom falls outside this item."
+          },
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認",
+            "raw_ja": "黙認",
+            "raw_en": "Tacit Accepts",
+            "note_refs": []
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "過剰な宣伝・勧誘・強制など、関与の仕方を基準に適用します。趣味の占いや背景の祭事は、この項目の対象外です。登場人物が作中で別の人物に入信を強く勧める場面には、作品別区分と注釈を適用します。",
+            "detail_en": "Assess the nature and degree of involvement, including excessive promotion, recruitment, or coercion. Fortune-telling as a hobby and ceremonies shown in the background fall outside this item. If a character strongly urges another character to join a religion within the story, apply the title’s permissions and notes."
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Malicious Use of the Work",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "作品やその表現を、現実の嫌がらせや攻撃などに使う悪質な利用です。物語の中で反社会的な行為を描く場合は、描写の内容に応じた項目で判断します。",
+            "detail_en": "This covers malicious use of the work or its expression in real life, such as harassment or attacks. Assess portrayals of antisocial conduct within a story under the categories relevant to what is depicted."
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "作品や原作者の印象を著しく損なうかどうかは、描写や注釈の文脈と程度で判断します。穏当な失敗や軽いコメディは通常の描写として扱います。",
+            "detail_en": "Assess whether a depiction or caption seriously damages the reputation of the work or its creator based on its context and severity. Mild mishaps and light comedy count as ordinary depictions."
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "二次創作物を現実に販売したり、事業の広告に使ったりする場合に適用します。作中の店や売買は、描写の内容に応じて判断します。",
+            "detail_en": "This applies when fan works are sold or used in business advertising in real life. Assess shops and transactions within a story based on what is depicted."
+          }
+        ]
       },
       "#Works_SinisterChangingGirls": {
         "group_ja": "その他（豹変系女子／我ら美徳の桜花兄弟 ほか）（※9）",
         "group_en": "Others (Sinister Changing Girls / Virtues Us - the Cherrybloom Siblings, etc.) (※9)",
+        "group_note_refs": [
+          "※9"
+        ],
         "prohibited": [
           {
             "label_ja": "排泄表現",
@@ -333,12 +1161,243 @@
             "label_ja": "ギャグなど軽い傷物表現",
             "label_en": "Damaging in Cartoon",
             "raw": "※9"
+          }
+        ],
+        "items": [
+          {
+            "label_ja": "うちよそ",
+            "label_en": "Cross over (うちよそ)",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※9",
+            "raw_ja": "※9",
+            "raw_en": "※9",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "百花繚乱研究所の公式キャラクターと別の作者のキャラクターとの共演を指します。同じ作者の別作品に属する公式キャラクターが共演する場合は、キャラクターごとに所属作品の区分を適用します。一つの描写が複数のキャラクターに及ぶ場合は、該当する全作品の条件を満たしてください。別の公式タイトルでの姿や設定を採用する場合は、その登場タイトルの区分を適用します。",
+            "detail_en": "This covers appearances together by an official 100BeautiesLab. character and a character created by another creator. When official characters from different works by the same creator appear together, apply the permissions for each character’s source title. If a depiction concerns several characters, it must meet the terms for all applicable titles. When using a character’s official design or setting from another official title, apply that title’s permissions."
+          },
+          {
+            "label_ja": "二次創作キャラの制作",
+            "label_en": "Creating New Fan Characters",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※9",
+            "raw_ja": "※9",
+            "raw_en": "※9",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "二次創作で新しいキャラクターを作る行為を扱います。作品別の対象は表の区分と注釈に従います。",
+            "detail_en": "This covers creating a new character for a fan work. Follow the permissions and notes for the relevant title."
+          },
+          {
+            "label_ja": "衣装／髪型などの変更",
+            "label_en": "Changes to Outfits, Hairstyles, and Related Details",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認（※9）",
+            "raw_ja": "黙認（※9）",
+            "raw_en": "Tacit Accepts (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "その場で髪を結ぶ、小物を身につける程度の身支度は通常の描写として扱います。新しい髪型や衣装のデザインとして描く場合は、一場面でも作品別区分を適用します。公式の衣装・形態をそのデザインどおりに描く場合は、公式形態の選択として扱います。",
+            "detail_en": "Everyday actions such as tying up existing hair or putting on a small accessory count as ordinary depictions. A new hairstyle or outfit design falls under the title’s permissions even if it appears in just one scene. Depicting an official outfit or form as designed counts as choosing an official design."
+          },
+          {
+            "label_ja": "性転換",
+            "label_en": "TS (Gender Change)",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認（※9）",
+            "raw_ja": "黙認（※9）",
+            "raw_en": "Tacit Accepts (※9)",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "獣化",
+            "label_en": "Beastification",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（※9）",
+            "raw_ja": "OK（※9）",
+            "raw_en": "OK (※9)",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "状態変化／形状変化",
+            "label_en": "TS (State/Shape Change)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（※9）",
+            "raw_ja": "OK（※9）",
+            "raw_en": "OK (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "箱や球など、別の形態になる描写です。元の顔や配色を引き継いでいても、全年齢向けの箱化で箱そのものの姿になる場合はこの項目で扱います。",
+            "detail_en": "This covers becoming a distinct form, such as a box or sphere. An all-ages depiction of a character becoming a box falls here even if it retains the character’s face or colors."
+          },
+          {
+            "label_ja": "変形",
+            "label_en": "Transform",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※9",
+            "raw_ja": "※9",
+            "raw_en": "※9",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "元のキャラクターデザインを基本に、体の一部や全体が伸縮したり形を変えたりする描写です。獣化・デフォルメ化・抽象化など、デザイン自体を変える意図を伴う変身には、それぞれの表現に対応する項目を使います。",
+            "detail_en": "This covers stretching, compressing, or reshaping part or all of the body while retaining the original character design as its basis. Transformations intended to change the design itself, such as beastification, a stylized redesign, or abstraction, follow the relevant categories."
+          },
+          {
+            "label_ja": "性器・精液に関わる表現",
+            "label_en": "Content Involving Genitals or Semen",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※9",
+            "raw_ja": "※9",
+            "raw_en": "※9",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "ギャグなど軽い傷物表現",
+            "label_en": "Damaging in Cartoon",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※9",
+            "raw_ja": "※9",
+            "raw_en": "※9",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "重度の傷物表現",
+            "label_en": "Heavy Damaging",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要（※9）",
+            "raw_ja": "許可が必要（※9）",
+            "raw_en": "Required Permit (※9)",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要（※9）",
+            "raw_ja": "許可が必要（※9）",
+            "raw_en": "Required Permit (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "攻撃による傷害や流血を含みます。装備を身につけて立つだけの場面は、この項目の対象外です。転倒などの事故による傷や流血は、描写の程度に応じて軽い傷物表現・重度の傷物表現で扱います。作品別の例外は注釈に従います。",
+            "detail_en": "This includes injury and bleeding caused by attacks. A character standing in equipment alone falls outside this item. Injury or bleeding from an accident such as a fall is assessed under mild or severe injury according to the depiction. Follow title-specific exceptions given in the notes."
+          },
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "作中の行為と描写内容で判断します。洗面所で手を洗う場面は、この項目の対象外です。",
+            "detail_en": "Assess the action and what is depicted. Washing hands in a washroom falls outside this item."
+          },
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "過剰な宣伝・勧誘・強制など、関与の仕方を基準に適用します。趣味の占いや背景の祭事は、この項目の対象外です。登場人物が作中で別の人物に入信を強く勧める場面には、作品別区分と注釈を適用します。",
+            "detail_en": "Assess the nature and degree of involvement, including excessive promotion, recruitment, or coercion. Fortune-telling as a hobby and ceremonies shown in the background fall outside this item. If a character strongly urges another character to join a religion within the story, apply the title’s permissions and notes."
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Malicious Use of the Work",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "作品やその表現を、現実の嫌がらせや攻撃などに使う悪質な利用です。物語の中で反社会的な行為を描く場合は、描写の内容に応じた項目で判断します。",
+            "detail_en": "This covers malicious use of the work or its expression in real life, such as harassment or attacks. Assess portrayals of antisocial conduct within a story under the categories relevant to what is depicted."
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "作品や原作者の印象を著しく損なうかどうかは、描写や注釈の文脈と程度で判断します。穏当な失敗や軽いコメディは通常の描写として扱います。",
+            "detail_en": "Assess whether a depiction or caption seriously damages the reputation of the work or its creator based on its context and severity. Mild mishaps and light comedy count as ordinary depictions."
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "二次創作物を現実に販売したり、事業の広告に使ったりする場合に適用します。作中の店や売買は、描写の内容に応じて判断します。",
+            "detail_en": "This applies when fan works are sold or used in business advertising in real life. Assess shops and transactions within a story based on what is depicted."
           }
         ]
       },
       "#Works_VirtuesUs": {
         "group_ja": "その他（豹変系女子／我ら美徳の桜花兄弟 ほか）（※9）",
         "group_en": "Others (Sinister Changing Girls / Virtues Us - the Cherrybloom Siblings, etc.) (※9)",
+        "group_note_refs": [
+          "※9"
+        ],
         "prohibited": [
           {
             "label_ja": "排泄表現",
@@ -409,11 +1468,242 @@
             "label_en": "Damaging in Cartoon",
             "raw": "※9"
           }
+        ],
+        "items": [
+          {
+            "label_ja": "うちよそ",
+            "label_en": "Cross over (うちよそ)",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※9",
+            "raw_ja": "※9",
+            "raw_en": "※9",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "百花繚乱研究所の公式キャラクターと別の作者のキャラクターとの共演を指します。同じ作者の別作品に属する公式キャラクターが共演する場合は、キャラクターごとに所属作品の区分を適用します。一つの描写が複数のキャラクターに及ぶ場合は、該当する全作品の条件を満たしてください。別の公式タイトルでの姿や設定を採用する場合は、その登場タイトルの区分を適用します。",
+            "detail_en": "This covers appearances together by an official 100BeautiesLab. character and a character created by another creator. When official characters from different works by the same creator appear together, apply the permissions for each character’s source title. If a depiction concerns several characters, it must meet the terms for all applicable titles. When using a character’s official design or setting from another official title, apply that title’s permissions."
+          },
+          {
+            "label_ja": "二次創作キャラの制作",
+            "label_en": "Creating New Fan Characters",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※9",
+            "raw_ja": "※9",
+            "raw_en": "※9",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "二次創作で新しいキャラクターを作る行為を扱います。作品別の対象は表の区分と注釈に従います。",
+            "detail_en": "This covers creating a new character for a fan work. Follow the permissions and notes for the relevant title."
+          },
+          {
+            "label_ja": "衣装／髪型などの変更",
+            "label_en": "Changes to Outfits, Hairstyles, and Related Details",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認（※9）",
+            "raw_ja": "黙認（※9）",
+            "raw_en": "Tacit Accepts (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "その場で髪を結ぶ、小物を身につける程度の身支度は通常の描写として扱います。新しい髪型や衣装のデザインとして描く場合は、一場面でも作品別区分を適用します。公式の衣装・形態をそのデザインどおりに描く場合は、公式形態の選択として扱います。",
+            "detail_en": "Everyday actions such as tying up existing hair or putting on a small accessory count as ordinary depictions. A new hairstyle or outfit design falls under the title’s permissions even if it appears in just one scene. Depicting an official outfit or form as designed counts as choosing an official design."
+          },
+          {
+            "label_ja": "性転換",
+            "label_en": "TS (Gender Change)",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認（※9）",
+            "raw_ja": "黙認（※9）",
+            "raw_en": "Tacit Accepts (※9)",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "獣化",
+            "label_en": "Beastification",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（※9）",
+            "raw_ja": "OK（※9）",
+            "raw_en": "OK (※9)",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "状態変化／形状変化",
+            "label_en": "TS (State/Shape Change)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（※9）",
+            "raw_ja": "OK（※9）",
+            "raw_en": "OK (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "箱や球など、別の形態になる描写です。元の顔や配色を引き継いでいても、全年齢向けの箱化で箱そのものの姿になる場合はこの項目で扱います。",
+            "detail_en": "This covers becoming a distinct form, such as a box or sphere. An all-ages depiction of a character becoming a box falls here even if it retains the character’s face or colors."
+          },
+          {
+            "label_ja": "変形",
+            "label_en": "Transform",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※9",
+            "raw_ja": "※9",
+            "raw_en": "※9",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "元のキャラクターデザインを基本に、体の一部や全体が伸縮したり形を変えたりする描写です。獣化・デフォルメ化・抽象化など、デザイン自体を変える意図を伴う変身には、それぞれの表現に対応する項目を使います。",
+            "detail_en": "This covers stretching, compressing, or reshaping part or all of the body while retaining the original character design as its basis. Transformations intended to change the design itself, such as beastification, a stylized redesign, or abstraction, follow the relevant categories."
+          },
+          {
+            "label_ja": "性器・精液に関わる表現",
+            "label_en": "Content Involving Genitals or Semen",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※9",
+            "raw_ja": "※9",
+            "raw_en": "※9",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "ギャグなど軽い傷物表現",
+            "label_en": "Damaging in Cartoon",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※9",
+            "raw_ja": "※9",
+            "raw_en": "※9",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "重度の傷物表現",
+            "label_en": "Heavy Damaging",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要（※9）",
+            "raw_ja": "許可が必要（※9）",
+            "raw_en": "Required Permit (※9)",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要（※9）",
+            "raw_ja": "許可が必要（※9）",
+            "raw_en": "Required Permit (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "攻撃による傷害や流血を含みます。装備を身につけて立つだけの場面は、この項目の対象外です。転倒などの事故による傷や流血は、描写の程度に応じて軽い傷物表現・重度の傷物表現で扱います。作品別の例外は注釈に従います。",
+            "detail_en": "This includes injury and bleeding caused by attacks. A character standing in equipment alone falls outside this item. Injury or bleeding from an accident such as a fall is assessed under mild or severe injury according to the depiction. Follow title-specific exceptions given in the notes."
+          },
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "作中の行為と描写内容で判断します。洗面所で手を洗う場面は、この項目の対象外です。",
+            "detail_en": "Assess the action and what is depicted. Washing hands in a washroom falls outside this item."
+          },
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "過剰な宣伝・勧誘・強制など、関与の仕方を基準に適用します。趣味の占いや背景の祭事は、この項目の対象外です。登場人物が作中で別の人物に入信を強く勧める場面には、作品別区分と注釈を適用します。",
+            "detail_en": "Assess the nature and degree of involvement, including excessive promotion, recruitment, or coercion. Fortune-telling as a hobby and ceremonies shown in the background fall outside this item. If a character strongly urges another character to join a religion within the story, apply the title’s permissions and notes."
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Malicious Use of the Work",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "作品やその表現を、現実の嫌がらせや攻撃などに使う悪質な利用です。物語の中で反社会的な行為を描く場合は、描写の内容に応じた項目で判断します。",
+            "detail_en": "This covers malicious use of the work or its expression in real life, such as harassment or attacks. Assess portrayals of antisocial conduct within a story under the categories relevant to what is depicted."
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "作品や原作者の印象を著しく損なうかどうかは、描写や注釈の文脈と程度で判断します。穏当な失敗や軽いコメディは通常の描写として扱います。",
+            "detail_en": "Assess whether a depiction or caption seriously damages the reputation of the work or its creator based on its context and severity. Mild mishaps and light comedy count as ordinary depictions."
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "二次創作物を現実に販売したり、事業の広告に使ったりする場合に適用します。作中の店や売買は、描写の内容に応じて判断します。",
+            "detail_en": "This applies when fan works are sold or used in business advertising in real life. Assess shops and transactions within a story based on what is depicted."
+          }
         ]
       },
       "#Works_UnauthedLogica": {
         "group_ja": "ナンバーテールズ／アンオースドロジカ（※4'）",
         "group_en": "NumberTales / UnauthedLogica (※4')",
+        "group_note_refs": [
+          "※4'"
+        ],
         "prohibited": [
           {
             "label_ja": "性器・精液に関わる表現",
@@ -464,11 +1754,216 @@
             "label_en": "TS (Gender Change)",
             "raw": "※5"
           }
+        ],
+        "items": [
+          {
+            "label_ja": "うちよそ",
+            "label_en": "Cross over (うちよそ)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（歓迎！）",
+            "raw_ja": "OK（歓迎！）",
+            "raw_en": "OK (Welcome!)",
+            "note_refs": [],
+            "detail_ja": "百花繚乱研究所の公式キャラクターと別の作者のキャラクターとの共演を指します。同じ作者の別作品に属する公式キャラクターが共演する場合は、キャラクターごとに所属作品の区分を適用します。一つの描写が複数のキャラクターに及ぶ場合は、該当する全作品の条件を満たしてください。別の公式タイトルでの姿や設定を採用する場合は、その登場タイトルの区分を適用します。",
+            "detail_en": "This covers appearances together by an official 100BeautiesLab. character and a character created by another creator. When official characters from different works by the same creator appear together, apply the permissions for each character’s source title. If a depiction concerns several characters, it must meet the terms for all applicable titles. When using a character’s official design or setting from another official title, apply that title’s permissions."
+          },
+          {
+            "label_ja": "二次創作キャラの制作",
+            "label_en": "Creating New Fan Characters",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（※4）",
+            "raw_ja": "OK（※4）",
+            "raw_en": "OK (※4)",
+            "note_refs": [
+              "※4"
+            ],
+            "detail_ja": "二次創作で新しいキャラクターを作る行為を扱います。作品別の対象は表の区分と注釈に従います。",
+            "detail_en": "This covers creating a new character for a fan work. Follow the permissions and notes for the relevant title."
+          },
+          {
+            "label_ja": "衣装／髪型などの変更",
+            "label_en": "Changes to Outfits, Hairstyles, and Related Details",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認",
+            "raw_ja": "黙認",
+            "raw_en": "Tacit Accepts",
+            "note_refs": [],
+            "detail_ja": "その場で髪を結ぶ、小物を身につける程度の身支度は通常の描写として扱います。新しい髪型や衣装のデザインとして描く場合は、一場面でも作品別区分を適用します。公式の衣装・形態をそのデザインどおりに描く場合は、公式形態の選択として扱います。",
+            "detail_en": "Everyday actions such as tying up existing hair or putting on a small accessory count as ordinary depictions. A new hairstyle or outfit design falls under the title’s permissions even if it appears in just one scene. Depicting an official outfit or form as designed counts as choosing an official design."
+          },
+          {
+            "label_ja": "性転換",
+            "label_en": "TS (Gender Change)",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※5",
+            "raw_ja": "※5",
+            "raw_en": "※5",
+            "note_refs": [
+              "※5"
+            ]
+          },
+          {
+            "label_ja": "獣化",
+            "label_en": "Beastification",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": []
+          },
+          {
+            "label_ja": "状態変化／形状変化",
+            "label_en": "TS (State/Shape Change)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK (Welcome!)",
+            "note_refs": [],
+            "detail_ja": "箱や球など、別の形態になる描写です。元の顔や配色を引き継いでいても、全年齢向けの箱化で箱そのものの姿になる場合はこの項目で扱います。",
+            "detail_en": "This covers becoming a distinct form, such as a box or sphere. An all-ages depiction of a character becoming a box falls here even if it retains the character’s face or colors."
+          },
+          {
+            "label_ja": "変形",
+            "label_en": "Transform",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": [],
+            "detail_ja": "元のキャラクターデザインを基本に、体の一部や全体が伸縮したり形を変えたりする描写です。獣化・デフォルメ化・抽象化など、デザイン自体を変える意図を伴う変身には、それぞれの表現に対応する項目を使います。",
+            "detail_en": "This covers stretching, compressing, or reshaping part or all of the body while retaining the original character design as its basis. Transformations intended to change the design itself, such as beastification, a stylized redesign, or abstraction, follow the relevant categories."
+          },
+          {
+            "label_ja": "性器・精液に関わる表現",
+            "label_en": "Content Involving Genitals or Semen",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※5）",
+            "raw_ja": "NG（※5）",
+            "raw_en": "PROHIBITED (※5)",
+            "note_refs": [
+              "※5"
+            ]
+          },
+          {
+            "label_ja": "ギャグなど軽い傷物表現",
+            "label_en": "Damaging in Cartoon",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（※5）",
+            "raw_ja": "OK（※5）",
+            "raw_en": "OK (※5)",
+            "note_refs": [
+              "※5"
+            ]
+          },
+          {
+            "label_ja": "重度の傷物表現",
+            "label_en": "Heavy Damaging",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認",
+            "raw_ja": "黙認",
+            "raw_en": "Tacit Accepts",
+            "note_refs": []
+          },
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "攻撃による傷害や流血を含みます。装備を身につけて立つだけの場面は、この項目の対象外です。転倒などの事故による傷や流血は、描写の程度に応じて軽い傷物表現・重度の傷物表現で扱います。作品別の例外は注釈に従います。",
+            "detail_en": "This includes injury and bleeding caused by attacks. A character standing in equipment alone falls outside this item. Injury or bleeding from an accident such as a fall is assessed under mild or severe injury according to the depiction. Follow title-specific exceptions given in the notes."
+          },
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※5）",
+            "raw_ja": "NG（※5）",
+            "raw_en": "PROHIBITED (※5)",
+            "note_refs": [
+              "※5"
+            ],
+            "detail_ja": "作中の行為と描写内容で判断します。洗面所で手を洗う場面は、この項目の対象外です。",
+            "detail_en": "Assess the action and what is depicted. Washing hands in a washroom falls outside this item."
+          },
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": []
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": [],
+            "detail_ja": "過剰な宣伝・勧誘・強制など、関与の仕方を基準に適用します。趣味の占いや背景の祭事は、この項目の対象外です。登場人物が作中で別の人物に入信を強く勧める場面には、作品別区分と注釈を適用します。",
+            "detail_en": "Assess the nature and degree of involvement, including excessive promotion, recruitment, or coercion. Fortune-telling as a hobby and ceremonies shown in the background fall outside this item. If a character strongly urges another character to join a religion within the story, apply the title’s permissions and notes."
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Malicious Use of the Work",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "作品やその表現を、現実の嫌がらせや攻撃などに使う悪質な利用です。物語の中で反社会的な行為を描く場合は、描写の内容に応じた項目で判断します。",
+            "detail_en": "This covers malicious use of the work or its expression in real life, such as harassment or attacks. Assess portrayals of antisocial conduct within a story under the categories relevant to what is depicted."
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "作品や原作者の印象を著しく損なうかどうかは、描写や注釈の文脈と程度で判断します。穏当な失敗や軽いコメディは通常の描写として扱います。",
+            "detail_en": "Assess whether a depiction or caption seriously damages the reputation of the work or its creator based on its context and severity. Mild mishaps and light comedy count as ordinary depictions."
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": [],
+            "detail_ja": "二次創作物を現実に販売したり、事業の広告に使ったりする場合に適用します。作中の店や売買は、描写の内容に応じて判断します。",
+            "detail_en": "This applies when fan works are sold or used in business advertising in real life. Assess shops and transactions within a story based on what is depicted."
+          }
         ]
       },
       "#Works_PastDivers": {
         "group_ja": "パストダイヴァー",
         "group_en": "PastDivers",
+        "group_note_refs": [],
         "prohibited": [
           {
             "label_ja": "排泄表現",
@@ -504,11 +1999,213 @@
             "label_en": "Involvement in Ideology, Politics, or Religion",
             "raw": "※8"
           }
+        ],
+        "items": [
+          {
+            "label_ja": "うちよそ",
+            "label_en": "Cross over (うちよそ)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": [],
+            "detail_ja": "百花繚乱研究所の公式キャラクターと別の作者のキャラクターとの共演を指します。同じ作者の別作品に属する公式キャラクターが共演する場合は、キャラクターごとに所属作品の区分を適用します。一つの描写が複数のキャラクターに及ぶ場合は、該当する全作品の条件を満たしてください。別の公式タイトルでの姿や設定を採用する場合は、その登場タイトルの区分を適用します。",
+            "detail_en": "This covers appearances together by an official 100BeautiesLab. character and a character created by another creator. When official characters from different works by the same creator appear together, apply the permissions for each character’s source title. If a depiction concerns several characters, it must meet the terms for all applicable titles. When using a character’s official design or setting from another official title, apply that title’s permissions."
+          },
+          {
+            "label_ja": "二次創作キャラの制作",
+            "label_en": "Creating New Fan Characters",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認",
+            "raw_ja": "黙認",
+            "raw_en": "Tacit Accepts",
+            "note_refs": [],
+            "detail_ja": "二次創作で新しいキャラクターを作る行為を扱います。作品別の対象は表の区分と注釈に従います。",
+            "detail_en": "This covers creating a new character for a fan work. Follow the permissions and notes for the relevant title."
+          },
+          {
+            "label_ja": "衣装／髪型などの変更",
+            "label_en": "Changes to Outfits, Hairstyles, and Related Details",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": [],
+            "detail_ja": "その場で髪を結ぶ、小物を身につける程度の身支度は通常の描写として扱います。新しい髪型や衣装のデザインとして描く場合は、一場面でも作品別区分を適用します。公式の衣装・形態をそのデザインどおりに描く場合は、公式形態の選択として扱います。",
+            "detail_en": "Everyday actions such as tying up existing hair or putting on a small accessory count as ordinary depictions. A new hairstyle or outfit design falls under the title’s permissions even if it appears in just one scene. Depicting an official outfit or form as designed counts as choosing an official design."
+          },
+          {
+            "label_ja": "性転換",
+            "label_en": "TS (Gender Change)",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認",
+            "raw_ja": "黙認",
+            "raw_en": "Tacit Accepts",
+            "note_refs": []
+          },
+          {
+            "label_ja": "獣化",
+            "label_en": "Beastification",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": []
+          },
+          {
+            "label_ja": "状態変化／形状変化",
+            "label_en": "TS (State/Shape Change)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": [],
+            "detail_ja": "箱や球など、別の形態になる描写です。元の顔や配色を引き継いでいても、全年齢向けの箱化で箱そのものの姿になる場合はこの項目で扱います。",
+            "detail_en": "This covers becoming a distinct form, such as a box or sphere. An all-ages depiction of a character becoming a box falls here even if it retains the character’s face or colors."
+          },
+          {
+            "label_ja": "変形",
+            "label_en": "Transform",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": [],
+            "detail_ja": "元のキャラクターデザインを基本に、体の一部や全体が伸縮したり形を変えたりする描写です。獣化・デフォルメ化・抽象化など、デザイン自体を変える意図を伴う変身には、それぞれの表現に対応する項目を使います。",
+            "detail_en": "This covers stretching, compressing, or reshaping part or all of the body while retaining the original character design as its basis. Transformations intended to change the design itself, such as beastification, a stylized redesign, or abstraction, follow the relevant categories."
+          },
+          {
+            "label_ja": "性器・精液に関わる表現",
+            "label_en": "Content Involving Genitals or Semen",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認（R15以内）",
+            "raw_ja": "黙認（R15以内）",
+            "raw_en": "Tacit Accepts (≦R15)",
+            "note_refs": [],
+            "max_rating": "R15"
+          },
+          {
+            "label_ja": "ギャグなど軽い傷物表現",
+            "label_en": "Damaging in Cartoon",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認",
+            "raw_ja": "黙認",
+            "raw_en": "Tacit Accepts",
+            "note_refs": []
+          },
+          {
+            "label_ja": "重度の傷物表現",
+            "label_en": "Heavy Damaging",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認（※7）",
+            "raw_ja": "黙認（※7）",
+            "raw_en": "Tacit Accepts (※7)",
+            "note_refs": [
+              "※7"
+            ]
+          },
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認（※7）",
+            "raw_ja": "黙認（※7）",
+            "raw_en": "Tacit Accepts (※7)",
+            "note_refs": [
+              "※7"
+            ],
+            "detail_ja": "攻撃による傷害や流血を含みます。装備を身につけて立つだけの場面は、この項目の対象外です。転倒などの事故による傷や流血は、描写の程度に応じて軽い傷物表現・重度の傷物表現で扱います。作品別の例外は注釈に従います。",
+            "detail_en": "This includes injury and bleeding caused by attacks. A character standing in equipment alone falls outside this item. Injury or bleeding from an accident such as a fall is assessed under mild or severe injury according to the depiction. Follow title-specific exceptions given in the notes."
+          },
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "作中の行為と描写内容で判断します。洗面所で手を洗う場面は、この項目の対象外です。",
+            "detail_en": "Assess the action and what is depicted. Washing hands in a washroom falls outside this item."
+          },
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": []
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※8",
+            "raw_ja": "※8",
+            "raw_en": "※8",
+            "note_refs": [
+              "※8"
+            ],
+            "detail_ja": "過剰な宣伝・勧誘・強制など、関与の仕方を基準に適用します。趣味の占いや背景の祭事は、この項目の対象外です。登場人物が作中で別の人物に入信を強く勧める場面には、作品別区分と注釈を適用します。",
+            "detail_en": "Assess the nature and degree of involvement, including excessive promotion, recruitment, or coercion. Fortune-telling as a hobby and ceremonies shown in the background fall outside this item. If a character strongly urges another character to join a religion within the story, apply the title’s permissions and notes."
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Malicious Use of the Work",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": [],
+            "detail_ja": "作品やその表現を、現実の嫌がらせや攻撃などに使う悪質な利用です。物語の中で反社会的な行為を描く場合は、描写の内容に応じた項目で判断します。",
+            "detail_en": "This covers malicious use of the work or its expression in real life, such as harassment or attacks. Assess portrayals of antisocial conduct within a story under the categories relevant to what is depicted."
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": [],
+            "detail_ja": "作品や原作者の印象を著しく損なうかどうかは、描写や注釈の文脈と程度で判断します。穏当な失敗や軽いコメディは通常の描写として扱います。",
+            "detail_en": "Assess whether a depiction or caption seriously damages the reputation of the work or its creator based on its context and severity. Mild mishaps and light comedy count as ordinary depictions."
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": [],
+            "detail_ja": "二次創作物を現実に販売したり、事業の広告に使ったりする場合に適用します。作中の店や売買は、描写の内容に応じて判断します。",
+            "detail_en": "This applies when fan works are sold or used in business advertising in real life. Assess shops and transactions within a story based on what is depicted."
+          }
         ]
       },
       "#Works_DestinyFoxRecords": {
         "group_ja": "運命線狐の記録／フィジカル9",
         "group_en": "the Destiny Fox's Records / Physical-9",
+        "group_note_refs": [],
         "prohibited": [
           {
             "label_ja": "暴力・攻撃的なもの",
@@ -569,11 +2266,218 @@
             "label_en": "Specific Gender Love",
             "raw": "※2"
           }
+        ],
+        "items": [
+          {
+            "label_ja": "うちよそ",
+            "label_en": "Cross over (うちよそ)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": [],
+            "detail_ja": "百花繚乱研究所の公式キャラクターと別の作者のキャラクターとの共演を指します。同じ作者の別作品に属する公式キャラクターが共演する場合は、キャラクターごとに所属作品の区分を適用します。一つの描写が複数のキャラクターに及ぶ場合は、該当する全作品の条件を満たしてください。別の公式タイトルでの姿や設定を採用する場合は、その登場タイトルの区分を適用します。",
+            "detail_en": "This covers appearances together by an official 100BeautiesLab. character and a character created by another creator. When official characters from different works by the same creator appear together, apply the permissions for each character’s source title. If a depiction concerns several characters, it must meet the terms for all applicable titles. When using a character’s official design or setting from another official title, apply that title’s permissions."
+          },
+          {
+            "label_ja": "二次創作キャラの制作",
+            "label_en": "Creating New Fan Characters",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認",
+            "raw_ja": "黙認",
+            "raw_en": "Tacit Accepts",
+            "note_refs": [],
+            "detail_ja": "二次創作で新しいキャラクターを作る行為を扱います。作品別の対象は表の区分と注釈に従います。",
+            "detail_en": "This covers creating a new character for a fan work. Follow the permissions and notes for the relevant title."
+          },
+          {
+            "label_ja": "衣装／髪型などの変更",
+            "label_en": "Changes to Outfits, Hairstyles, and Related Details",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": [],
+            "detail_ja": "その場で髪を結ぶ、小物を身につける程度の身支度は通常の描写として扱います。新しい髪型や衣装のデザインとして描く場合は、一場面でも作品別区分を適用します。公式の衣装・形態をそのデザインどおりに描く場合は、公式形態の選択として扱います。",
+            "detail_en": "Everyday actions such as tying up existing hair or putting on a small accessory count as ordinary depictions. A new hairstyle or outfit design falls under the title’s permissions even if it appears in just one scene. Depicting an official outfit or form as designed counts as choosing an official design."
+          },
+          {
+            "label_ja": "性転換",
+            "label_en": "TS (Gender Change)",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要（※1）",
+            "raw_ja": "許可が必要（※1）",
+            "raw_en": "Required Permit (※1)",
+            "note_refs": [
+              "※1"
+            ]
+          },
+          {
+            "label_ja": "獣化",
+            "label_en": "Beastification",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（歓迎！）",
+            "raw_ja": "OK（歓迎！）",
+            "raw_en": "OK (Welcome!)",
+            "note_refs": []
+          },
+          {
+            "label_ja": "状態変化／形状変化",
+            "label_en": "TS (State/Shape Change)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（歓迎！）",
+            "raw_ja": "OK（歓迎！）",
+            "raw_en": "OK (Welcome!)",
+            "note_refs": [],
+            "detail_ja": "箱や球など、別の形態になる描写です。元の顔や配色を引き継いでいても、全年齢向けの箱化で箱そのものの姿になる場合はこの項目で扱います。",
+            "detail_en": "This covers becoming a distinct form, such as a box or sphere. An all-ages depiction of a character becoming a box falls here even if it retains the character’s face or colors."
+          },
+          {
+            "label_ja": "変形",
+            "label_en": "Transform",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認",
+            "raw_ja": "黙認",
+            "raw_en": "Tacit Accepts",
+            "note_refs": [],
+            "detail_ja": "元のキャラクターデザインを基本に、体の一部や全体が伸縮したり形を変えたりする描写です。獣化・デフォルメ化・抽象化など、デザイン自体を変える意図を伴う変身には、それぞれの表現に対応する項目を使います。",
+            "detail_en": "This covers stretching, compressing, or reshaping part or all of the body while retaining the original character design as its basis. Transformations intended to change the design itself, such as beastification, a stylized redesign, or abstraction, follow the relevant categories."
+          },
+          {
+            "label_ja": "性器・精液に関わる表現",
+            "label_en": "Content Involving Genitals or Semen",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": []
+          },
+          {
+            "label_ja": "ギャグなど軽い傷物表現",
+            "label_en": "Damaging in Cartoon",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK",
+            "raw_ja": "OK",
+            "raw_en": "OK",
+            "note_refs": []
+          },
+          {
+            "label_ja": "重度の傷物表現",
+            "label_en": "Heavy Damaging",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": []
+          },
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "攻撃による傷害や流血を含みます。装備を身につけて立つだけの場面は、この項目の対象外です。転倒などの事故による傷や流血は、描写の程度に応じて軽い傷物表現・重度の傷物表現で扱います。作品別の例外は注釈に従います。",
+            "detail_en": "This includes injury and bleeding caused by attacks. A character standing in equipment alone falls outside this item. Injury or bleeding from an accident such as a fall is assessed under mild or severe injury according to the depiction. Follow title-specific exceptions given in the notes."
+          },
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要",
+            "raw_ja": "許可が必要",
+            "raw_en": "Required Permit",
+            "note_refs": [],
+            "detail_ja": "作中の行為と描写内容で判断します。洗面所で手を洗う場面は、この項目の対象外です。",
+            "detail_en": "Assess the action and what is depicted. Washing hands in a washroom falls outside this item."
+          },
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※2",
+            "raw_ja": "※2",
+            "raw_en": "※2",
+            "note_refs": [
+              "※2"
+            ]
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※3）",
+            "raw_ja": "NG（※3）",
+            "raw_en": "PROHIBITED (※3)",
+            "note_refs": [
+              "※3"
+            ],
+            "detail_ja": "過剰な宣伝・勧誘・強制など、関与の仕方を基準に適用します。趣味の占いや背景の祭事は、この項目の対象外です。登場人物が作中で別の人物に入信を強く勧める場面には、作品別区分と注釈を適用します。",
+            "detail_en": "Assess the nature and degree of involvement, including excessive promotion, recruitment, or coercion. Fortune-telling as a hobby and ceremonies shown in the background fall outside this item. If a character strongly urges another character to join a religion within the story, apply the title’s permissions and notes."
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Malicious Use of the Work",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※3）",
+            "raw_ja": "NG（※3）",
+            "raw_en": "PROHIBITED (※3)",
+            "note_refs": [
+              "※3"
+            ],
+            "detail_ja": "作品やその表現を、現実の嫌がらせや攻撃などに使う悪質な利用です。物語の中で反社会的な行為を描く場合は、描写の内容に応じた項目で判断します。",
+            "detail_en": "This covers malicious use of the work or its expression in real life, such as harassment or attacks. Assess portrayals of antisocial conduct within a story under the categories relevant to what is depicted."
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※3）",
+            "raw_ja": "NG（※3）",
+            "raw_en": "PROHIBITED (※3)",
+            "note_refs": [
+              "※3"
+            ],
+            "detail_ja": "作品や原作者の印象を著しく損なうかどうかは、描写や注釈の文脈と程度で判断します。穏当な失敗や軽いコメディは通常の描写として扱います。",
+            "detail_en": "Assess whether a depiction or caption seriously damages the reputation of the work or its creator based on its context and severity. Mild mishaps and light comedy count as ordinary depictions."
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG",
+            "raw_ja": "NG",
+            "raw_en": "PROHIBITED",
+            "note_refs": [],
+            "detail_ja": "二次創作物を現実に販売したり、事業の広告に使ったりする場合に適用します。作中の店や売買は、描写の内容に応じて判断します。",
+            "detail_en": "This applies when fan works are sold or used in business advertising in real life. Assess shops and transactions within a story based on what is depicted."
+          }
         ]
       },
       "#Works_CommonReferences": {
         "group_ja": "その他（豹変系女子／我ら美徳の桜花兄弟 ほか）（※9）",
         "group_en": "Others (Sinister Changing Girls / Virtues Us - the Cherrybloom Siblings, etc.) (※9)",
+        "group_note_refs": [
+          "※9"
+        ],
         "prohibited": [
           {
             "label_ja": "排泄表現",
@@ -644,69 +2548,629 @@
             "label_en": "Damaging in Cartoon",
             "raw": "※9"
           }
+        ],
+        "items": [
+          {
+            "label_ja": "うちよそ",
+            "label_en": "Cross over (うちよそ)",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※9",
+            "raw_ja": "※9",
+            "raw_en": "※9",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "百花繚乱研究所の公式キャラクターと別の作者のキャラクターとの共演を指します。同じ作者の別作品に属する公式キャラクターが共演する場合は、キャラクターごとに所属作品の区分を適用します。一つの描写が複数のキャラクターに及ぶ場合は、該当する全作品の条件を満たしてください。別の公式タイトルでの姿や設定を採用する場合は、その登場タイトルの区分を適用します。",
+            "detail_en": "This covers appearances together by an official 100BeautiesLab. character and a character created by another creator. When official characters from different works by the same creator appear together, apply the permissions for each character’s source title. If a depiction concerns several characters, it must meet the terms for all applicable titles. When using a character’s official design or setting from another official title, apply that title’s permissions."
+          },
+          {
+            "label_ja": "二次創作キャラの制作",
+            "label_en": "Creating New Fan Characters",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※9",
+            "raw_ja": "※9",
+            "raw_en": "※9",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "二次創作で新しいキャラクターを作る行為を扱います。作品別の対象は表の区分と注釈に従います。",
+            "detail_en": "This covers creating a new character for a fan work. Follow the permissions and notes for the relevant title."
+          },
+          {
+            "label_ja": "衣装／髪型などの変更",
+            "label_en": "Changes to Outfits, Hairstyles, and Related Details",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認（※9）",
+            "raw_ja": "黙認（※9）",
+            "raw_en": "Tacit Accepts (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "その場で髪を結ぶ、小物を身につける程度の身支度は通常の描写として扱います。新しい髪型や衣装のデザインとして描く場合は、一場面でも作品別区分を適用します。公式の衣装・形態をそのデザインどおりに描く場合は、公式形態の選択として扱います。",
+            "detail_en": "Everyday actions such as tying up existing hair or putting on a small accessory count as ordinary depictions. A new hairstyle or outfit design falls under the title’s permissions even if it appears in just one scene. Depicting an official outfit or form as designed counts as choosing an official design."
+          },
+          {
+            "label_ja": "性転換",
+            "label_en": "TS (Gender Change)",
+            "level": "Tolerated",
+            "ai_content": "notRestricted",
+            "raw": "黙認（※9）",
+            "raw_ja": "黙認（※9）",
+            "raw_en": "Tacit Accepts (※9)",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "獣化",
+            "label_en": "Beastification",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（※9）",
+            "raw_ja": "OK（※9）",
+            "raw_en": "OK (※9)",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "状態変化／形状変化",
+            "label_en": "TS (State/Shape Change)",
+            "level": "OK",
+            "ai_content": "notRestricted",
+            "raw": "OK（※9）",
+            "raw_ja": "OK（※9）",
+            "raw_en": "OK (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "箱や球など、別の形態になる描写です。元の顔や配色を引き継いでいても、全年齢向けの箱化で箱そのものの姿になる場合はこの項目で扱います。",
+            "detail_en": "This covers becoming a distinct form, such as a box or sphere. An all-ages depiction of a character becoming a box falls here even if it retains the character’s face or colors."
+          },
+          {
+            "label_ja": "変形",
+            "label_en": "Transform",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※9",
+            "raw_ja": "※9",
+            "raw_en": "※9",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "元のキャラクターデザインを基本に、体の一部や全体が伸縮したり形を変えたりする描写です。獣化・デフォルメ化・抽象化など、デザイン自体を変える意図を伴う変身には、それぞれの表現に対応する項目を使います。",
+            "detail_en": "This covers stretching, compressing, or reshaping part or all of the body while retaining the original character design as its basis. Transformations intended to change the design itself, such as beastification, a stylized redesign, or abstraction, follow the relevant categories."
+          },
+          {
+            "label_ja": "性器・精液に関わる表現",
+            "label_en": "Content Involving Genitals or Semen",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※9",
+            "raw_ja": "※9",
+            "raw_en": "※9",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "ギャグなど軽い傷物表現",
+            "label_en": "Damaging in Cartoon",
+            "level": null,
+            "ai_content": "seeNotes",
+            "raw": "※9",
+            "raw_ja": "※9",
+            "raw_en": "※9",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "重度の傷物表現",
+            "label_en": "Heavy Damaging",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要（※9）",
+            "raw_ja": "許可が必要（※9）",
+            "raw_en": "Required Permit (※9)",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "暴力・攻撃的なもの",
+            "label_en": "Violence",
+            "level": "PermitRequired",
+            "ai_content": "permitRequired",
+            "raw": "許可が必要（※9）",
+            "raw_ja": "許可が必要（※9）",
+            "raw_en": "Required Permit (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "攻撃による傷害や流血を含みます。装備を身につけて立つだけの場面は、この項目の対象外です。転倒などの事故による傷や流血は、描写の程度に応じて軽い傷物表現・重度の傷物表現で扱います。作品別の例外は注釈に従います。",
+            "detail_en": "This includes injury and bleeding caused by attacks. A character standing in equipment alone falls outside this item. Injury or bleeding from an accident such as a fall is assessed under mild or severe injury according to the depiction. Follow title-specific exceptions given in the notes."
+          },
+          {
+            "label_ja": "排泄表現",
+            "label_en": "Excretion",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "作中の行為と描写内容で判断します。洗面所で手を洗う場面は、この項目の対象外です。",
+            "detail_en": "Assess the action and what is depicted. Washing hands in a washroom falls outside this item."
+          },
+          {
+            "label_ja": "特殊な恋愛に関わる表現",
+            "label_en": "Specific Gender Love",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ]
+          },
+          {
+            "label_ja": "思想／政治／宗教への関与",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "過剰な宣伝・勧誘・強制など、関与の仕方を基準に適用します。趣味の占いや背景の祭事は、この項目の対象外です。登場人物が作中で別の人物に入信を強く勧める場面には、作品別区分と注釈を適用します。",
+            "detail_en": "Assess the nature and degree of involvement, including excessive promotion, recruitment, or coercion. Fortune-telling as a hobby and ceremonies shown in the background fall outside this item. If a character strongly urges another character to join a religion within the story, apply the title’s permissions and notes."
+          },
+          {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Malicious Use of the Work",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "作品やその表現を、現実の嫌がらせや攻撃などに使う悪質な利用です。物語の中で反社会的な行為を描く場合は、描写の内容に応じた項目で判断します。",
+            "detail_en": "This covers malicious use of the work or its expression in real life, such as harassment or attacks. Assess portrayals of antisocial conduct within a story under the categories relevant to what is depicted."
+          },
+          {
+            "label_ja": "その他印象を損なうもの",
+            "label_en": "Any Damaging to Impression",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "作品や原作者の印象を著しく損なうかどうかは、描写や注釈の文脈と程度で判断します。穏当な失敗や軽いコメディは通常の描写として扱います。",
+            "detail_en": "Assess whether a depiction or caption seriously damages the reputation of the work or its creator based on its context and severity. Mild mishaps and light comedy count as ordinary depictions."
+          },
+          {
+            "label_ja": "営業用途での運用",
+            "label_en": "Sales Operation",
+            "level": "NG",
+            "ai_content": "prohibited",
+            "raw": "NG（※9）",
+            "raw_ja": "NG（※9）",
+            "raw_en": "PROHIBITED (※9)",
+            "note_refs": [
+              "※9"
+            ],
+            "detail_ja": "二次創作物を現実に販売したり、事業の広告に使ったりする場合に適用します。作中の店や売買は、描写の内容に応じて判断します。",
+            "detail_en": "This applies when fan works are sold or used in business advertising in real life. Assess shops and transactions within a story based on what is depicted."
+          }
         ]
       }
+    },
+    "other_works": {
+      "group_ja": "その他（豹変系女子／我ら美徳の桜花兄弟 ほか）（※9）",
+      "group_en": "Others (Sinister Changing Girls / Virtues Us - the Cherrybloom Siblings, etc.) (※9)",
+      "group_note_refs": [
+        "※9"
+      ],
+      "prohibited": [
+        {
+          "label_ja": "排泄表現",
+          "label_en": "Excretion",
+          "raw": "NG（※9）"
+        },
+        {
+          "label_ja": "特殊な恋愛に関わる表現",
+          "label_en": "Specific Gender Love",
+          "raw": "NG（※9）"
+        },
+        {
+          "label_ja": "思想／政治／宗教への関与",
+          "label_en": "Involvement in Ideology, Politics, or Religion",
+          "raw": "NG（※9）"
+        },
+        {
+          "label_ja": "反社会的な表現運用",
+          "label_en": "Malicious Use of the Work",
+          "raw": "NG（※9）"
+        },
+        {
+          "label_ja": "その他印象を損なうもの",
+          "label_en": "Any Damaging to Impression",
+          "raw": "NG（※9）"
+        },
+        {
+          "label_ja": "営業用途での運用",
+          "label_en": "Sales Operation",
+          "raw": "NG（※9）"
+        }
+      ],
+      "permit_required": [
+        {
+          "label_ja": "重度の傷物表現",
+          "label_en": "Heavy Damaging",
+          "raw": "許可が必要（※9）"
+        },
+        {
+          "label_ja": "暴力・攻撃的なもの",
+          "label_en": "Violence",
+          "raw": "許可が必要（※9）"
+        }
+      ],
+      "see_notes": [
+        {
+          "label_ja": "うちよそ",
+          "label_en": "Cross over (うちよそ)",
+          "raw": "※9"
+        },
+        {
+          "label_ja": "二次創作キャラの制作",
+          "label_en": "Creating New Fan Characters",
+          "raw": "※9"
+        },
+        {
+          "label_ja": "変形",
+          "label_en": "Transform",
+          "raw": "※9"
+        },
+        {
+          "label_ja": "性器・精液に関わる表現",
+          "label_en": "Content Involving Genitals or Semen",
+          "raw": "※9"
+        },
+        {
+          "label_ja": "ギャグなど軽い傷物表現",
+          "label_en": "Damaging in Cartoon",
+          "raw": "※9"
+        }
+      ],
+      "items": [
+        {
+          "label_ja": "うちよそ",
+          "label_en": "Cross over (うちよそ)",
+          "level": null,
+          "ai_content": "seeNotes",
+          "raw": "※9",
+          "raw_ja": "※9",
+          "raw_en": "※9",
+          "note_refs": [
+            "※9"
+          ],
+          "detail_ja": "百花繚乱研究所の公式キャラクターと別の作者のキャラクターとの共演を指します。同じ作者の別作品に属する公式キャラクターが共演する場合は、キャラクターごとに所属作品の区分を適用します。一つの描写が複数のキャラクターに及ぶ場合は、該当する全作品の条件を満たしてください。別の公式タイトルでの姿や設定を採用する場合は、その登場タイトルの区分を適用します。",
+          "detail_en": "This covers appearances together by an official 100BeautiesLab. character and a character created by another creator. When official characters from different works by the same creator appear together, apply the permissions for each character’s source title. If a depiction concerns several characters, it must meet the terms for all applicable titles. When using a character’s official design or setting from another official title, apply that title’s permissions."
+        },
+        {
+          "label_ja": "二次創作キャラの制作",
+          "label_en": "Creating New Fan Characters",
+          "level": null,
+          "ai_content": "seeNotes",
+          "raw": "※9",
+          "raw_ja": "※9",
+          "raw_en": "※9",
+          "note_refs": [
+            "※9"
+          ],
+          "detail_ja": "二次創作で新しいキャラクターを作る行為を扱います。作品別の対象は表の区分と注釈に従います。",
+          "detail_en": "This covers creating a new character for a fan work. Follow the permissions and notes for the relevant title."
+        },
+        {
+          "label_ja": "衣装／髪型などの変更",
+          "label_en": "Changes to Outfits, Hairstyles, and Related Details",
+          "level": "Tolerated",
+          "ai_content": "notRestricted",
+          "raw": "黙認（※9）",
+          "raw_ja": "黙認（※9）",
+          "raw_en": "Tacit Accepts (※9)",
+          "note_refs": [
+            "※9"
+          ],
+          "detail_ja": "その場で髪を結ぶ、小物を身につける程度の身支度は通常の描写として扱います。新しい髪型や衣装のデザインとして描く場合は、一場面でも作品別区分を適用します。公式の衣装・形態をそのデザインどおりに描く場合は、公式形態の選択として扱います。",
+          "detail_en": "Everyday actions such as tying up existing hair or putting on a small accessory count as ordinary depictions. A new hairstyle or outfit design falls under the title’s permissions even if it appears in just one scene. Depicting an official outfit or form as designed counts as choosing an official design."
+        },
+        {
+          "label_ja": "性転換",
+          "label_en": "TS (Gender Change)",
+          "level": "Tolerated",
+          "ai_content": "notRestricted",
+          "raw": "黙認（※9）",
+          "raw_ja": "黙認（※9）",
+          "raw_en": "Tacit Accepts (※9)",
+          "note_refs": [
+            "※9"
+          ]
+        },
+        {
+          "label_ja": "獣化",
+          "label_en": "Beastification",
+          "level": "OK",
+          "ai_content": "notRestricted",
+          "raw": "OK（※9）",
+          "raw_ja": "OK（※9）",
+          "raw_en": "OK (※9)",
+          "note_refs": [
+            "※9"
+          ]
+        },
+        {
+          "label_ja": "状態変化／形状変化",
+          "label_en": "TS (State/Shape Change)",
+          "level": "OK",
+          "ai_content": "notRestricted",
+          "raw": "OK（※9）",
+          "raw_ja": "OK（※9）",
+          "raw_en": "OK (※9)",
+          "note_refs": [
+            "※9"
+          ],
+          "detail_ja": "箱や球など、別の形態になる描写です。元の顔や配色を引き継いでいても、全年齢向けの箱化で箱そのものの姿になる場合はこの項目で扱います。",
+          "detail_en": "This covers becoming a distinct form, such as a box or sphere. An all-ages depiction of a character becoming a box falls here even if it retains the character’s face or colors."
+        },
+        {
+          "label_ja": "変形",
+          "label_en": "Transform",
+          "level": null,
+          "ai_content": "seeNotes",
+          "raw": "※9",
+          "raw_ja": "※9",
+          "raw_en": "※9",
+          "note_refs": [
+            "※9"
+          ],
+          "detail_ja": "元のキャラクターデザインを基本に、体の一部や全体が伸縮したり形を変えたりする描写です。獣化・デフォルメ化・抽象化など、デザイン自体を変える意図を伴う変身には、それぞれの表現に対応する項目を使います。",
+          "detail_en": "This covers stretching, compressing, or reshaping part or all of the body while retaining the original character design as its basis. Transformations intended to change the design itself, such as beastification, a stylized redesign, or abstraction, follow the relevant categories."
+        },
+        {
+          "label_ja": "性器・精液に関わる表現",
+          "label_en": "Content Involving Genitals or Semen",
+          "level": null,
+          "ai_content": "seeNotes",
+          "raw": "※9",
+          "raw_ja": "※9",
+          "raw_en": "※9",
+          "note_refs": [
+            "※9"
+          ]
+        },
+        {
+          "label_ja": "ギャグなど軽い傷物表現",
+          "label_en": "Damaging in Cartoon",
+          "level": null,
+          "ai_content": "seeNotes",
+          "raw": "※9",
+          "raw_ja": "※9",
+          "raw_en": "※9",
+          "note_refs": [
+            "※9"
+          ]
+        },
+        {
+          "label_ja": "重度の傷物表現",
+          "label_en": "Heavy Damaging",
+          "level": "PermitRequired",
+          "ai_content": "permitRequired",
+          "raw": "許可が必要（※9）",
+          "raw_ja": "許可が必要（※9）",
+          "raw_en": "Required Permit (※9)",
+          "note_refs": [
+            "※9"
+          ]
+        },
+        {
+          "label_ja": "暴力・攻撃的なもの",
+          "label_en": "Violence",
+          "level": "PermitRequired",
+          "ai_content": "permitRequired",
+          "raw": "許可が必要（※9）",
+          "raw_ja": "許可が必要（※9）",
+          "raw_en": "Required Permit (※9)",
+          "note_refs": [
+            "※9"
+          ],
+          "detail_ja": "攻撃による傷害や流血を含みます。装備を身につけて立つだけの場面は、この項目の対象外です。転倒などの事故による傷や流血は、描写の程度に応じて軽い傷物表現・重度の傷物表現で扱います。作品別の例外は注釈に従います。",
+          "detail_en": "This includes injury and bleeding caused by attacks. A character standing in equipment alone falls outside this item. Injury or bleeding from an accident such as a fall is assessed under mild or severe injury according to the depiction. Follow title-specific exceptions given in the notes."
+        },
+        {
+          "label_ja": "排泄表現",
+          "label_en": "Excretion",
+          "level": "NG",
+          "ai_content": "prohibited",
+          "raw": "NG（※9）",
+          "raw_ja": "NG（※9）",
+          "raw_en": "PROHIBITED (※9)",
+          "note_refs": [
+            "※9"
+          ],
+          "detail_ja": "作中の行為と描写内容で判断します。洗面所で手を洗う場面は、この項目の対象外です。",
+          "detail_en": "Assess the action and what is depicted. Washing hands in a washroom falls outside this item."
+        },
+        {
+          "label_ja": "特殊な恋愛に関わる表現",
+          "label_en": "Specific Gender Love",
+          "level": "NG",
+          "ai_content": "prohibited",
+          "raw": "NG（※9）",
+          "raw_ja": "NG（※9）",
+          "raw_en": "PROHIBITED (※9)",
+          "note_refs": [
+            "※9"
+          ]
+        },
+        {
+          "label_ja": "思想／政治／宗教への関与",
+          "label_en": "Involvement in Ideology, Politics, or Religion",
+          "level": "NG",
+          "ai_content": "prohibited",
+          "raw": "NG（※9）",
+          "raw_ja": "NG（※9）",
+          "raw_en": "PROHIBITED (※9)",
+          "note_refs": [
+            "※9"
+          ],
+          "detail_ja": "過剰な宣伝・勧誘・強制など、関与の仕方を基準に適用します。趣味の占いや背景の祭事は、この項目の対象外です。登場人物が作中で別の人物に入信を強く勧める場面には、作品別区分と注釈を適用します。",
+          "detail_en": "Assess the nature and degree of involvement, including excessive promotion, recruitment, or coercion. Fortune-telling as a hobby and ceremonies shown in the background fall outside this item. If a character strongly urges another character to join a religion within the story, apply the title’s permissions and notes."
+        },
+        {
+          "label_ja": "反社会的な表現運用",
+          "label_en": "Malicious Use of the Work",
+          "level": "NG",
+          "ai_content": "prohibited",
+          "raw": "NG（※9）",
+          "raw_ja": "NG（※9）",
+          "raw_en": "PROHIBITED (※9)",
+          "note_refs": [
+            "※9"
+          ],
+          "detail_ja": "作品やその表現を、現実の嫌がらせや攻撃などに使う悪質な利用です。物語の中で反社会的な行為を描く場合は、描写の内容に応じた項目で判断します。",
+          "detail_en": "This covers malicious use of the work or its expression in real life, such as harassment or attacks. Assess portrayals of antisocial conduct within a story under the categories relevant to what is depicted."
+        },
+        {
+          "label_ja": "その他印象を損なうもの",
+          "label_en": "Any Damaging to Impression",
+          "level": "NG",
+          "ai_content": "prohibited",
+          "raw": "NG（※9）",
+          "raw_ja": "NG（※9）",
+          "raw_en": "PROHIBITED (※9)",
+          "note_refs": [
+            "※9"
+          ],
+          "detail_ja": "作品や原作者の印象を著しく損なうかどうかは、描写や注釈の文脈と程度で判断します。穏当な失敗や軽いコメディは通常の描写として扱います。",
+          "detail_en": "Assess whether a depiction or caption seriously damages the reputation of the work or its creator based on its context and severity. Mild mishaps and light comedy count as ordinary depictions."
+        },
+        {
+          "label_ja": "営業用途での運用",
+          "label_en": "Sales Operation",
+          "level": "NG",
+          "ai_content": "prohibited",
+          "raw": "NG（※9）",
+          "raw_ja": "NG（※9）",
+          "raw_en": "PROHIBITED (※9)",
+          "note_refs": [
+            "※9"
+          ],
+          "detail_ja": "二次創作物を現実に販売したり、事業の広告に使ったりする場合に適用します。作中の店や売買は、描写の内容に応じて判断します。",
+          "detail_en": "This applies when fan works are sold or used in business advertising in real life. Assess shops and transactions within a story based on what is depicted."
+        }
+      ]
     },
     "notes": [
       {
         "ref": "※1",
         "text_ja": "「ラジアン」(代理)の性別は任意としております。",
-        "text_en": "The gender of the \"RadianN\" (Author's Surrogater) is optional."
+        "text_en": "The gender of the \"RadianN\" (Author's Surrogater) is optional.",
+        "kind": "condition",
+        "note_refs": []
       },
       {
         "ref": "※2",
         "text_ja": "「男性の同性愛に関わる表現」においてのみ「許可が必要」です、それ以外は「黙認」します。 この条件は「運命線狐の記録／フィジカル9」のセルに適用します。",
-        "text_en": "Permission is only \"Required\" in \"Expressions relating to male homosexuality\", otherwise \"Tacit approval\". This note applies to the Destiny Fox’s Records / Physical-9 cell."
+        "text_en": "Permission is only \"Required\" in \"Expressions relating to male homosexuality\", otherwise \"Tacit approval\". This note applies to the Destiny Fox’s Records / Physical-9 cell.",
+        "kind": "condition",
+        "note_refs": []
       },
       {
         "ref": "※3",
         "text_ja": "**「原作者の印象を著しく損なうような表現や運用」全般において、「如何なるものであっても厳禁」とします。**",
-        "text_en": "**ANY Expression or Operation that \"Seriously Undermines the Impression of the Author\" is \"STRICTLY FORBIDDEN\".**"
+        "text_en": "**ANY Expression or Operation that \"Seriously Undermines the Impression of the Author\" is \"STRICTLY FORBIDDEN\".**",
+        "kind": "condition",
+        "note_refs": []
       },
       {
         "ref": "※4",
         "text_ja": "0〜99および3桁のぞろ目（111,222,333,...,999）を除いた番号のナンバーテールズ（またはその派生キャラ）が対象です。**「アンオースドロジカ」では「人形兵ゼロイド」に適用します（※4' も参照）。**",
-        "text_en": "Eligible secondary NumberTales' numbers are EXCEPT 0-99 and the multiple of 111 (111,222,333,...,999). **In \"UnauthedLogica\", this applies to the \"AttackerZeroids\" (see also ※4').**"
+        "text_en": "Eligible secondary NumberTales' numbers are EXCEPT 0-99 and the multiple of 111 (111,222,333,...,999). **In \"UnauthedLogica\", this applies to the \"AttackerZeroids\" (see also ※4').**",
+        "kind": "condition",
+        "note_refs": [
+          "※4'"
+        ]
       },
       {
         "ref": "※4'",
         "text_ja": "なお、「アンオースドロジカ」はバトルアクション寄りの作品で、「ナンバーテールズ」とは世界設定がわずかに異なります。**「人形兵ゼロイド」は「ナンバーテールズ」の並行時空にいる同一人物(“異空岐路存在(アナザーレギオン)”)に相当します**。また、「オートマトン」(モブ種族)は現実世界の汎用ロジックICのキャラ化であるため、**当作品のメインモチーフである7400シリーズIC以外の汎用ロジックICや集積回路素子を「オートマトン」(モブ種族)として制作することを歓迎します**。",
-        "text_en": "Note that \"UnauthedLogica\" is a battle-action-oriented title whose world setting differs slightly from \"NumberTales\". **\"AttackerZeroids\" correspond to the same individuals living in a parallel timeline of \"NumberTales\" (\"ANOTHER-REGIONs\" existences).** Also, since \"Automatons\" (the mob race) are characterizations of real-world general-purpose logic ICs, **creating \"Automatons\" (mob race) based on general-purpose logic ICs or integrated-circuit elements other than the 7400-series ICs, the main motif of this title, is welcome.**"
+        "text_en": "Note that \"UnauthedLogica\" is a battle-action-oriented title whose world setting differs slightly from \"NumberTales\". **\"AttackerZeroids\" correspond to the same individuals living in a parallel timeline of \"NumberTales\" (\"ANOTHER-REGIONs\" existences).** Also, since \"Automatons\" (the mob race) are characterizations of real-world general-purpose logic ICs, **creating \"Automatons\" (mob race) based on general-purpose logic ICs or integrated-circuit elements other than the 7400-series ICs, the main motif of this title, is welcome.**",
+        "kind": "guidance",
+        "note_refs": []
       },
       {
         "ref": "※5",
         "text_ja": "**「ナンバーテールズ」は身体構造において無性別です。特に、「無断でナンバーテールズに性器を生やす/開く表現」全般 および「性器や性的分泌液に関わる表現」全般において、「如何なるものであっても厳禁」とします。「アンオースドロジカ」では「人形兵ゼロイド」と「オートマトン」（モブ種族）に適用します。**",
-        "text_en": "**NumberTales are gender-NEUTRAL in their physical structure. In particular, ANY Expression or Operation of \"Adding genitalia to them WITHOUT PERMISSION\" or \"Relating to genitalia or sexual secretions with them\" are \"STRICTLY FORBIDDEN\". In \"UnauthedLogica\", this applies to the \"AttackerZeroids\" and the \"Automatons\" (mob race).**"
+        "text_en": "**NumberTales are gender-NEUTRAL in their physical structure. In particular, ANY Expression or Operation of \"Adding genitalia to them WITHOUT PERMISSION\" or \"Relating to genitalia or sexual secretions with them\" are \"STRICTLY FORBIDDEN\". In \"UnauthedLogica\", this applies to the \"AttackerZeroids\" and the \"Automatons\" (mob race).**",
+        "kind": "condition",
+        "note_refs": []
       },
       {
         "ref": "※6",
         "text_ja": "「獣爾騎兵」シリーズでは、注釈が付く項目で、共通違反行為に当たらない範囲のR18・R18Gを黙認します。",
-        "text_en": "In Shau'er Riders, the common prohibitions apply, and R18 and R18G content covered by this note is tolerated within those limits."
+        "text_en": "In Shau'er Riders, the common prohibitions apply, and R18 and R18G content covered by this note is tolerated within those limits.",
+        "kind": "condition",
+        "note_refs": []
       },
       {
         "ref": "※7",
         "text_ja": "「バトルアクション作品としての表現から明らかに逸するもの」である場合は、「許可が必要」です。 この条件は、この注釈が付くセルに適用します。",
-        "text_en": "Permission is \"Required\" if the material \"Clearly deviates from the expression of a battle-action work\". This condition applies to the cells marked with this note."
+        "text_en": "Permission is \"Required\" if the material \"Clearly deviates from the expression of a battle-action work\". This condition applies to the cells marked with this note.",
+        "kind": "condition",
+        "note_refs": []
       },
       {
         "ref": "※8",
         "text_ja": "作中に限られる社会描写は黙認します。それ以外で該当する描写・運用は許可が必要です。",
-        "text_en": "Social depictions confined to the fictional work are tolerated. Other depictions or uses covered by this item require permission."
+        "text_en": "Social depictions confined to the fictional work are tolerated. Other depictions or uses covered by this item require permission.",
+        "kind": "condition",
+        "note_refs": []
       },
       {
         "ref": "※9",
         "text_ja": "**あくまでも一例です。** また、他の創作タイトルにも登場する場合がありますが、その際は登場タイトルのガイドラインに従います。これらのキャラクターで副次創作をする際にわからない点がある際は、あらかじめ原作者へ確認していただけますと幸いです。",
-        "text_en": "**This is JUST AN EXAMPLE.** These characters may also appear in other creative titles; in that case, the guideline of the title they appear in applies. If anything is unclear when creating secondary works with these characters, we would appreciate it if you could check with the author in advance."
+        "text_en": "**This is JUST AN EXAMPLE.** These characters may also appear in other creative titles; in that case, the guideline of the title they appear in applies. If anything is unclear when creating secondary works with these characters, we would appreciate it if you could check with the author in advance.",
+        "kind": "condition",
+        "note_refs": []
       },
       {
         "ref": "※10",
         "text_ja": "当創作ではアルファベット`A`～`Z`を「アルベッツ」としてVRストリーマー化することを中心としております。**ギリシャ文字やキリル文字など、異なる英字・全角文字のVRストリーマー化したキャラクターの制作であれば、「アルベッツ」の別のグループとして制作することを歓迎**します。",
-        "text_en": "This title mainly turns the alphabet letters A to Z into VR streamers as \"ALPBETS\". **Creating characters that turn other letters or scripts, such as Greek or Cyrillic letters or full-width characters, into VR streamers is welcome, as long as they are made as a separate group from \"ALPBETS\".**"
+        "text_en": "This title mainly turns the alphabet letters A to Z into VR streamers as \"ALPBETS\". **Creating characters that turn other letters or scripts, such as Greek or Cyrillic letters or full-width characters, into VR streamers is welcome, as long as they are made as a separate group from \"ALPBETS\".**",
+        "kind": "guidance",
+        "note_refs": []
       },
       {
         "ref": "※11",
         "text_ja": "ちなみに当創作に登場するVRストリーマーの「アルベッツ」は、**VR空間/メタバース内で形状変化・状態変化を体験するコンテンツを推進している一面も公式設定としてあります**。",
-        "text_en": "Incidentally, the VR streamers \"ALPBETS\" in this title also have an official setting in which they **promote content for experiencing shape-shifting and state-changing within VR spaces / the metaverse**."
+        "text_en": "Incidentally, the VR streamers \"ALPBETS\" in this title also have an official setting in which they **promote content for experiencing shape-shifting and state-changing within VR spaces / the metaverse**.",
+        "kind": "guidance",
+        "note_refs": []
       }
     ]
   },
