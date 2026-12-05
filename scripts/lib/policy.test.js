@@ -262,6 +262,13 @@ test('非推奨: 作品・DB・カテゴリの AI_Optout: null は許可のま�
   assert.equal(getImageRecordPolicy({ AI_Optout: null }, { AI_Optout: true }, {}).allowed, false);
   assert.equal(getImageRecordPolicy({}, { _Secondaries: [{ AI_Optout: null }, { AI_Optout: true }] }, {}).allowed, false);
   assert.throws(() => getImageRecordPolicy({}, {}, { AI_Optout: null }), /boolean/);
+  // 条件付きカテゴリの null は 3 軸で一致したレコードだけを非推奨にする（PR #12 Codex 指摘）
+  const byCategory = { _Secondaries: [{ sec_Category: 'fan', AI_Optout: null }, { sec_Category: 'original', AI_Optout: false }] };
+  assert.equal(getImageRecordPolicy({}, byCategory, { sec_Category: 'original' }).discouraged, undefined);
+  assert.equal(getImageRecordPolicy({}, byCategory, { sec_Category: 'fan' }).discouraged, true);
+  const byTitleAndCategory = { _Secondaries: [{ sec_SeriesTitle: 'S', sec_Category: 'fan', AI_Optout: null }] };
+  assert.equal(getImageRecordPolicy({}, byTitleAndCategory, { sec_SeriesTitle: 'S', sec_Category: 'other' }).discouraged, undefined);
+  assert.equal(getImageRecordPolicy({}, byTitleAndCategory, { sec_SeriesTitle: 'S', sec_Category: 'fan' }).discouraged, true);
 });
 
 // 内容ポリシー: 禁止を黙って落とす・勝手に線引きを変える、のどちらも起こさないことを固定する

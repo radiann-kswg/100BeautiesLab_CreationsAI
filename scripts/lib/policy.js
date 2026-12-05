@@ -81,14 +81,22 @@ const COMMONS_SUPPLIED_POLICY_FIELDS = ['Progress', 'isPrivate', 'AI_TextRP_Allo
  * 同一 DB に共存すると誤判定する。現行データでは共存しないため出力は上流と一致する。
  * 移植する場合の参照元: creations-db/tools/patch-aihints.mjs の findSecondaryDef()。
  *
+ * null（非推奨）は除外と違って安全側に広げる理由が無いので、タイトル以外の条件を持つカテゴリの null は
+ * ここで集約しない。その一致は getImageRecordPolicy() の 3 軸マッチャだけが判定する。
+ * ponytail: テキスト側の ai_training.discouraged には条件付きカテゴリの null が載らない（画像の代表参照からは外れる）。
+ * 必要になったらテキスト側も 3 軸マッチャへ移す。
+ *
  * @param {object|null} dbEntry  DataBases/db_meta.json の Databases["#DB_X"] エントリ
  * @returns {{ map: Map<string,true|null>, defaultOptout: boolean|null }}
  */
+const OTHER_SECONDARY_CONDITIONS = ['SecondarySeriesTitle', 'SecondarySeriesTitle_EN', 'sec_Category', 'SecondaryCategory', 'sec_DesignedBy', 'SecondaryDesignedBy'];
+
 export function buildSecondaryOptoutMap(dbEntry) {
   const map = new Map();
   let defaultOptout = false;
   for (const sec of (dbEntry?._Secondaries ?? [])) {
     if (sec.AI_Optout !== true && sec.AI_Optout !== null) continue;
+    if (sec.AI_Optout === null && OTHER_SECONDARY_CONDITIONS.some(key => [sec[key] ?? []].flat().length)) continue;
     if (sec.sec_SeriesTitle != null) {
       map.set(sec.sec_SeriesTitle, orOptout(map.get(sec.sec_SeriesTitle), sec.AI_Optout));
     } else {
