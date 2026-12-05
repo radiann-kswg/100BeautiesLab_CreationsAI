@@ -103,6 +103,11 @@ for (const r of chars) {
   for (const [field, references] of Object.entries({ ai_hints: r.ai_hints, preferred_reference_images: { reference_images: r.preferred_reference_images } })) {
     if (!isDeepStrictEqual(references, filterAIImageReferences(references, recordPermittedImage))) fail(`${key}/${r.id}: 不許可画像が${field}に混入`);
   }
+  // 非推奨（AI_Optout: null・isAIGeneration・isWIP）の画像は代表参照の自動選定に使わない
+  const derivedHints = r.ai_hints_source === 'derived' ? { ai_hints: r.ai_hints } : {};
+  for (const [field, references] of Object.entries({ ...derivedHints, preferred_reference_images: { reference_images: r.preferred_reference_images } })) {
+    if (!isDeepStrictEqual(references, filterAIImageReferences(references, value => !imagePermissions.isDiscouraged(value)))) fail(`${key}/${r.id}: 非推奨画像が${field}の代表参照に混入`);
+  }
 }
 const expectedIdentities = chars.map(r => {
   const { top, type } = workSources.get(r.work_key);

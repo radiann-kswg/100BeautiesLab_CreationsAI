@@ -9,10 +9,14 @@
  *  「DB」レイヤー——作品の DataBases/db_meta.json 内の Databases["#DB_X"]
  *    DB_Hidden:  true  → DB 全体が非公開 → allowed: false
  *    AI_Optout:  true  → AI 学習・生成を抑止 → allowed: false
+ *    AI_Optout:  null  → 非推奨。利用は許可し、discouraged: true を付ける（代表参照の自動選定から外す）
  *    エントリなし  → 保守的フォールバック → allowed: false
  *
  *  「二次創作カテゴリ」レイヤー——Databases["#DB_X"]._Secondaries[*]
  *    AI_Optout:  true  → 該当カテゴリのレコードを抑止 → allowed: false
+ *    AI_Optout:  null  → 3 軸（タイトル・カテゴリ・作者）で一致したレコードを非推奨にする（getImageRecordPolicy）
+ *
+ *  層の合成は Strong Kleene の or（true＝除外 ＞ null＝非推奨 ＞ false＝通常）。
  *
  *  「キャラクター」レイヤー——個別キャラクターレコード直下
  *    isPrivate:  true  → レコード単位で非公開 → allowed: false
@@ -40,6 +44,9 @@ export const AI_TRAINING_DISALLOWED_IS_PRIVATE =
   'isPrivate: true is set on this character record. This record is non-public and opted out of AI training/generation use.';
 export const AI_TRAINING_DISALLOWED_SECONDARY_CATEGORY =
   'AI_Optout: true is set in _Secondaries category for this record\'s sec_SeriesTitle. This record is opted out of AI training/generation use.';
+export const AI_TRAINING_DISCOURAGED_REASON =
+  'AI_Optout: null (non-recommended) is set for this work, DB or _Secondaries category. Usable for AI training/generation, '
+  + 'but excluded from automatic official-design reference selection (preferred_reference_images).';
 export const AI_TRAINING_ALLOWED_REASON =
   'AI_Optout / DB_Hidden / Works_Hidden are not set for this DB. This DB is opted in for AI training/generation use.';
 
@@ -53,6 +60,13 @@ export function aiTrainingDisallowedProgressUnready(progress) {
     + 'This is NOT a rights-based opt-out: rights are expressed only by AI_Optout.';
 }
 
+/** Strong Kleene の or。true（除外）が最優先、次に null（非推奨）、どちらも無ければ false。 */
+const orOptout = (left, right) => (left === true || right === true ? true : left === null || right === null ? null : false);
+
+/** 許可済みのポリシーを非推奨へ寄せる。不許可・既に非推奨ならそのまま返す。 */
+export const discourage = policy => (policy.allowed && !policy.discouraged
+  ? { allowed: true, discouraged: true, reason: AI_TRAINING_DISCOURAGED_REASON } : policy);
+
 /** 直接読み込みで継承を落とすと許諾判定が変わるフィールド */
 const COMMONS_SUPPLIED_POLICY_FIELDS = ['Progress', 'isPrivate', 'AI_TextRP_Allowed', 'AI_Optout', 'Images_AIOptout'];
 
@@ -65,6 +79,9 @@ const COMMONS_SUPPLIED_POLICY_FIELDS = ['Progress', 'isPrivate', 'AI_TextRP_Allo
  * 「AI_Optout: true のカテゴリ」と「sec_SeriesTitle: null だが sec_Category を持つ opt-in カテゴリ」が
  * 同一 DB に共存すると誤判定する。現行データでは共存しないため出力は上流と一致する。
  * 移植する場合の参照元: creations-db/tools/patch-aihints.mjs の findSecondaryDef()。
+ *
+ * null（非推奨）はここでは集約しない。カテゴリの非推奨は getImageRecordPolicy() の 3 軸マッチャで選んだ
+ * カテゴリだけから決める（既定カテゴリを含む）。除外（true）と違い、安全側へ広げる理由が無いため。
  *
  * @param {object|null} dbEntry  DataBases/db_meta.json の Databases["#DB_X"] エントリ
  * @returns {{ map: Map<string,boolean>, defaultOptout: boolean }}
@@ -197,6 +214,11 @@ export function getAITrainingPolicy(worksHidden, dbEntry) {
     return { allowed: false, reason: AI_TRAINING_DISALLOWED_REASON };
   }
 
+  // 5. 非推奨（null）は利用を許可し、代表参照の自動選定から外す印だけを付ける
+  if (dbEntry.AI_Optout === null) {
+    return { allowed: true, discouraged: true, reason: AI_TRAINING_DISCOURAGED_REASON };
+  }
+
   return { allowed: true, reason: AI_TRAINING_ALLOWED_REASON };
 }
 
@@ -212,7 +234,7 @@ export function getAITrainingPolicy(worksHidden, dbEntry) {
  * @param {object}  charData  キャラクターレコード（_Commons 継承済み）
  * @param {{ map: Map<string,boolean>, defaultOptout: boolean }|null} secondaryOptout
  * @param {Set<string>|null} progressUnready  buildProgressUnreadySet().values
- * @returns {{ allowed: boolean, reason: string }}
+ * @returns {{ allowed: boolean, discouraged?: true, reason: string }}
  */
 export function getCharacterAIPolicy(dbPolicy, charData, secondaryOptout = null, progressUnready = null) {
   if (charData && charData.isPrivate === true) {
@@ -250,12 +272,15 @@ export function getImageRecordPolicy(top, dbEntry, record, progressUnready) {
   for (const target of [top, dbEntry, record, ...(secondary ?? [])]) {
     if (!target || typeof target !== 'object' || Array.isArray(target)) throw new Error('画像権利メタが不正です');
     for (const field of ['Works_Hidden', 'DB_Hidden', 'isPrivate', 'AI_Optout']) {
-      const specified = field === 'AI_Optout' ? Object.hasOwn(target, field) : target[field] != null;
+      // AI_Optout の null（非推奨）は作品・DB・カテゴリだけに許す。レコードは boolean のみ
+      const specified = field === 'AI_Optout'
+        ? Object.hasOwn(target, field) && (target === record || target[field] !== null) : target[field] != null;
       if (specified && typeof target[field] !== 'boolean') throw new Error(`${field} は boolean が必要です`);
     }
   }
-  const result = getCharacterAIPolicy(getAITrainingPolicy(top.Works_Hidden === true || top.AI_Optout === true, dbEntry),
+  let result = getCharacterAIPolicy(getAITrainingPolicy(top.Works_Hidden === true || top.AI_Optout === true, dbEntry),
     record, buildSecondaryOptoutMap(dbEntry), progressUnready);
+  if (top.AI_Optout === null) result = discourage(result);
   if (!result.allowed || !secondary?.length) return result;
   const axes = [['sec_SeriesTitle', 'SecondarySeriesTitle', 'SecondarySeriesTitle_EN'],
     ['sec_Category', 'SecondaryCategory'], ['sec_DesignedBy', 'SecondaryDesignedBy']];
@@ -272,8 +297,9 @@ export function getImageRecordPolicy(top, dbEntry, record, progressUnready) {
     });
   });
   const selected = matches.length ? matches : secondary.filter(def => conditions(def).every(values => !values.length));
-  return selected.some(def => def.AI_Optout === true)
-    ? { allowed: false, reason: AI_TRAINING_DISALLOWED_SECONDARY_CATEGORY } : result;
+  const categoryOptout = selected.reduce((value, def) => orOptout(value, def.AI_Optout), false);
+  if (categoryOptout === true) return { allowed: false, reason: AI_TRAINING_DISALLOWED_SECONDARY_CATEGORY };
+  return categoryOptout === null ? discourage(result) : result;
 }
 
 /**
