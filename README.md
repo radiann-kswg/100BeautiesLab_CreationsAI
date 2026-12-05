@@ -89,6 +89,14 @@
 | `AI_Optout` 未設定 または `false`                    | 条件付き | 他の非公開・カテゴリ・Progress ゲートも満たす必要あり |
 
 - 機械可読なポリシー: [`ai-dataset/policy.json`](./ai-dataset/policy.json)
+
+生成時の内容条件は `policy.json` の `content_policy.by_work[作品キー].items` で確認できます。`level` が表の元の段階、`detail_ja` / `detail_en` が適用範囲、`max_rating` が表に明記された上限です。`note_refs` はセル、`group_note_refs` は作品の列見出しに付く注釈です。`notes` で参照番号を引くと、`kind: "condition"` は適用条件、`"guidance"` は説明・推奨、`null` は旧版の未分類だと分かります。未掲載の作品には `other_works` を参照します。
+
+パストダイヴァーの傷物表現を読む例では、元の段階と※7を一緒に確認します。AI 利用の可否は `ai_training_policy` に従います。
+
+```json
+{"label_ja":"重度の傷物表現","level":"Tolerated","ai_content":"notRestricted","note_refs":["※7"]}
+```
 - フィルタリング済みサブセット (推奨): [`ai-dataset/manifest-training.jsonl`](./ai-dataset/manifest-training.jsonl)
 - 全レコードには `ai_training.allowed` フラグが付与されます。`manifest.jsonl` を使う場合は
   必ず `record.ai_training.allowed === true` でフィルタしてから利用してください。

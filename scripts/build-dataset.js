@@ -315,7 +315,8 @@ async function main() {
   // 内容面の制限（上流ガイドラインの機械可読ミラー）。壊れた JSON は握りつぶさず落とす（禁止が黙って消えるため）。
   const contentPolicyPath = path.join(DATA_DIR, 'ai_content_policy.json');
   const contentPolicySummary = buildContentPolicySummary(
-    fs.existsSync(contentPolicyPath) ? JSON.parse(fs.readFileSync(contentPolicyPath, 'utf8')) : null);
+    fs.existsSync(contentPolicyPath) ? JSON.parse(fs.readFileSync(contentPolicyPath, 'utf8')) : null,
+    masterIndex._submodule_commit);
   info(contentPolicySummary
     ? `内容ポリシー: 違反行為 ${contentPolicySummary.violations.length} 件 / 作品 ${Object.keys(contentPolicySummary.by_work).length} 件`
     : '内容ポリシー: 上流に ai_content_policy.json が無いため出力しません');
@@ -339,8 +340,10 @@ async function main() {
     // 全作品共通の禁止だけをヘッダーに載せる。作品別の一覧は policy.json の content_policy.by_work
     ...(contentPolicySummary && { content_policy: {
       note: contentPolicySummary.note,
+      source: contentPolicySummary.source,
+      ...(contentPolicySummary.violation_intro && { violation_intro: contentPolicySummary.violation_intro }),
       violations: contentPolicySummary.violations,
-      detail: 'policy.json — content_policy（作品別の prohibited / permit_required / see_notes と注釈）',
+      detail: 'policy.json — content_policy（by_work の items、other_works、notes）',
     } }),
     target_environments: {
       novelai_sd: '各キャラクターレコード data.AIHints.forms.<form>.prompt_export / negative_prompt_export + forms.<form>.negative_keywords (corefolder の腕・脚等 structural NG 含む) を貼付',

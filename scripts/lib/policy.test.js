@@ -272,6 +272,52 @@ test('内容ポリシー: 上流に宣言が無ければ null、形が崩れて�
   assert.throws(() => buildContentPolicySummary({ Items: [] }), /unexpected shape/);
 });
 
+test('内容ポリシー: 条件付きの黙認・OK、説明だけの注釈、年齢上限を配布形式に保持する', () => {
+  const works = ['PastDivers', 'NumberTales', 'UnibyteLive'];
+  const row = (Label_JP, Label_EN, Levels, NoteRefs, extra = {}) => ({ Label_JP, Label_EN, Levels, NoteRefs, ...extra });
+  const upstream = {
+    Source: { JP: 'guideline.md', EN: 'guideline.en.md', Updated: '2026.12.05' },
+    Levels: Object.fromEntries(['OK', 'Tolerated', 'PermitRequired'].map(level => [level, { AI_Content: level === 'PermitRequired' ? 'permitRequired' : 'notRestricted' }])),
+    Violations: [{ No: 5, Text_JP: '設定との差', Text_EN: 'Deviations', Detail_JP: '軽微な差は黙認。', Detail_EN: 'Minor deviations are tolerated.' }],
+    Groups: [...works.map(Label_JP => ({ Label_JP })), { Label_JP: 'その他', NoteRefs: ['※9'] }],
+    Items: [
+      row('重度の傷物表現', 'Heavy Damaging', ['Tolerated', 'Tolerated', 'PermitRequired', null], [['※7'], [], [], ['※9']]),
+      row('思想／政治／宗教への関与', 'Involvement', [null, 'PermitRequired', 'PermitRequired', null], [['※8'], [], [], ['※9']]),
+      row('反社会的な表現運用', 'Malicious Use', ['PermitRequired', 'PermitRequired', 'PermitRequired', null], [[], [], [], ['※9']]),
+      row('二次創作キャラの制作', 'Creating New Fan Characters', ['Tolerated', 'OK', 'OK', null], [[], ['※4'], ['※10'], ['※9']]),
+      row('状態変化／形状変化', 'Shape Change', ['OK', 'OK', 'OK', 'OK'], [[], [], ['※11'], ['※9']]),
+      row('性器・精液に関わる表現', 'Content Involving Genitals or Semen', ['Tolerated', 'PermitRequired', 'PermitRequired', null], [[], [], [], ['※9']], {
+        Raw: ['黙認（R15以内）'], Raw_JP: ['黙認（R15以内）'], Raw_EN: ['Tacit Accepts (≦R15)'],
+        Detail_JP: '和文の説明。', Detail_EN: 'English detail.',
+      }),
+    ],
+    Notes: [
+      { Ref: '※4', Text_JP: '番号・種別条件。', Kind: 'condition', NoteRefs: ["※4'"] },
+      { Ref: "※4'", Text_JP: '設定と推奨。', Kind: 'guidance' },
+      { Ref: '※7', Text_JP: 'バトルアクションの範囲外は要許可。', Text_EN: 'A permit is required outside the battle-action scope.', Kind: 'condition' },
+      { Ref: '※8', Text_JP: '作中社会描写に限り黙認。', Kind: 'condition' },
+      { Ref: '※9', Text_JP: '登場タイトルの条件を適用。', Kind: 'condition' },
+      { Ref: '※10', Kind: 'guidance' }, { Ref: '※11', Kind: 'guidance' },
+    ],
+    Works: Object.fromEntries(works.map((work, i) => [`#Works_${work}`, i])),
+  };
+  const summary = buildContentPolicySummary(upstream, 'source-pin');
+  const [past, tales, live] = works.map(work => summary.by_work[`#Works_${work}`]);
+  assert.deepEqual(past.items.slice(0, 3).map(x => [x.level, x.note_refs]), [['Tolerated', ['※7']], [null, ['※8']], ['PermitRequired', []]]);
+  assert.deepEqual(past.permit_required.map(x => x.label_en), ['Malicious Use']);
+  assert.deepEqual(past.items[5].max_rating, 'R15');
+  assert.equal(past.items[5].raw_en, 'Tacit Accepts (≦R15)');
+  assert.equal(past.items[5].detail_en, 'English detail.');
+  assert.deepEqual(tales.items[3].note_refs, ['※4']);
+  assert.deepEqual(live.items.slice(3, 5).map(x => x.note_refs), [['※10'], ['※11']]);
+  assert.deepEqual(summary.notes.map(x => x.kind), ['condition', 'guidance', 'condition', 'condition', 'condition', 'guidance', 'guidance']);
+  assert.deepEqual(summary.notes[0].note_refs, ["※4'"]);
+  assert.deepEqual(summary.other_works.group_note_refs, ['※9']);
+  assert.equal(summary.violations[0].detail_en, 'Minor deviations are tolerated.');
+  assert.equal(summary.source.commit, 'source-pin');
+  assert.deepEqual(summary.source.guideline, upstream.Source);
+});
+
 test('内容ポリシー: 解釈できないセルや列は禁止を落とさず例外にする', () => {
   const base = () => ({
     Levels: { NG: { AI_Content: 'prohibited' } },

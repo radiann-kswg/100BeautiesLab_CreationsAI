@@ -312,9 +312,9 @@ export function getTextRPInferencePolicy(worksHidden, dbEntry, charData) {
  */
 const CONTENT_CLASSES = new Set(['notRestricted', 'permitRequired', 'prohibited']);
 
-export function buildContentPolicySummary(upstream) {
+export function buildContentPolicySummary(upstream, sourceCommit) {
   if (upstream == null) return null;
-  const { Levels, Violations, Groups, Items, Notes, Works, Source } = upstream;
+  const { Levels, ViolationIntro, Violations, Groups, Items, Notes, Works, Source } = upstream;
   if (![Violations, Groups, Items, Notes].every(Array.isArray) || !Levels || !Works) {
     throw new Error('ai_content_policy.json has an unexpected shape; refusing to drop content restrictions silently.');
   }
@@ -334,28 +334,63 @@ export function buildContentPolicySummary(upstream) {
   for (const [workKey, group] of Object.entries(Works)) {
     if (!Groups[group]) fail(`work ${workKey} points to a missing group ${group}`);
   }
+  const normalizeRef = ref => ref.replace(/[′’]$/, "'");
+  const refs = new Set(Notes.map(note => normalizeRef(note.Ref)));
+  // 古い固定データには注釈参照の配列が無いので、当時の原文から番号だけを復元する。
+  const noteRefs = (declared, raw = '') => {
+    const found = declared ?? (raw ?? '').match(/※\d+['′’]?/g) ?? [];
+    if (!Array.isArray(found) || found.some(ref => typeof ref !== 'string' || !refs.has(normalizeRef(ref)))) {
+      fail('contains an invalid or missing note reference');
+    }
+    return [...new Set(found.map(normalizeRef))];
+  };
+  const details = ({ Detail_JP, Detail_EN }) => {
+    if (Boolean(Detail_JP) !== Boolean(Detail_EN)) fail('contains a detail with no translation');
+    return Detail_JP ? { detail_ja: Detail_JP, detail_en: Detail_EN } : {};
+  };
   const labels = (group, wanted) => Items
     .filter((_, i) => classes[i][group] === wanted)
     .map(item => ({ label_ja: item.Label_JP, label_en: item.Label_EN, raw: item.Raw?.[group] ?? null }));
+  const groups = Groups.map((group, index) => ({
+    group_ja: group.Label_JP,
+    group_en: group.Label_EN,
+    group_note_refs: noteRefs(group.NoteRefs, group.Label_JP),
+    prohibited: labels(index, 'prohibited'),
+    permit_required: labels(index, 'permitRequired'),
+    see_notes: labels(index, 'seeNotes'),
+    items: Items.map((item, i) => {
+      const raw = item.Raw?.[index] ?? null;
+      const rating = raw?.match(/(R\d+)以内|≦(R\d+)/);
+      return {
+        label_ja: item.Label_JP, label_en: item.Label_EN,
+        level: item.Levels[index], ai_content: classes[i][index],
+        raw, raw_ja: item.Raw_JP?.[index] ?? null, raw_en: item.Raw_EN?.[index] ?? null,
+        note_refs: noteRefs(item.NoteRefs?.[index], raw),
+        ...(rating && { max_rating: rating[1] ?? rating[2] }),
+        ...details(item),
+      };
+    }),
+  }));
+  const otherWorks = groups.find(group => group.group_ja?.startsWith('その他'));
   return {
     note: '内容面の制限（原著作者のガイドライン「違反行為」「二次創作作品の OK/NG リスト」の機械可読版）。'
       + ' AI 学習・生成そのものの可否は ai_training_policy（AI_Optout 系）で別に判定します。',
-    source: { file: 'creations-db/data/ai_content_policy.json', guideline: Source ?? null },
+    source: { file: 'creations-db/data/ai_content_policy.json', guideline: Source ?? null, ...(sourceCommit && { commit: sourceCommit }) },
     consumer_guidance: [
       'violations は全作品共通の禁止です。該当する内容を AI で生成・利用しないでください。',
       'by_work[<work_key>].prohibited の項目は、その作品のキャラクターについて AI で生成・利用しないでください。',
       'by_work[<work_key>].permit_required の項目は、原著作者の許可を得た場合に限ります。許可を確認できないときは禁止と同じに扱ってください。',
       'by_work[<work_key>].see_notes の項目は段階の記載が無く、raw の注釈（notes）で条件が決まります。判断できないときは許可として扱わないでください。',
-      'by_work に無い作品は、原ガイドラインの「その他」列に従います。',
+      'items は元の段階と個別の条件です。note_refs と group_note_refs を notes で引き、condition は適用条件、guidance は説明・推奨として読んでください。kind が null の注釈は原文で判断してください。',
+      'by_work に無い作品は other_works（原ガイドラインの「その他」列）の条件に従います。',
     ],
-    violations: Violations.map(v => ({ no: v.No, text_ja: v.Text_JP, text_en: v.Text_EN })),
-    by_work: Object.fromEntries(Object.entries(Works).map(([workKey, group]) => [workKey, {
-      group_ja: Groups[group].Label_JP,
-      group_en: Groups[group].Label_EN,
-      prohibited: labels(group, 'prohibited'),
-      permit_required: labels(group, 'permitRequired'),
-      see_notes: labels(group, 'seeNotes'),
-    }])),
-    notes: Notes.map(n => ({ ref: n.Ref, text_ja: n.Text_JP, text_en: n.Text_EN })),
+    ...(ViolationIntro && { violation_intro: { text_ja: ViolationIntro.Text_JP, text_en: ViolationIntro.Text_EN } }),
+    violations: Violations.map(v => ({ no: v.No, text_ja: v.Text_JP, text_en: v.Text_EN, ...details(v) })),
+    by_work: Object.fromEntries(Object.entries(Works).map(([workKey, group]) => [workKey, groups[group]])),
+    ...(otherWorks && { other_works: otherWorks }),
+    notes: Notes.map(n => ({
+      ref: normalizeRef(n.Ref), text_ja: n.Text_JP, text_en: n.Text_EN,
+      kind: n.Kind ?? null, note_refs: noteRefs(n.NoteRefs, n.Text_JP),
+    })),
   };
 }
