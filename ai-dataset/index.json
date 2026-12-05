@@ -1,7 +1,7 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-05T14:19:58+09:00",
-  "_submodule_commit": "6ca7f0c0c8fc08e5a6afed0794cf4922537335b7",
+  "_generated_at": "2026-12-05T15:58:52+09:00",
+  "_submodule_commit": "5db76b2a5a911323bf6f3c6af0c52cd77a77f89f",
   "works": [
     {
       "work_key": "#Works_NumberTales",
@@ -29,11 +29,14 @@
       "title_en": "the Fate-Line Investigator 78",
       "character_count": 102,
       "character_catalog_path": "works/Works_FLInvestigator78.json",
-      "image_count": 0,
+      "image_count": 4,
       "ai_training": {
-        "allowed": false,
-        "allowed_db_keys": [],
-        "reason": "AI_Optout: true is set in db_meta.json for this DB. This DB is opted out of AI training/generation use."
+        "allowed": true,
+        "allowed_db_keys": [
+          "#DB_Primary",
+          "#DB_PrimaryDealer"
+        ],
+        "reason": "AI_Optout / DB_Hidden / Works_Hidden are not set for this DB. This DB is opted in for AI training/generation use."
       }
     },
     {

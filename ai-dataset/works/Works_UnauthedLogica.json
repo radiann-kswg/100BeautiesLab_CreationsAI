@@ -1,6 +1,6 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-05T14:19:58+09:00",
+  "_generated_at": "2026-12-05T15:58:52+09:00",
   "work_key": "#Works_UnauthedLogica",
   "dir_name": "Works_UnauthedLogica",
   "title_ja": "アンオースドロジカ",
@@ -45,14 +45,16 @@
       "path": "data/Works_UnauthedLogica/DataBases/db_PrimaryMobs.json",
       "ai_training": {
         "allowed": true,
-        "reason": "AI_Optout / DB_Hidden / Works_Hidden are not set for this DB. This DB is opted in for AI training/generation use."
+        "discouraged": true,
+        "reason": "AI_Optout: null (non-recommended) is set for this work, DB or _Secondaries category. Usable for AI training/generation, but excluded from automatic official-design reference selection (preferred_reference_images)."
       }
     },
     {
       "path": "data/Works_UnauthedLogica/DataBases/db_Primary.json",
       "ai_training": {
-        "allowed": false,
-        "reason": "AI_Optout: true is set in db_meta.json for this DB. This DB is opted out of AI training/generation use."
+        "allowed": true,
+        "discouraged": true,
+        "reason": "AI_Optout: null (non-recommended) is set for this work, DB or _Secondaries category. Usable for AI training/generation, but excluded from automatic official-design reference selection (preferred_reference_images)."
       }
     },
     {
