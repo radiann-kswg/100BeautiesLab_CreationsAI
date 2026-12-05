@@ -1,6 +1,6 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-05T14:05:26+09:00",
+  "_generated_at": "2026-12-05T14:19:58+09:00",
   "ai_training_policy": {
     "note": "以下のフラグを参照し、粒度に応じた多層判定で AI 学習・生成への利用可否を決定します。",
     "policy_source": {
@@ -36,7 +36,7 @@
       "guideline": {
         "JP": "guideline.md",
         "EN": "guideline.en.md",
-        "Updated": "2026.11.30"
+        "Updated": "2026.12.05"
       }
     },
     "consumer_guidance": [
@@ -49,8 +49,8 @@
     "violations": [
       {
         "no": 1,
-        "text_ja": "R18G に過度に抵触する二次創作",
-        "text_en": "Secondary works that excessively infringe on R18G."
+        "text_ja": "R18G に過度に抵触する二次創作、および著しい恐怖を与える表現を含むホラー作品への起用",
+        "text_en": "Fan works with excessively graphic content (R18G), and use of characters in horror works containing severely frightening depictions"
       },
       {
         "no": 2,
@@ -80,7 +80,7 @@
         "prohibited": [
           {
             "label_ja": "性器・精液に関わる表現",
-            "label_en": "Sexual Expressions",
+            "label_en": "Content Involving Genitals or Semen",
             "raw": "NG（※5）"
           },
           {
@@ -95,7 +95,7 @@
           },
           {
             "label_ja": "反社会的な表現運用",
-            "label_en": "Antisocialize",
+            "label_en": "Malicious Use of the Work",
             "raw": "NG"
           },
           {
@@ -112,7 +112,7 @@
           },
           {
             "label_ja": "思想／政治／宗教への関与",
-            "label_en": "Social/Religious Thought",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
             "raw": "許可が必要"
           },
           {
@@ -145,12 +145,12 @@
           },
           {
             "label_ja": "思想／政治／宗教への関与",
-            "label_en": "Social/Religious Thought",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
             "raw": "NG"
           },
           {
             "label_ja": "反社会的な表現運用",
-            "label_en": "Antisocialize",
+            "label_en": "Malicious Use of the Work",
             "raw": "NG"
           },
           {
@@ -191,12 +191,12 @@
         "permit_required": [
           {
             "label_ja": "思想／政治／宗教への関与",
-            "label_en": "Social/Religious Thought",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
             "raw": "許可が必要"
           },
           {
             "label_ja": "反社会的な表現運用",
-            "label_en": "Antisocialize",
+            "label_en": "Malicious Use of the Work",
             "raw": "許可が必要"
           },
           {
@@ -213,7 +213,7 @@
         "prohibited": [
           {
             "label_ja": "性器・精液に関わる表現",
-            "label_en": "Sexual Expressions",
+            "label_en": "Content Involving Genitals or Semen",
             "raw": "NG"
           },
           {
@@ -228,12 +228,12 @@
           },
           {
             "label_ja": "思想／政治／宗教への関与",
-            "label_en": "Social/Religious Thought",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
             "raw": "NG"
           },
           {
             "label_ja": "反社会的な表現運用",
-            "label_en": "Antisocialize",
+            "label_en": "Malicious Use of the Work",
             "raw": "NG"
           },
           {
@@ -277,12 +277,12 @@
           },
           {
             "label_ja": "思想／政治／宗教への関与",
-            "label_en": "Social/Religious Thought",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
             "raw": "NG（※9）"
           },
           {
             "label_ja": "反社会的な表現運用",
-            "label_en": "Antisocialize",
+            "label_en": "Malicious Use of the Work",
             "raw": "NG（※9）"
           },
           {
@@ -316,7 +316,7 @@
           },
           {
             "label_ja": "二次創作キャラの制作",
-            "label_en": "Secondary Character",
+            "label_en": "Creating New Fan Characters",
             "raw": "※9"
           },
           {
@@ -326,7 +326,7 @@
           },
           {
             "label_ja": "性器・精液に関わる表現",
-            "label_en": "Sexual Expressions",
+            "label_en": "Content Involving Genitals or Semen",
             "raw": "※9"
           },
           {
@@ -352,12 +352,12 @@
           },
           {
             "label_ja": "思想／政治／宗教への関与",
-            "label_en": "Social/Religious Thought",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
             "raw": "NG（※9）"
           },
           {
             "label_ja": "反社会的な表現運用",
-            "label_en": "Antisocialize",
+            "label_en": "Malicious Use of the Work",
             "raw": "NG（※9）"
           },
           {
@@ -391,7 +391,7 @@
           },
           {
             "label_ja": "二次創作キャラの制作",
-            "label_en": "Secondary Character",
+            "label_en": "Creating New Fan Characters",
             "raw": "※9"
           },
           {
@@ -401,7 +401,7 @@
           },
           {
             "label_ja": "性器・精液に関わる表現",
-            "label_en": "Sexual Expressions",
+            "label_en": "Content Involving Genitals or Semen",
             "raw": "※9"
           },
           {
@@ -417,7 +417,7 @@
         "prohibited": [
           {
             "label_ja": "性器・精液に関わる表現",
-            "label_en": "Sexual Expressions",
+            "label_en": "Content Involving Genitals or Semen",
             "raw": "NG（※5）"
           },
           {
@@ -432,7 +432,7 @@
           },
           {
             "label_ja": "反社会的な表現運用",
-            "label_en": "Antisocialize",
+            "label_en": "Malicious Use of the Work",
             "raw": "NG"
           },
           {
@@ -449,7 +449,7 @@
           },
           {
             "label_ja": "思想／政治／宗教への関与",
-            "label_en": "Social/Religious Thought",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
             "raw": "許可が必要"
           },
           {
@@ -483,6 +483,11 @@
             "raw": "許可が必要"
           },
           {
+            "label_ja": "反社会的な表現運用",
+            "label_en": "Malicious Use of the Work",
+            "raw": "許可が必要"
+          },
+          {
             "label_ja": "その他印象を損なうもの",
             "label_en": "Any Damaging to Impression",
             "raw": "許可が必要"
@@ -496,12 +501,7 @@
         "see_notes": [
           {
             "label_ja": "思想／政治／宗教への関与",
-            "label_en": "Social/Religious Thought",
-            "raw": "※8"
-          },
-          {
-            "label_ja": "反社会的な表現運用",
-            "label_en": "Antisocialize",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
             "raw": "※8"
           }
         ]
@@ -517,12 +517,12 @@
           },
           {
             "label_ja": "思想／政治／宗教への関与",
-            "label_en": "Social/Religious Thought",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
             "raw": "NG（※3）"
           },
           {
             "label_ja": "反社会的な表現運用",
-            "label_en": "Antisocialize",
+            "label_en": "Malicious Use of the Work",
             "raw": "NG（※3）"
           },
           {
@@ -539,7 +539,7 @@
         "permit_required": [
           {
             "label_ja": "衣装／髪型などの変更",
-            "label_en": "Costume Change",
+            "label_en": "Changes to Outfits, Hairstyles, and Related Details",
             "raw": "許可が必要"
           },
           {
@@ -549,7 +549,7 @@
           },
           {
             "label_ja": "性器・精液に関わる表現",
-            "label_en": "Sexual Expressions",
+            "label_en": "Content Involving Genitals or Semen",
             "raw": "許可が必要"
           },
           {
@@ -587,12 +587,12 @@
           },
           {
             "label_ja": "思想／政治／宗教への関与",
-            "label_en": "Social/Religious Thought",
+            "label_en": "Involvement in Ideology, Politics, or Religion",
             "raw": "NG（※9）"
           },
           {
             "label_ja": "反社会的な表現運用",
-            "label_en": "Antisocialize",
+            "label_en": "Malicious Use of the Work",
             "raw": "NG（※9）"
           },
           {
@@ -626,7 +626,7 @@
           },
           {
             "label_ja": "二次創作キャラの制作",
-            "label_en": "Secondary Character",
+            "label_en": "Creating New Fan Characters",
             "raw": "※9"
           },
           {
@@ -636,7 +636,7 @@
           },
           {
             "label_ja": "性器・精液に関わる表現",
-            "label_en": "Sexual Expressions",
+            "label_en": "Content Involving Genitals or Semen",
             "raw": "※9"
           },
           {
@@ -655,8 +655,8 @@
       },
       {
         "ref": "※2",
-        "text_ja": "「男性の同性愛に関わる表現」においてのみ「許可が必要」です、それ以外は「黙認」します。",
-        "text_en": "Permission is only \"Required\" in \"Expressions relating to male homosexuality\", otherwise \"Tacit approval\"."
+        "text_ja": "「男性の同性愛に関わる表現」においてのみ「許可が必要」です、それ以外は「黙認」します。 この条件は「運命線狐の記録／フィジカル9」のセルに適用します。",
+        "text_en": "Permission is only \"Required\" in \"Expressions relating to male homosexuality\", otherwise \"Tacit approval\". This note applies to the Destiny Fox’s Records / Physical-9 cell."
       },
       {
         "ref": "※3",
@@ -675,23 +675,23 @@
       },
       {
         "ref": "※5",
-        "text_ja": "**「ナンバーテールズ」は身体構造において無性別です。特に、「無断でナンバーテールズに性器を生やす/開く表現」全般 および「性器や精液について関わる表現」全般において、「如何なるものであっても厳禁」とします。「アンオースドロジカ」では「人形兵ゼロイド」と「オートマトン」（モブ種族）に適用します。**",
-        "text_en": "**NumberTales are gender-NEUTRAL in their physical structure. In particular, ANY Expression or Operation of \"Adding genitalia to them WITHOUT PERMISSION\" or \"Relating to genitalia or semen with them\" are \"STRICTLY FORBIDDEN\". In \"UnauthedLogica\", this applies to the \"AttackerZeroids\" and the \"Automatons\" (mob race).**"
+        "text_ja": "**「ナンバーテールズ」は身体構造において無性別です。特に、「無断でナンバーテールズに性器を生やす/開く表現」全般 および「性器や性的分泌液に関わる表現」全般において、「如何なるものであっても厳禁」とします。「アンオースドロジカ」では「人形兵ゼロイド」と「オートマトン」（モブ種族）に適用します。**",
+        "text_en": "**NumberTales are gender-NEUTRAL in their physical structure. In particular, ANY Expression or Operation of \"Adding genitalia to them WITHOUT PERMISSION\" or \"Relating to genitalia or sexual secretions with them\" are \"STRICTLY FORBIDDEN\". In \"UnauthedLogica\", this applies to the \"AttackerZeroids\" and the \"Automatons\" (mob race).**"
       },
       {
         "ref": "※6",
-        "text_ja": "「獣爾騎兵」シリーズでは例外として、「R18/18Gに抵触する副次創作」を「黙認」します。",
-        "text_en": "\"Shau'er Rider\" series MAKES AN EXCEPTION and \"Tacitly Accepts\" secondary works that Conflict with R18/18G."
+        "text_ja": "「獣爾騎兵」シリーズでは、注釈が付く項目で、共通違反行為に当たらない範囲のR18・R18Gを黙認します。",
+        "text_en": "In Shau'er Riders, the common prohibitions apply, and R18 and R18G content covered by this note is tolerated within those limits."
       },
       {
         "ref": "※7",
-        "text_ja": "「バトルアクション作品としての表現から明らかに逸するもの」である場合は、「許可が必要」です。",
-        "text_en": "Permission is \"Required\" if the material \"Clearly deviates from the expression of a battle-action work\"."
+        "text_ja": "「バトルアクション作品としての表現から明らかに逸するもの」である場合は、「許可が必要」です。 この条件は、この注釈が付くセルに適用します。",
+        "text_en": "Permission is \"Required\" if the material \"Clearly deviates from the expression of a battle-action work\". This condition applies to the cells marked with this note."
       },
       {
         "ref": "※8",
-        "text_ja": "「フィクション作品の作中としてのみに留められた社会描写」であれば「黙認」します、それ以外は「許可が必要」です。",
-        "text_en": "Permission is only \"Tacit approval\" in \"Expressions or operation of social depictions ONLY KEPT AS PART OF A WORK OF FICTION\", otherwise \"Required\"."
+        "text_ja": "作中に限られる社会描写は黙認します。それ以外で該当する描写・運用は許可が必要です。",
+        "text_en": "Social depictions confined to the fictional work are tolerated. Other depictions or uses covered by this item require permission."
       },
       {
         "ref": "※9",
