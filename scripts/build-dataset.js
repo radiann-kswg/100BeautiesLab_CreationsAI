@@ -1318,6 +1318,11 @@ export async function collectSourceImagePermissions(client, creationWorks, progr
     const key = imagePolicy.canonicalAIImagePath(value);
     if (key) discouraged.add(key);
   };
+  // 持ち主として登録する経路（Images 以外の部位図・TailsUnit・DB_Image を含む）は、許可と一緒に非推奨も登録する
+  const addOwned = (image, policy) => {
+    permissions.add(image, policy.allowed);
+    if (policy.discouraged) discourage(image);
+  };
   const globalType = readJSON(path.join(DATA_DIR, 'db_type.json'));
   for (const [workKey, top] of Object.entries(creationWorks)) {
     const dirName = top.Works_Dir || workKey.replace(/^#/, '');
@@ -1380,7 +1385,7 @@ export async function collectSourceImagePermissions(client, creationWorks, progr
       }
       if (typeof dbEntry.DB_Image === 'string') {
         const image = resolveImagePath(path.join(base, stripImageExt(dbEntry.DB_Image)));
-        if (image) permissions.add(image, getImageRecordPolicy(top, dbEntry, {}, progressUnready).allowed);
+        if (image) addOwned(image, getImageRecordPolicy(top, dbEntry, {}, progressUnready));
       }
       for (const [idx, record] of records.entries()) {
         if (!record || typeof record !== 'object') continue;
@@ -1395,14 +1400,14 @@ export async function collectSourceImagePermissions(client, creationWorks, progr
         const images = resolveCharacterImages(workDir, id, record, dbKey);
         for (const [key, values] of Object.entries(images)) {
           if (key !== dbKey.slice(1) && key !== 'tails_unit') continue;
-          for (const value of values) permissions.add(typeof value === 'string' ? value : value.path, policy.allowed);
+          for (const value of values) addOwned(typeof value === 'string' ? value : value.path, policy);
         }
         if (Array.isArray(record.AppearanceDetail)) {
           for (const detail of record.AppearanceDetail) {
             if (typeof detail?.img_PNGName !== 'string') continue;
             const matches = attrFiles.get(stripImageExt(detail.img_PNGName)) ?? [];
             if (matches.length > 1) throw new Error(`部位図の実ファイル名が曖昧です: ${dbPath} / ${detail.img_PNGName}`);
-            for (const image of matches) permissions.add(image, policy.allowed);
+            for (const image of matches) addOwned(image, policy);
           }
         }
         for (const { field, folder, meta: metadata } of imageFieldSpecs([...imageFields.map(field => field.hashTag), ...Object.keys(record.Images ?? {})])) {

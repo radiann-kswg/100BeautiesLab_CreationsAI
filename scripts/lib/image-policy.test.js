@@ -108,6 +108,8 @@ test('画像ポリシー: typedef・個別・上位・連名の拒否を全出�
     { Num: 7, Progress: 'ready', Images: { concept_PNGName: 'optout-ref' } },
     // 進捗素材（Images_WIP）は利用できるが、代表参照は完成絵から選ぶ
     { Num: 10, Progress: 'ready', Images: { corefolder_PNGPath: ['wip-main', 'final'] }, Images_WIP: { corefolder_PNGPath: ['wip-main'] } },
+    // 非推奨 DB が部位図（Images 以外）で宣言した画像を借りても、代表参照には選ばない（PR #12 Codex 指摘）
+    { Num: 11, Progress: 'ready', Images: { concept_PNGName: { _DBCrossLinkPath: { _DB: 'Soft', _Field: 'concept_PNGName', _IsoPath: '../attr/mark/soft-detail' } } } },
   ];
   write('data/Works_Test/Dictionaries/dict_Formation.json', [{ Formation: 'corefolder' }, { Formation: 'humanoid' },
     { Formation: 'normal' }, { Formation: 'beasted' }]);
@@ -131,7 +133,7 @@ test('画像ポリシー: typedef・個別・上位・連名の拒否を全出�
   write('data/Works_Test/DataBases/db_Primary.json', records);
   write('data/Works_Test/DataBases/db_Secondary.json', [{ Num: 3, Progress: 'ready', Images: { concept_PNGName: 'upper' },
     AppearanceDetail: [{ img_PNGName: 'db-denied' }, { img_PNGName: 'detail' }] }]);
-  write('data/Works_Test/DataBases/db_Soft.json', [{ Num: 9, Progress: 'ready', Images: { concept_PNGName: 'soft' } }]);
+  write('data/Works_Test/DataBases/db_Soft.json', [{ Num: 9, Progress: 'ready', Images: { concept_PNGName: 'soft' }, AppearanceDetail: [{ img_PNGName: 'soft-detail' }] }]);
   write('data/Works_Test/DataBases/.private/db_Primary.json', [{ Num: 5, Images: { corefolder_PNGPath: ['keep'] } }]);
   write('data/Works_Test/References/db_Primary.json', [{ Num: 6, Images: { concept_PNGName: 'unregistered' } }]);
   write('data/Works_Test/DataBases/db_temp.json', {});
@@ -142,7 +144,7 @@ test('画像ポリシー: typedef・個別・上位・連名の拒否を全出�
   write('data/Works_Hidden/DataBases/db_Primary.json', [{ Num: 4 }]);
   for (const [db, folder, name] of [['Primary', 'concept', 'joint'], ['Primary', 'conceptAlt', 'typed'],
     ['Primary', 'corefolder', 'keep'], ['Primary', 'corefolder', 'file'], ['Secondary', 'concept', 'upper'],
-    ['Primary', 'concept', 'orphan'], ['Soft', 'concept', 'soft'], ['Primary', 'corefolder', 'wip-main'], ['Primary', 'corefolder', 'final'], ['Primary', 'concept', 'unready-ref'], ['Primary', 'concept', 'optout-ref'],
+    ['Primary', 'concept', 'orphan'], ['Soft', 'concept', 'soft'], ['Soft', 'attr/mark', 'soft-detail'], ['Primary', 'corefolder', 'wip-main'], ['Primary', 'corefolder', 'final'], ['Primary', 'concept', 'unready-ref'], ['Primary', 'concept', 'optout-ref'],
     ['Primary', 'attr/custom/nested', 'detail'],
     ['Primary', 'attr/wing', 'standalone'], ['Secondary', 'attr/custom', 'detail'],
     ['Secondary', 'attr/numberMark', 'detail-missing'],
@@ -197,6 +199,9 @@ test('画像ポリシー: typedef・個別・上位・連名の拒否を全出�
   assert.deepEqual(soft.images.concept, [image('Soft', 'concept', 'soft')]);
   assert.equal(soft.preferred_reference_images, null);
   const finalImage = image('Primary', 'corefolder', 'final');
+  const softDetail = image('Soft', 'attr/mark', 'soft-detail');
+  assert.deepEqual(primary('11').images.concept, [softDetail]);
+  assert.equal(primary('11').preferred_reference_images, null);
   assert.deepEqual(primary('10').images.corefolder, [image('Primary', 'corefolder', 'wip-main'), finalImage]);
   assert.deepEqual(primary('10').preferred_reference_images, { common: { main: finalImage },
     forms: { corefolder: { main: finalImage, corefolder: finalImage } } });
@@ -205,7 +210,7 @@ test('画像ポリシー: typedef・個別・上位・連名の拒否を全出�
     [pair, image('Primary', 'corefolder', 'keep'), image('Primary', 'concept', 'unready-ref'), ...newYear,
       detailImage, image('Primary', 'attr/wing', 'standalone'),
       image('Primary', 'attr/numberMark', 'stage-detail'), referenceImage, localizationImage,
-      image('Soft', 'concept', 'soft'), image('Primary', 'corefolder', 'wip-main'), finalImage].sort());
+      image('Soft', 'concept', 'soft'), image('Primary', 'corefolder', 'wip-main'), finalImage, softDetail].sort());
   const detailEntry = index.works['#Works_Test'].images.find(entry => entry.path === detailImage);
   assert.equal(detailEntry.category, null);
   index.works['#Works_Test'].images = index.works['#Works_Test'].images.filter(entry => entry.path !== detailImage);
