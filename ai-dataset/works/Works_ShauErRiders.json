@@ -1,6 +1,6 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-06T18:28:50+09:00",
+  "_generated_at": "2026-12-07T12:47:35+09:00",
   "work_key": "#Works_ShauErRiders",
   "dir_name": "Works_ShauErRiders",
   "title_ja": "獣爾騎兵",
@@ -220,6 +220,111 @@
       "text_rp_reference": null
     },
     {
+      "id": "申刻エンガ",
+      "db_key": "#DB_Primary",
+      "display_name": "申刻エンガ",
+      "record_identity": {
+        "work_key": "#Works_ShauErRiders",
+        "db_key": "#DB_Primary",
+        "index": {
+          "BeastType.Beast": "Monkey",
+          "BeastType.Beast_Badge": null,
+          "BeastType.Eto": null,
+          "BeastType.Num": null
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "酉刻ケイラ",
+      "db_key": "#DB_Primary",
+      "display_name": "酉刻ケイラ",
+      "record_identity": {
+        "work_key": "#Works_ShauErRiders",
+        "db_key": "#DB_Primary",
+        "index": {
+          "BeastType.Beast": "Bird",
+          "BeastType.Beast_Badge": null,
+          "BeastType.Eto": null,
+          "BeastType.Num": null
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "戌刻アギサ",
+      "db_key": "#DB_Primary",
+      "display_name": "戌刻アギサ",
+      "record_identity": {
+        "work_key": "#Works_ShauErRiders",
+        "db_key": "#DB_Primary",
+        "index": {
+          "BeastType.Beast": "Raccoon",
+          "BeastType.Beast_Badge": null,
+          "BeastType.Eto": null,
+          "BeastType.Num": null
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "戌刻キウヌ",
+      "db_key": "#DB_Primary",
+      "display_name": "戌刻キウヌ",
+      "record_identity": {
+        "work_key": "#Works_ShauErRiders",
+        "db_key": "#DB_Primary",
+        "index": {
+          "BeastType.Beast": "Fox",
+          "BeastType.Beast_Badge": null,
+          "BeastType.Eto": null,
+          "BeastType.Num": null
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "亥刻トッパ",
+      "db_key": "#DB_Primary",
+      "display_name": "亥刻トッパ",
+      "record_identity": {
+        "work_key": "#Works_ShauErRiders",
+        "db_key": "#DB_Primary",
+        "index": {
+          "BeastType.Beast": "Boar",
+          "BeastType.Beast_Badge": null,
+          "BeastType.Eto": null,
+          "BeastType.Num": null
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
       "id": "寅刻ネゝコ",
       "db_key": "#DB_Primary",
       "display_name": "姚.恋華",
@@ -271,6 +376,11 @@
     "巳刻カミツ",
     "午刻ハヤテ",
     "未刻ユメウツゝ",
+    "申刻エンガ",
+    "酉刻ケイラ",
+    "戌刻アギサ",
+    "戌刻キウヌ",
+    "亥刻トッパ",
     "寅刻ネゝコ",
     "南里ハッケン"
   ],
@@ -500,6 +610,16 @@
     },
     {
       "path": "data/Works_ShauErRiders/Images/DB_Primary/newYear/art_imgSAR-EZ7.png",
+      "category": "new_year",
+      "width": 1080,
+      "height": 1080,
+      "long_edge_px": 1080,
+      "is_large_original_candidate": true,
+      "language_variant": null,
+      "is_language_variant": false
+    },
+    {
+      "path": "data/Works_ShauErRiders/Images/DB_Primary/newYear/art_imgSAR-EZ8.png",
       "category": "new_year",
       "width": 1080,
       "height": 1080,

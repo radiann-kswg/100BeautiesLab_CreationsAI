@@ -1,6 +1,6 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-06T18:28:50+09:00",
+  "_generated_at": "2026-12-07T12:47:35+09:00",
   "_path_base": "creations-db/",
   "works": {
     "#Works_NumberTales": {
@@ -5922,8 +5922,8 @@
       "db_records": [
         {
           "key": "#DB_Primary",
-          "allowed": 6,
-          "total": 10
+          "allowed": 7,
+          "total": 15
         }
       ],
       "images": [
@@ -6136,9 +6136,19 @@
           "is_large_original_candidate": true,
           "language_variant": null,
           "is_language_variant": false
+        },
+        {
+          "path": "data/Works_ShauErRiders/Images/DB_Primary/newYear/art_imgSAR-EZ8.png",
+          "category": "new_year",
+          "width": 1080,
+          "height": 1080,
+          "long_edge_px": 1080,
+          "is_large_original_candidate": true,
+          "language_variant": null,
+          "is_language_variant": false
         }
       ],
-      "count": 21
+      "count": 22
     },
     "#Works_UnibyteLive": {
       "title_ja": "ハンカクライブ",

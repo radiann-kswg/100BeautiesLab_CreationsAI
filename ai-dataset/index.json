@@ -1,7 +1,7 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-06T18:28:50+09:00",
-  "_submodule_commit": "3619e3b441452ba22e08ab0ac769ca8d36f7acff",
+  "_generated_at": "2026-12-07T12:47:35+09:00",
+  "_submodule_commit": "5bdccdb4b45fc76989dd3ed86dd064a46936ce83",
   "works": [
     {
       "work_key": "#Works_NumberTales",
@@ -44,9 +44,9 @@
       "dir_name": "Works_ShauErRiders",
       "title_ja": "獣爾騎兵",
       "title_en": "Shau'er Riders\nBeasted Cavalry",
-      "character_count": 10,
+      "character_count": 15,
       "character_catalog_path": "works/Works_ShauErRiders.json",
-      "image_count": 21,
+      "image_count": 22,
       "ai_training": {
         "allowed": true,
         "allowed_db_keys": [
@@ -178,6 +178,6 @@
       }
     }
   ],
-  "total_characters": 1516,
+  "total_characters": 1521,
   "total_works": 11
 }
