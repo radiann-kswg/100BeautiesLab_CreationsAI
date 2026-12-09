@@ -1,6 +1,6 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-07T12:47:35+09:00",
+  "_generated_at": "2026-12-09T13:20:41+09:00",
   "ai_training_policy": {
     "note": "以下のフラグを参照し、粒度に応じた多層判定で AI 学習・生成への利用可否を決定します。",
     "policy_source": {
@@ -40,7 +40,7 @@
         "EN": "guideline.en.md",
         "Updated": "2026.12.05"
       },
-      "commit": "5bdccdb4b45fc76989dd3ed86dd064a46936ce83"
+      "commit": "03da354a98cfc8bbb3d2a2c4adea783556107b3d"
     },
     "consumer_guidance": [
       "violations は全作品共通の禁止です。該当する内容を AI で生成・利用しないでください。",
