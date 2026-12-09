@@ -84,6 +84,14 @@ test('NumberTales: manifest 宣言と image-index だけで NTS-3x11 / NTS-333 �
   assert.equal(trainingTrinity.ai_training?.allowed, true);
   assert.equal(trainingTread.ai_training?.allowed, true);
   assert.deepEqual(trainingTrinity.images?.tails_unit, [trinityTail]);
+  // 学習用 manifest 側の宣言からも同じ実パスへ解決できること（宣言欠落で失敗させる）
+  for (const [rec, expected] of [[trainingTrinity, 'attr_haloNTS-333'], [trainingTread, 'attr_haloNTS-3x11']]) {
+    const resolved = resolveDeclaredBodyImages(rec, {
+      designElement: '#Element_Halo', formation: null, allowedPaths, dbPathPrefix,
+    });
+    assert.deepEqual(resolved.map(item => item.path),
+      [`data/Works_NumberTales/Images/DB_SemiPrimary/attr/halo/${expected}.png`]);
+  }
 
   const trinityReferences = flattenReferenceImages(trinity.preferred_reference_images);
   const treadReferences = flattenReferenceImages(tread.preferred_reference_images);
@@ -126,7 +134,10 @@ test('NumberTales: 宣言なし・不許可・形態差分の対照ケースで�
   const humanoidBrooch = resolveDeclaredBodyImages(six, {
     designElement: '#Element_CostumeItem', formation: 'humanoid', allowedPaths, dbPathPrefix: semiPrefix,
   });
-  assert.deepEqual(coreBrooch.map(item => item.path), humanoidBrooch.map(item => item.path));
+  // 両形態とも期待パスを直接検証する（両方が空でも一致してしまう比較だけにしない）
+  const broochPath = 'data/Works_NumberTales/Images/DB_SemiPrimary/attr/costumeItem/attr_costumeItemNTS-666-brooch.png';
+  assert.deepEqual(coreBrooch.map(item => item.path), [broochPath]);
+  assert.deepEqual(humanoidBrooch.map(item => item.path), [broochPath]);
   const noCommonBrooch = resolveDeclaredBodyImages(six, {
     designElement: '#Element_CostumeItem', formation: null, allowedPaths, dbPathPrefix: semiPrefix,
   });
