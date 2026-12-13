@@ -1,6 +1,6 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-13T13:36:16+09:00",
+  "_generated_at": "2026-12-13T15:41:33+09:00",
   "work_key": "#Works_CommonReferences",
   "dir_name": "Works_CommonReferences",
   "title_ja": "共通資料",
@@ -741,6 +741,42 @@
       "text_rp_reference": null
     },
     {
+      "id": "アネフォラール思想",
+      "db_key": "#Ref_Society",
+      "display_name": "アネフォラール思想",
+      "record_identity": {
+        "work_key": "#Works_CommonReferences",
+        "db_key": "#Ref_Society",
+        "index": {
+          "Term_JP": "アネフォラール思想"
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "アルフォーロン思想",
+      "db_key": "#Ref_Society",
+      "display_name": "アルフォーロン思想",
+      "record_identity": {
+        "work_key": "#Works_CommonReferences",
+        "db_key": "#Ref_Society",
+        "index": {
+          "Term_JP": "アルフォーロン思想"
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
       "id": "九蓮国",
       "db_key": "#Ref_Region8",
       "display_name": "九蓮国",
@@ -1104,6 +1140,8 @@
     "『第8の世界創造』",
     "世界第7恐慌大戦",
     "『第8の世界破壊』",
+    "アネフォラール思想",
+    "アルフォーロン思想",
     "九蓮国",
     "龍天国",
     "英皇国",

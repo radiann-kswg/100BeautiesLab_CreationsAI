@@ -1,6 +1,6 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-13T13:36:16+09:00",
+  "_generated_at": "2026-12-13T15:41:33+09:00",
   "_path_base": "creations-db/",
   "works": {
     "#Works_NumberTales": {
@@ -6507,8 +6507,8 @@
         },
         {
           "key": "#Ref_Society",
-          "allowed": 6,
-          "total": 6
+          "allowed": 8,
+          "total": 8
         },
         {
           "key": "#Ref_Region8",

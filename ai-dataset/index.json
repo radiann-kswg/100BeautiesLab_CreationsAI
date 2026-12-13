@@ -1,7 +1,7 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-13T13:36:16+09:00",
-  "_submodule_commit": "e273e07a9fd04d001315140ff088e189e28532c7",
+  "_generated_at": "2026-12-13T15:41:33+09:00",
+  "_submodule_commit": "02dc8a936bd70d7749d13c6336910c87986821c7",
   "works": [
     {
       "work_key": "#Works_NumberTales",
@@ -162,7 +162,7 @@
       "dir_name": "Works_CommonReferences",
       "title_ja": "共通資料",
       "title_en": "Common References",
-      "character_count": 56,
+      "character_count": 58,
       "character_catalog_path": "works/Works_CommonReferences.json",
       "image_count": 1,
       "ai_training": {
@@ -178,6 +178,6 @@
       }
     }
   ],
-  "total_characters": 1521,
+  "total_characters": 1523,
   "total_works": 11
 }
