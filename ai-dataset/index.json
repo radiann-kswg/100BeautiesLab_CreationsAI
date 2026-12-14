@@ -1,7 +1,7 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-13T15:41:33+09:00",
-  "_submodule_commit": "02dc8a936bd70d7749d13c6336910c87986821c7",
+  "_generated_at": "2026-12-14T11:08:20+09:00",
+  "_submodule_commit": "627c8848549c3a04ce87cbc5c6b526bd2544483a",
   "works": [
     {
       "work_key": "#Works_NumberTales",
@@ -76,7 +76,7 @@
       "title_en": "Sinister Changing Girls",
       "character_count": 28,
       "character_catalog_path": "works/Works_SinisterChangingGirls.json",
-      "image_count": 16,
+      "image_count": 17,
       "ai_training": {
         "allowed": true,
         "allowed_db_keys": [

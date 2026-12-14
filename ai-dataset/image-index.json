@@ -1,6 +1,6 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-13T15:41:33+09:00",
+  "_generated_at": "2026-12-14T11:08:20+09:00",
   "_path_base": "creations-db/",
   "works": {
     "#Works_NumberTales": {
@@ -6193,7 +6193,7 @@
         },
         {
           "key": "#DB_PrimaryStabilities",
-          "allowed": 3,
+          "allowed": 4,
           "total": 8
         },
         {
@@ -6367,9 +6367,19 @@
           "is_large_original_candidate": true,
           "language_variant": null,
           "is_language_variant": false
+        },
+        {
+          "path": "data/Works_SinisterChangingGirls/Images/DB_PrimaryStabilities/concept/cnsp_imgSCG-WSW.png",
+          "category": "concept",
+          "width": 1180,
+          "height": 820,
+          "long_edge_px": 1180,
+          "is_large_original_candidate": true,
+          "language_variant": null,
+          "is_language_variant": false
         }
       ],
-      "count": 16
+      "count": 17
     },
     "#Works_VirtuesUs": {
       "title_ja": "我ら美徳の桜花兄弟",
