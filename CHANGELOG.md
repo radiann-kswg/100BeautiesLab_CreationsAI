@@ -1,5 +1,10 @@
 # 変更履歴
 
+## 2026-12-20 — 進捗辞書の分割に追従
+
+- `scripts/validate-dataset.js` も生成側と同じ `CreationsDBClient.getMeta()` で `varsDefFile` を展開する。未展開の参照・空の辞書・進捗値のない行を受け取った場合は `scripts/lib/policy.js` で処理を止める。
+- 上流を `addon-ai-tag` の `b9100fb1` に更新した。学習許可206件、学習対象外1,317件、原本の AIHints 131件と派生4件の内容を維持した。
+
 ## 2026-11-30 — 内容面の制限（ガイドラインの違反行為・OK/NG リスト）
 
 - 上流の `data/ai_content_policy.json`（原ガイドラインの「違反行為」「二次創作作品の OK/NG リスト」の機械可読版）を読み、`policy.json` の `content_policy` へ出力する。作品ごとに `prohibited` / `permit_required` / `see_notes` の項目と注釈を引ける。

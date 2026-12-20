@@ -157,6 +157,12 @@ test('Progress: どちらの網にもかからないエントリがあれば例�
   );
 });
 
+test('Progress: 未展開の辞書参照や空の定義で除外対象が消えるのを防ぐ', () => {
+  for (const invalid of [{ varsDefFile: 'enum_Progress.json' }, {}, [], { '#A': null }, { '#A': { AI_Unready: true } }]) {
+    assert.throws(() => buildProgressUnreadySet(metaWithProgressEnum(invalid)), /\$EnumDef_Progress/);
+  }
+});
+
 test('Progress: $EnumDef_Progress が読めなければ例外を投げる', () => {
   // 読めないまま許可するのは同意に関わる判定として最悪の失敗なので、必ず止める。
   assert.throws(() => buildProgressUnreadySet({}), /\$EnumDef_Progress/);

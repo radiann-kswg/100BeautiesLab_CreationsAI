@@ -43,11 +43,12 @@ const buildInfo = readJSON(path.join(OUT_DIR, 'build-info.json'));
 const manifest = readJSONL(path.join(OUT_DIR, 'manifest.jsonl'));
 const training = readJSONL(path.join(OUT_DIR, 'manifest-training.jsonl'));
 const imageIndex = readJSON(path.join(OUT_DIR, 'image-index.json'));
-const globalMeta = readJSON(path.join(DATA_DIR, 'db_meta.json'));
+const client = new CreationsDBClient(SOURCE_ROOT, { includePrivate: true });
+// 生成時と同じクライアントで varsDefFile を展開してから進捗を判定する。
+const globalMeta = await client.getMeta();
 
 const chars = manifest.filter(r => r._type === 'character');
 const allowedChars = chars.filter(r => r.ai_training?.allowed === true);
-const client = new CreationsDBClient(SOURCE_ROOT, { includePrivate: true });
 const imagePolicy = await import(pathToFileURL(path.join(SOURCE_ROOT, 'pkg/ai-image-policy.mjs')).href);
 const { filterAIImageReferences, filterCostumeOptouts } = imagePolicy;
 const artAppearances = new Map();

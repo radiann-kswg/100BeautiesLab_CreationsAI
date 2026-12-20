@@ -112,12 +112,12 @@ export function buildSecondaryOptoutMap(dbEntry) {
  * 同意に関わる判定として最悪の失敗であり、上流も 455cc8b 以前に #Progress_Archived で
  * 同じ穴を踏んでいる。新しい進捗段階が増えたら、宣言するまでビルドを止める。
  *
- * @param {object} globalMeta  トップレベル data/db_meta.json の内容
+ * @param {object} globalMeta  CreationsDBClient.getMeta() で辞書を展開したグローバルメタ
  * @returns {{ values: Set<string>, explicit: number, fallback: number }}
  */
 export function buildProgressUnreadySet(globalMeta) {
   const enumDef = globalMeta?.General?.$VarsDef?.$EnumDef_Progress;
-  if (!enumDef || typeof enumDef !== 'object') {
+  if (!enumDef || typeof enumDef !== 'object' || Array.isArray(enumDef) || !Object.keys(enumDef).length) {
     throw new Error(
       'AI 学習ポリシー: data/db_meta.json の General.$VarsDef.$EnumDef_Progress を読めませんでした。'
       + ' Progress ゲートを評価できないため中断します（読めないまま許可するのは危険なため）。'
@@ -130,7 +130,10 @@ export function buildProgressUnreadySet(globalMeta) {
   let fallback = 0;
 
   for (const [key, entry] of Object.entries(enumDef)) {
-    if (!entry || typeof entry !== 'object') continue;
+    // 未展開の varsDefFile や壊れた行を黙って無視すると、除外対象が消える。
+    if (typeof entry?.Progress !== 'string' || !entry.Progress.trim()) {
+      throw new Error(`AI 学習ポリシー: $EnumDef_Progress の ${key} から Progress を読めません。`);
+    }
 
     let unready;
     if (typeof entry.AI_Unready === 'boolean') {
@@ -144,14 +147,14 @@ export function buildProgressUnreadySet(globalMeta) {
       continue;
     }
 
-    if (unready && entry.Progress != null) values.add(entry.Progress);
+    if (unready) values.add(entry.Progress);
   }
 
   if (uncovered.length > 0) {
     throw new Error(
       `AI 学習ポリシー: $EnumDef_Progress の ${uncovered.join(', ')} が AI_Unready を boolean で宣言しておらず、`
       + ' isForSecondary === true でもありません。どちらの網にもかからない値は黙って許可側へ落ちるため中断します。'
-      + ' 上流の data/db_meta.json で AI_Unready を宣言してください。'
+      + ' 上流の進捗辞書で AI_Unready を宣言してください。'
     );
   }
 
