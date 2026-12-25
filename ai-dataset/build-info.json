@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T08:42:53+09:00",
-  "submodule_commit": "aaac80ee99496a58ec8cda4f350f115c72fffd8a",
+  "generated_at": "2026-12-25T09:05:01+09:00",
+  "submodule_commit": "254627f68cbc42c5b4f6ed7c99cd11beeca9220c",
   "source_repo": "https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
   "licence": "http://creativecommons.org/licenses/by-nc/4.0/",
   "total_works": 11,
@@ -30,7 +30,7 @@
     "with_concept_forms_metadata": 91
   },
   "appearance_detail_stats": {
-    "with_appearance_detail": 139
+    "with_appearance_detail": 153
   },
   "tails_unit_stats": {
     "with_tails_unit": 193

@@ -1,6 +1,6 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-24T08:42:53+09:00",
+  "_generated_at": "2026-12-25T09:05:01+09:00",
   "work_key": "#Works_UnauthedLogica",
   "dir_name": "Works_UnauthedLogica",
   "title_ja": "アンオースドロジカ",
@@ -30,6 +30,7 @@
     "subFields": [
       "ExistingRarity",
       "LogicspecStats",
+      "AppearanceDetail",
       "ConversationPattern",
       "VRMs",
       "AnotherVersions_DBLink",
@@ -3096,7 +3097,21 @@
   "character_ids_with_immutable_constraints": [],
   "character_ids_with_negative_keywords": [],
   "character_ids_with_work_common": [],
-  "character_ids_with_appearance_detail": [],
+  "character_ids_with_appearance_detail": [
+    "ノアンド",
+    "インベルト",
+    "インヴァ",
+    "バッファロ",
+    "トラインアンド",
+    "シュミッツ",
+    "クオンタナ",
+    "トリーノア",
+    "オクタナ",
+    "フリップロ",
+    "アリス",
+    "ルッカ",
+    "オクトフリッパー"
+  ],
   "character_ids_with_tails_unit": [],
   "character_ids_with_roleplay_prompt": [],
   "image_paths": []
