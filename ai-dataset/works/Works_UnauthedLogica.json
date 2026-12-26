@@ -1,6 +1,6 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-25T09:05:01+09:00",
+  "_generated_at": "2026-12-26T16:20:12+09:00",
   "work_key": "#Works_UnauthedLogica",
   "dir_name": "Works_UnauthedLogica",
   "title_ja": "アンオースドロジカ",
@@ -33,6 +33,7 @@
       "AppearanceDetail",
       "ConversationPattern",
       "VRMs",
+      "MP4s",
       "AnotherVersions_DBLink",
       "AnotherRegions_DBLink"
     ]
@@ -230,25 +231,6 @@
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 30
-        }
-      },
-      "text_rp_inference": {
-        "status": "unknown",
-        "allowed": false,
-        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
-      },
-      "text_rp_reference": null
-    },
-    {
-      "id": "クォンエクスト",
-      "db_key": "#DB_PrimaryMobs",
-      "display_name": "7274オートマトン60番機：クォンエクスト",
-      "record_identity": {
-        "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs",
-        "index": {
-          "Logic.LogicSeries": "74x",
-          "Logic.Num": 60
         }
       },
       "text_rp_inference": {
@@ -506,6 +488,25 @@
       "text_rp_reference": null
     },
     {
+      "id": "22",
+      "db_key": "#DB_PrimaryMobs",
+      "display_name": "22",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_PrimaryMobs",
+        "index": {
+          "Logic.LogicSeries": "40",
+          "Logic.Num": 4001
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
       "id": "23",
       "db_key": "#DB_PrimaryMobs",
       "display_name": "23",
@@ -514,7 +515,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4001
+          "Logic.Num": 4011
         }
       },
       "text_rp_inference": {
@@ -533,7 +534,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4011
+          "Logic.Num": 4013
         }
       },
       "text_rp_inference": {
@@ -552,7 +553,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4013
+          "Logic.Num": 4017
         }
       },
       "text_rp_inference": {
@@ -571,7 +572,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4017
+          "Logic.Num": 4020
         }
       },
       "text_rp_inference": {
@@ -590,7 +591,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4020
+          "Logic.Num": 4046
         }
       },
       "text_rp_inference": {
@@ -609,7 +610,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4046
+          "Logic.Num": 4047
         }
       },
       "text_rp_inference": {
@@ -628,7 +629,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4047
+          "Logic.Num": 4049
         }
       },
       "text_rp_inference": {
@@ -647,7 +648,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4049
+          "Logic.Num": 4050
         }
       },
       "text_rp_inference": {
@@ -666,7 +667,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4050
+          "Logic.Num": 4051
         }
       },
       "text_rp_inference": {
@@ -685,7 +686,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4051
+          "Logic.Num": 4052
         }
       },
       "text_rp_inference": {
@@ -704,7 +705,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4052
+          "Logic.Num": 4053
         }
       },
       "text_rp_inference": {
@@ -723,7 +724,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4053
+          "Logic.Num": 4060
         }
       },
       "text_rp_inference": {
@@ -742,7 +743,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4060
+          "Logic.Num": 4066
         }
       },
       "text_rp_inference": {
@@ -761,7 +762,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4066
+          "Logic.Num": 4069
         }
       },
       "text_rp_inference": {
@@ -780,7 +781,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4069
+          "Logic.Num": 4070
         }
       },
       "text_rp_inference": {
@@ -799,7 +800,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4070
+          "Logic.Num": 4071
         }
       },
       "text_rp_inference": {
@@ -818,7 +819,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4071
+          "Logic.Num": 4081
         }
       },
       "text_rp_inference": {
@@ -837,7 +838,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4081
+          "Logic.Num": 4094
         }
       },
       "text_rp_inference": {
@@ -856,7 +857,7 @@
         "db_key": "#DB_PrimaryMobs",
         "index": {
           "Logic.LogicSeries": "40",
-          "Logic.Num": 4094
+          "Logic.Num": 40106
         }
       },
       "text_rp_inference": {
@@ -874,8 +875,8 @@
         "work_key": "#Works_UnauthedLogica",
         "db_key": "#DB_PrimaryMobs",
         "index": {
-          "Logic.LogicSeries": "40",
-          "Logic.Num": 40106
+          "Logic.LogicSeries": "45",
+          "Logic.Num": 4511
         }
       },
       "text_rp_inference": {
@@ -886,15 +887,72 @@
       "text_rp_reference": null
     },
     {
-      "id": "43",
+      "id": "チェティルノール",
       "db_key": "#DB_PrimaryMobs",
-      "display_name": "43",
+      "display_name": "755IU[755ИУ]オートマトンЛЕ型2番機：チェティルノール(7274オートマトン50番機互換)",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
         "db_key": "#DB_PrimaryMobs",
         "index": {
-          "Logic.LogicSeries": "45",
-          "Logic.Num": 4511
+          "Logic.LogicSeries": "K155",
+          "Logic.Num": "LE2"
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "ナノア",
+      "db_key": "#DB_PrimaryMobs",
+      "display_name": "7IU55[7ИУ55]オートマトンЛР型1番機：ナノア(7274オートマトン50番機互換)",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_PrimaryMobs",
+        "index": {
+          "Logic.LogicSeries": "K155",
+          "Logic.Num": "LR1"
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "アンナ",
+      "db_key": "#DB_PrimaryMobs",
+      "display_name": "755IU[755ИУ]オートマトンЛР型3番機：アンナ(7274オートマトン53番機互換)",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_PrimaryMobs",
+        "index": {
+          "Logic.LogicSeries": "K155",
+          "Logic.Num": "LR3"
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "チェティラッシレ",
+      "db_key": "#DB_PrimaryMobs",
+      "display_name": "755IU[755ИУ]オートマトンЛД型1番機：チェティラッシレ(7274オートマトン60番機互換)",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_PrimaryMobs",
+        "index": {
+          "Logic.LogicSeries": "K155",
+          "Logic.Num": "LD1"
         }
       },
       "text_rp_inference": {
@@ -2954,7 +3012,6 @@
     "クオンタナ",
     "トリーノア",
     "オクタナ",
-    "クォンエクスト",
     "ビアド",
     "ラム64",
     "カウンタフ",
@@ -2968,6 +3025,7 @@
     "パリティスト512",
     "アリス Mk.3",
     "ルッカ Mk.3",
+    "22",
     "23",
     "24",
     "25",
@@ -2988,7 +3046,10 @@
     "40",
     "41",
     "42",
-    "43",
+    "チェティルノール",
+    "ナノア",
+    "アンナ",
+    "チェティラッシレ",
     "ニッキー",
     "3(ナオ)",
     "4(モチ)",

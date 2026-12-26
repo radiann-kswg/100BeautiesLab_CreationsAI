@@ -1,7 +1,7 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-25T09:05:01+09:00",
-  "_submodule_commit": "254627f68cbc42c5b4f6ed7c99cd11beeca9220c",
+  "_generated_at": "2026-12-26T16:20:12+09:00",
+  "_submodule_commit": "cfe814f908aea8d5dd8fba1775f8f77679bd3e1c",
   "works": [
     {
       "work_key": "#Works_NumberTales",
@@ -106,7 +106,7 @@
       "dir_name": "Works_UnauthedLogica",
       "title_ja": "アンオースドロジカ",
       "title_en": "UnauthedLogica",
-      "character_count": 146,
+      "character_count": 149,
       "character_catalog_path": "works/Works_UnauthedLogica.json",
       "image_count": 0,
       "ai_training": {
@@ -178,6 +178,6 @@
       }
     }
   ],
-  "total_characters": 1554,
+  "total_characters": 1557,
   "total_works": 11
 }
