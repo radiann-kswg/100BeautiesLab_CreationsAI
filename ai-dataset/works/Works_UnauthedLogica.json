@@ -1,6 +1,6 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-28T07:28:12+09:00",
+  "_generated_at": "2026-12-28T12:08:59+09:00",
   "work_key": "#Works_UnauthedLogica",
   "dir_name": "Works_UnauthedLogica",
   "title_ja": "アンオースドロジカ",
@@ -46,7 +46,7 @@
   },
   "db_files": [
     {
-      "path": "data/Works_UnauthedLogica/DataBases/db_PrimaryMobs7274.json",
+      "path": "data/Works_UnauthedLogica/DataBases/db_Mobs7274.json",
       "ai_training": {
         "allowed": true,
         "discouraged": true,
@@ -54,7 +54,7 @@
       }
     },
     {
-      "path": "data/Works_UnauthedLogica/DataBases/db_PrimaryMobs72TS.json",
+      "path": "data/Works_UnauthedLogica/DataBases/db_Mobs72TS.json",
       "ai_training": {
         "allowed": true,
         "discouraged": true,
@@ -62,7 +62,7 @@
       }
     },
     {
-      "path": "data/Works_UnauthedLogica/DataBases/db_PrimaryMobs755.json",
+      "path": "data/Works_UnauthedLogica/DataBases/db_Mobs755.json",
       "ai_training": {
         "allowed": true,
         "discouraged": true,
@@ -88,11 +88,11 @@
   "characters": [
     {
       "id": "ノアンド",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン00番機：ノアンド",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": "00"
@@ -107,11 +107,11 @@
     },
     {
       "id": "インベルト",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン05番機：インベルト",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": "05"
@@ -126,11 +126,11 @@
     },
     {
       "id": "インヴァ",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン06番機：インヴァ",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": "06"
@@ -145,11 +145,11 @@
     },
     {
       "id": "バッファロ",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン07番機：バッファロ",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": "07"
@@ -164,11 +164,11 @@
     },
     {
       "id": "トラインアンド",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン11番機：トラインアンド",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 11
@@ -183,11 +183,11 @@
     },
     {
       "id": "シュミッツ",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン14番機：シュミッツ",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 14
@@ -202,11 +202,11 @@
     },
     {
       "id": "クオンタナ",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン20番機：クオンタナ",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 20
@@ -221,11 +221,11 @@
     },
     {
       "id": "トリーノア",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン27番機：トリーノア",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 27
@@ -240,11 +240,11 @@
     },
     {
       "id": "オクタナ",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン30番機：オクタナ",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 30
@@ -259,11 +259,11 @@
     },
     {
       "id": "ビアド",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン82番機：ビアド",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 82
@@ -278,11 +278,11 @@
     },
     {
       "id": "ラム64",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン89番機：ラム64",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 89
@@ -297,11 +297,11 @@
     },
     {
       "id": "カウンタフ",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン93番機：カウンタフ",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 93
@@ -316,11 +316,11 @@
     },
     {
       "id": "フリップロ",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン112番機：フリップロ",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 112
@@ -335,11 +335,11 @@
     },
     {
       "id": "オシレティスト",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン124番機：オシレティスト",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 124
@@ -354,11 +354,11 @@
     },
     {
       "id": "アリス",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン181番機：アリス",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 181
@@ -373,11 +373,11 @@
     },
     {
       "id": "ルッカ",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン182番機：ルッカ",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 182
@@ -392,11 +392,11 @@
     },
     {
       "id": "トラムス",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン189番機：トラムス",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 189
@@ -411,11 +411,11 @@
     },
     {
       "id": "ファイフォ",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン225番機：ファイフォ",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 225
@@ -430,11 +430,11 @@
     },
     {
       "id": "オクトフリッパー",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン273番機：オクトフリッパー",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 273
@@ -449,11 +449,11 @@
     },
     {
       "id": "パリティスト512",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン280番機：パリティスト512",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 280
@@ -468,11 +468,11 @@
     },
     {
       "id": "アリス Mk.2",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン381番機：アリス Mk.2",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 381
@@ -487,11 +487,11 @@
     },
     {
       "id": "ルッカ Mk.2",
-      "db_key": "#DB_PrimaryMobs7274",
+      "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン382番機：ルッカ Mk.2",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs7274",
+        "db_key": "#DB_Mobs7274",
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 382
@@ -506,11 +506,11 @@
     },
     {
       "id": "0",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "0",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4001
@@ -525,11 +525,11 @@
     },
     {
       "id": "1",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "1",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4011
@@ -544,11 +544,11 @@
     },
     {
       "id": "2",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "2",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4013
@@ -563,11 +563,11 @@
     },
     {
       "id": "3",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "3",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4017
@@ -582,11 +582,11 @@
     },
     {
       "id": "4",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "4",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4020
@@ -601,11 +601,11 @@
     },
     {
       "id": "5",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "5",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4046
@@ -620,11 +620,11 @@
     },
     {
       "id": "6",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "6",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4047
@@ -639,11 +639,11 @@
     },
     {
       "id": "7",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "7",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4049
@@ -658,11 +658,11 @@
     },
     {
       "id": "8",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "8",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4050
@@ -677,11 +677,11 @@
     },
     {
       "id": "9",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "9",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4051
@@ -696,11 +696,11 @@
     },
     {
       "id": "10",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "10",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4052
@@ -715,11 +715,11 @@
     },
     {
       "id": "11",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "11",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4053
@@ -734,11 +734,11 @@
     },
     {
       "id": "12",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "12",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4060
@@ -753,11 +753,11 @@
     },
     {
       "id": "13",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "13",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4066
@@ -772,11 +772,11 @@
     },
     {
       "id": "14",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "14",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4069
@@ -791,11 +791,11 @@
     },
     {
       "id": "15",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "15",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4070
@@ -810,11 +810,11 @@
     },
     {
       "id": "16",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "16",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4071
@@ -829,11 +829,11 @@
     },
     {
       "id": "17",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "17",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4081
@@ -848,11 +848,11 @@
     },
     {
       "id": "18",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "18",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 4094
@@ -867,11 +867,11 @@
     },
     {
       "id": "19",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "19",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "40",
           "Logic.Num": 40106
@@ -886,11 +886,11 @@
     },
     {
       "id": "20",
-      "db_key": "#DB_PrimaryMobs72TS",
+      "db_key": "#DB_Mobs72TS",
       "display_name": "20",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs72TS",
+        "db_key": "#DB_Mobs72TS",
         "index": {
           "Logic.LogicSeries": "45",
           "Logic.Num": 4511
@@ -905,11 +905,11 @@
     },
     {
       "id": "チェティルノール",
-      "db_key": "#DB_PrimaryMobs755",
+      "db_key": "#DB_Mobs755",
       "display_name": "755IU[755ИУ]オートマトンЛЕ型2番機：チェティルノール(7274オートマトン23番機互換)",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs755",
+        "db_key": "#DB_Mobs755",
         "index": {
           "Logic.LogicSeries": "K155",
           "Logic.Num": "LE2"
@@ -924,11 +924,11 @@
     },
     {
       "id": "ナノール",
-      "db_key": "#DB_PrimaryMobs755",
+      "db_key": "#DB_Mobs755",
       "display_name": "755IU[755ИУ]オートマトンЛР型1番機：ナノール(7274オートマトン50番機互換)",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs755",
+        "db_key": "#DB_Mobs755",
         "index": {
           "Logic.LogicSeries": "K155",
           "Logic.Num": "LR1"
@@ -943,11 +943,11 @@
     },
     {
       "id": "アンナ",
-      "db_key": "#DB_PrimaryMobs755",
+      "db_key": "#DB_Mobs755",
       "display_name": "755IU[755ИУ]オートマトンЛР型3番機：アンナ(7274オートマトン53番機互換)",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs755",
+        "db_key": "#DB_Mobs755",
         "index": {
           "Logic.LogicSeries": "K155",
           "Logic.Num": "LR3"
@@ -962,11 +962,11 @@
     },
     {
       "id": "チェティラッシレ",
-      "db_key": "#DB_PrimaryMobs755",
+      "db_key": "#DB_Mobs755",
       "display_name": "755IU[755ИУ]オートマトンЛД型1番機：チェティラッシレ(7274オートマトン60番機互換)",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs755",
+        "db_key": "#DB_Mobs755",
         "index": {
           "Logic.LogicSeries": "K155",
           "Logic.Num": "LD1"
@@ -981,11 +981,11 @@
     },
     {
       "id": "ニッキー",
-      "db_key": "#DB_PrimaryMobs755",
+      "db_key": "#DB_Mobs755",
       "display_name": "755IU[755ИУ]オートマトンИД型1番機：ニッキー(7274オートマトン141番機互換)",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
-        "db_key": "#DB_PrimaryMobs755",
+        "db_key": "#DB_Mobs755",
         "index": {
           "Logic.LogicSeries": "K155",
           "Logic.Num": "ID1"
