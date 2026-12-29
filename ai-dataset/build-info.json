@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-28T16:06:10+09:00",
-  "submodule_commit": "e088cac12fe52178428b780432ed346277407f39",
+  "generated_at": "2026-12-29T10:57:16+09:00",
+  "submodule_commit": "3be221a9f410a826c529c8c9b5a6974a29c93c20",
   "source_repo": "https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
   "licence": "http://creativecommons.org/licenses/by-nc/4.0/",
   "total_works": 11,
-  "total_characters": 1557,
+  "total_characters": 1587,
   "total_general_images": 1,
   "ai_training_stats": {
     "allowed_works": 5,
     "disallowed_works": 6,
     "allowed_characters": 206,
-    "disallowed_characters": 1351
+    "disallowed_characters": 1381
   },
   "text_rp_inference_stats": {
     "allowed": 0,
     "denied": 827,
-    "unknown": 730,
+    "unknown": 760,
     "with_reference": 0,
     "unidentified": 0
   },

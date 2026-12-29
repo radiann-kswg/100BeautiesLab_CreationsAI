@@ -1,6 +1,6 @@
 {
   "_notice": "原著作物: 百花繚乱研究所 一次創作作品 / CC BY-NC 4.0 / https://github.com/radiann-kswg/100BeautiesLab_CreationsDB",
-  "_generated_at": "2026-12-28T16:06:10+09:00",
+  "_generated_at": "2026-12-29T10:57:16+09:00",
   "work_key": "#Works_UnauthedLogica",
   "dir_name": "Works_UnauthedLogica",
   "title_ja": "アンオースドロジカ",
@@ -35,6 +35,7 @@
       "ConversationPattern",
       "VRMs",
       "MP4s",
+      "SameLogica_DBLink",
       "AnotherVersions_DBLink",
       "AnotherRegions_DBLink"
     ]
@@ -161,9 +162,28 @@
       "text_rp_reference": null
     },
     {
-      "id": "トラインアンド",
+      "id": "トラナン",
       "db_key": "#DB_Mobs7274",
-      "display_name": "7274オートマトン11番機：トラインアンド",
+      "display_name": "7274オートマトン10番機：トラナン",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 10
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "トライアンド",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン11番機：トライアンド",
       "record_identity": {
         "work_key": "#Works_UnauthedLogica",
         "db_key": "#DB_Mobs7274",
@@ -256,6 +276,63 @@
       "text_rp_reference": null
     },
     {
+      "id": "ディロア",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン32番機：ディロア",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 32
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "クォンテンド",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン60番機：クォンテンド",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 60
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "ディフリップ",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン74番機：ディフリップ",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 74
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
       "id": "ビアド",
       "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン82番機：ビアド",
@@ -313,6 +390,25 @@
       "text_rp_reference": null
     },
     {
+      "id": "ジェクリップ",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン109番機：ジェクリップ",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 109
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
       "id": "フリップロ",
       "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン112番機：フリップロ",
@@ -341,6 +437,196 @@
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 124
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "シュミットナン",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン132番機：シュミットナン",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 132
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "デコ.3",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン138番機：デコ.3",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 138
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "デコ.2",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン139番機：デコ.2",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 139
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "ニッキー (ラストラステクニカ産)",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274ISオートマトン141番機：ニッキー (755IU[755ИУ]オートマトンID1[ИД1]番機互換)",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": "141"
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "セレクティスト8",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン151番機：セレクティスト8",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 151
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "セレクティスト4",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン153番機：セレクティスト4",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 153
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "デコ.4",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン154番機：デコ.4",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 154
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "デコープン2",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン156番機：デコープン2",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 156
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "ビッツセレク",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン157番機：ビッツセレク",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 157
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "シンクロウント",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン161番機：シンクロウント",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 161
         }
       },
       "text_rp_inference": {
@@ -408,6 +694,44 @@
       "text_rp_reference": null
     },
     {
+      "id": "エッヂクロウント",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン193番機：エッヂクロウント",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 193
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "バイヴ",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン221番機：バイヴ",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 221
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
       "id": "ファイフォ",
       "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン225番機：ファイフォ",
@@ -417,6 +741,82 @@
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 225
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "インバッファライン",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン240番機：インバッファライン",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 240
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "バッファライン Mk.1",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン241番機：バッファライン Mk.1",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 241
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "バッファライン Mk.2",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン244番機：バッファライン Mk.2",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 244
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "マルプレク",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン257番機：マルプレク",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 257
         }
       },
       "text_rp_inference": {
@@ -465,6 +865,63 @@
       "text_rp_reference": null
     },
     {
+      "id": "アップマルタ",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン284番機：アップマルタ",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 284
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "ロマルタ",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン285番機：ロマルタ",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 285
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "トロップ",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン374番機：トロップ",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 374
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
       "id": "アリス Mk.2",
       "db_key": "#DB_Mobs7274",
       "display_name": "7274オートマトン381番機：アリス Mk.2",
@@ -493,6 +950,120 @@
         "index": {
           "Logic.LogicSeries": "74x",
           "Logic.Num": 382
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "リップ",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン393番機：リップ",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 393
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "マッチコンプ",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン521番機：マッチコンプ",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 521
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "バッファライン Mk.3",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン541番機：バッファライン Mk.3",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 541
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "トランスパラッチ",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン573番機：トランスパラッチ",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 573
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "トラバディップ",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン574番機：トラバディップ",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 574
+        }
+      },
+      "text_rp_inference": {
+        "status": "unknown",
+        "allowed": false,
+        "reason": "AI_TextRP_Allowed is unspecified; confirmation and an explicit per-record permission are required."
+      },
+      "text_rp_reference": null
+    },
+    {
+      "id": "バイトライン",
+      "db_key": "#DB_Mobs7274",
+      "display_name": "7274オートマトン760番機：バイトライン",
+      "record_identity": {
+        "work_key": "#Works_UnauthedLogica",
+        "db_key": "#DB_Mobs7274",
+        "index": {
+          "Logic.LogicSeries": "74x",
+          "Logic.Num": 760
         }
       },
       "text_rp_inference": {
@@ -3022,24 +3593,54 @@
     "インベルト",
     "インヴァ",
     "バッファロ",
-    "トラインアンド",
+    "トラナン",
+    "トライアンド",
     "シュミッツ",
     "クオンタナ",
     "トリーノア",
     "オクタナ",
+    "ディロア",
+    "クォンテンド",
+    "ディフリップ",
     "ビアド",
     "ラム64",
     "カウンタフ",
+    "ジェクリップ",
     "フリップロ",
     "オシレティスト",
+    "シュミットナン",
+    "デコ.3",
+    "デコ.2",
+    "ニッキー (ラストラステクニカ産)",
+    "セレクティスト8",
+    "セレクティスト4",
+    "デコ.4",
+    "デコープン2",
+    "ビッツセレク",
+    "シンクロウント",
     "アリス",
     "ルッカ",
     "トラムス",
+    "エッヂクロウント",
+    "バイヴ",
     "ファイフォ",
+    "インバッファライン",
+    "バッファライン Mk.1",
+    "バッファライン Mk.2",
+    "マルプレク",
     "オクトフリッパー",
     "パリティスト512",
+    "アップマルタ",
+    "ロマルタ",
+    "トロップ",
     "アリス Mk.2",
     "ルッカ Mk.2",
+    "リップ",
+    "マッチコンプ",
+    "バッファライン Mk.3",
+    "トランスパラッチ",
+    "トラバディップ",
+    "バイトライン",
     "0",
     "1",
     "2",
@@ -3178,7 +3779,7 @@
     "インベルト",
     "インヴァ",
     "バッファロ",
-    "トラインアンド",
+    "トライアンド",
     "シュミッツ",
     "クオンタナ",
     "トリーノア",
